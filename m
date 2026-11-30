@@ -1,58 +1,128 @@
 Return-Path: <SRS0=rZ5b=JT=dronecode.org.uk=jon.turney@sourceware.org>
-Received: from btprdrgo001.btinternet.com (btprdrgo001.btinternet.com [65.20.50.6])
-	by sourceware.org (Postfix) with ESMTP id 35D224BCA412
-	for <cygwin-patches@cygwin.com>; Mon, 30 Nov 2026 22:15:30 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 35D224BCA412
+Received: from btprdrgo012.btinternet.com (btprdrgo012.btinternet.com [65.20.50.237])
+	by sourceware.org (Postfix) with ESMTP id C52EA4B8BB32
+	for <cygwin-patches@cygwin.com>; Mon, 30 Nov 2026 22:38:17 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org C52EA4B8BB32
 Authentication-Results: sourceware.org; dmarc=none (p=none dis=none) header.from=dronecode.org.uk
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=dronecode.org.uk
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 35D224BCA412
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=65.20.50.6
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796076930; cv=none;
-	b=AbBAp30q+u6kgEAk0PsDMwH6ftqdt1pkr97lwPM66PM9ZZmFwxlQhS8AiDWg1bOez8C1ccHbSFBJLpUJuWfbtBc6UQfpTGGtcFh4QkCF6fPASl42YvL5Ue6wG3lr47BMs7Ano3mZuQQJpgIF7JOFze98lQ4G3DxYT8DTkAK74NY=
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org C52EA4B8BB32
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=65.20.50.237
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796078298; cv=none;
+	b=sLw4DBK941ZNlLxOUh51Wpb+isQkHAaFEWvAHfyAmnXwP00lJckBI/h3TFlcmdOcbvPBSOXFtsjleKE23qL8zU/+yozzLmytIxse4Lp3nAvSJTEh0Ai7IjOuWZJwfQSyjs0FEPKP3Hb4CKXQMaRtPX/jHdKLSnFakEsncOAa1yg=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1796076930; c=relaxed/simple;
-	bh=hTkmiXTNIAX4X32beuMjg/d+Hc8PLkVnT5IsINdvPPc=;
-	h=Message-ID:Date:MIME-Version:Subject:From; b=WveemP8wnbHR35CbyrkNn7/hqrqLZeoNTJF7YQH/2QqsyL0jDxQU0kXplenxvWyODvXdDsie7S5sstLDvk6GRzK35XbLvTGcCbW7B3fcXSd6r44TtpdLhK22Avw3X8jarUqpWD7eSVJclO1K7DsxcPy0gxP5pLX9zKwC37pSwhI=
+	t=1796078298; c=relaxed/simple;
+	bh=pTnFvRi10Y4/oEO3aMxchTaRF6P+Lgadhyv1HfwmFdY=;
+	h=Message-ID:Date:MIME-Version:From:Subject; b=m394z/3dEiIyH3g084LjgpKcoND6+3bKliU0SFj7jqoDUkvOushEgtJ7hg6QoAzk/kWaH4/74dBLy9H3j/hONUYx/ghKovLNn9E45p+X0im/C46H0Lh4aLYoeRFvHVisZd2pBjU28ISvCXeGU06VGicsnUi0kuWBuN8REZJzmzk=
 ARC-Authentication-Results: i=1; sourceware.org
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 35D224BCA412
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org C52EA4B8BB32
 Authentication-Results: btinternet.com;
     auth=pass (PLAIN) smtp.auth=jonturney@btinternet.com
 X-Originating-IP: [62.49.58.142]
 X-OWM-Source-IP: 62.49.58.142
 X-OWM-Env-Sender: jon.turney@dronecode.org.uk
-X-SNCR-Rigid: 6A700E341965D6CE
-X-VadeSecure-score: verdict=clean score=0/300, class=clean
-X-RazorGate-Vade: dmFkZTEC+ooXSBrh7Infy4l2XZEr/zuS3DiDMFm78Wp3yBFBlMCQ7kPzabte/TncKZXiwE0JfBVgY2pyCFNS+Txl5SVuB6sydTCEs5IRSkESN1LgC2ZY7bCHgxjG6G8rywsK0PcrhUsUw9v0QOip+RM2+5PY/ZPSK3RPr1LyqVqy2LNhfXx5y89lYOnX5bsSCTUJMXMSfhS2hJFaJJE3TjiG6yk7M5FFBXJbgeNZMYGD/QadJv1Q+UqvWxljtEjwhtLLMgvZbFAVKqETHhstsU1zSJHSz39erVMjg/5Ukvn/tQT0yVr2XW3/RMGcHyoI+I3JKumB2fMNPkFaXBfRcl47KYjqjbWLWAQ4da5ayL99Do034ygfUMNAyZEQkM2rCZ8waRy5tpFWVSCHrWSjqfvP7zKGENt1PX3rDtCAR+g4IaVZxVvrWEPt15NiQKcvjECCXdEFQXF+8tDrPR7BcgciGxbpIlh0OTV4GPJYjUfnQce9i6Ojh+2UlET+rBoUSOYbrau7ehfpm2U7Vqnsk7SqgFVKUqxebZOY+6YEFD+gBHCJQ6n09IjgEW5KPUlLB5Rehc5N6Eldawe4+5B+onT+Bv3FygTHK3Eh6e8vbHbOtfizuom/dCSHDFzlggSHokbq4zwJL61cy9m7KCwBZk3XgLOzMgIyeVGtgXCHv/qw7XqVag
-X-RazorGate-Vade-Verdict: clean 0
+X-SNCR-Rigid: 6A7161CE190B296E
+X-VadeSecure-score: verdict=clean score=30/300, class=clean
+X-RazorGate-Vade: dmFkZTG2/65a9qbm/wToKi4cFeRZVaLc+7RHS6SmnAJdMolPPEeDZSWyKcIyAT3cyzydyuRYHBjGcMUowBLLOkvkLMFAvC+Vn56p0gCDPAHj7xmDak7ETt1/WBgARJGAsiTDaGDMbGCUHV28B11qnOlCyUWmtsSBDyyYJJENEuEHN9gLmseYd6NI00dOVJBcylgs70qIRicke89baXjf/X1PFDy6M7NmyNlw0Qg4paSToIdDa4Ha3BViRQRV+iXM0n6fiUoVTU4lkYPYeFsL8cQ8wfA8UxH3AAbs8IrzrMrZL8lsHdOrqyLhkrm1ctzt1KqiTY4CNAa9PsD4GbEObsfEh83Kg5bjHhuq9ME10znunFZxOdLvuPoNVFu+tHxzIrsZkfJaG40TRsxKdqOhz8D51ye7jzr5m4HbvwcjqQG43gxegUL1ZYs1PLRnwxK+JaBgYltqd6ooUOQcXNScyc+GqcMU1X8p5Y+09RKU+lXVwxz4LrOQl/828w6qYZ22mIgfPeWHda2m19nLhuZw8ygV4TyILXGXztuKwqhsyHglDmpmIXmqH7TMkd5+GWbInIip7DXvzB+fLtgwVJsY7lZhZvid/5AcWViEws6Uw9DKVQsNQoq/GIQkgzlIHZwDXJ+hqqQQbmnEaIGAvprcB5vQFnpVdXcAYCAllcjn3jWJufGxMg
+X-RazorGate-Vade-Verdict: clean 30
 X-RazorGate-Vade-Classification: clean
-Received: from [192.168.1.109] (62.49.58.142) by btprdrgo001.btinternet.com (authenticated as jonturney@btinternet.com)
-        id 6A700E341965D6CE; Mon, 30 Nov 2026 22:15:24 +0000
-Message-ID: <263b7041-1ad3-42aa-b3a7-1297e5621921@dronecode.org.uk>
-Date: Mon, 30 Nov 2026 22:15:22 +0000
+Received: from [192.168.1.109] (62.49.58.142) by btprdrgo012.btinternet.com (authenticated as jonturney@btinternet.com)
+        id 6A7161CE190B296E for cygwin-patches@cygwin.com; Mon, 30 Nov 2026 22:38:16 +0000
+Message-ID: <40e98854-4981-49d6-b195-af86fe56cb1f@dronecode.org.uk>
+Date: Mon, 30 Nov 2026 22:38:15 +0000
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] gendef: fix SEH directives in AArch64 sigdelayed
-References: <9eed0ee5-428c-420a-9788-67d14368f3b1@arm.com>
- <69bf89b9-73dd-40eb-951f-356fbb7ff3d3@arm.com>
- <99c4757d-b886-411b-9887-464999d363a7@dronecode.org.uk>
- <58a2c092-09a0-4c61-944e-b29d5d27b257@dronecode.org.uk>
- <c301e89b-ae2a-4296-a538-df27c7a100eb@arm.com>
 From: Jon Turney <jon.turney@dronecode.org.uk>
+Subject: Re: The meaning of "Signed-off-by:" in patches
+Cc: cygwin-patches@cygwin.com
+References: <636bc5ac-7500-4d18-966d-ffb73d87da3c@dronecode.org.uk>
+ <96aba361-6358-403e-b2e8-a9f39000f4a4@SystematicSW.ab.ca>
+ <e9b5add5-05f6-4911-95fc-eca7384aa195@dronecode.org.uk>
+ <afdc1d88-4c58-4fc6-b2f2-4105b0f83c08@SystematicSw.ab.ca>
 Content-Language: en-GB
-Cc: cygwin-patches@cygwin.com, Mate Dimand <Mate.Dimand@arm.com>
-In-Reply-To: <c301e89b-ae2a-4296-a538-df27c7a100eb@arm.com>
+In-Reply-To: <afdc1d88-4c58-4fc6-b2f2-4105b0f83c08@SystematicSw.ab.ca>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-1.3 required=5.0 tests=BAYES_00,JMQ_SPF_NEUTRAL,KAM_DMARC_STATUS,MISSING_HEADERS,RCVD_IN_DNSWL_NONE,RCVD_IN_PBL,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=no autolearn_force=no version=3.4.6
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-1.3 required=5.0 tests=BAYES_00,JMQ_SPF_NEUTRAL,KAM_DMARC_STATUS,MISSING_HEADERS,RCVD_IN_DNSWL_NONE,RCVD_IN_MSPIKE_H4,RCVD_IN_MSPIKE_WL,RCVD_IN_PBL,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=no autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-On 24/11/2026 10:34, Máté Dimand wrote:
-> Hi Jon,
+On 23/10/2026 03:03, Brian Inglis wrote:
+> On 2026-10-22 10:22, Jon Turney wrote:
+>> On 18/10/2026 18:53, Brian Inglis wrote:
+>>> On 2026-10-18 04:56, Jon Turney wrote:
+>>>>
+>>>> I've made a (long overdue) revision to the "Contributing the the 
+>>>> Cygwin DLL" page [1], to state what we think "Signed-off-by:" in a 
+>>>> patch means (going forward), by reference to the DCO [2].
+>>>>
+>>>> Hopefully, this is uncontroversial and unproblematic, but please let 
+>>>> me know if you think otherwise...
+>>>>
+>>>> [1] https://cygwin.com/contrib/dll.html#before_starting_legal
+>>>> [2] https://developercertificate.org/
+>>>
+>>> Ignoring the DCO Copyright which does not imply it applies there, but it
+>>
+>> I don't understand what you are trying to say here.
 > 
-> Sorry for the delayed response. I can confirm that all Cygwin patches 
-> contributed by Arm employees (Máté Dimand, Evgeny Karpov, Igor 
-> Podgainoi), including past and future ones, follow the 2-clause BSD 
-> license (BSD-2-Clause).
+> The copyright is (c) Linux Foundation, which was confusing for me, and 
+> required re-reading everything to be sure what it meant.
 
-Thank you.
+That (only) applies to the text on that page.
+
+>>> would be worth while stating something like where the DCO is applied 
+>>> to the Cygwin project, authors, and contributors; also newlib licence is
+>>
+>> Sorry. Rather than being explicit, I assumed that it was clear from 
+>> context that I am only talking about changes to the winsup/ 
+>> subdirectory of the newlib-cygwin repository.
+> 
+> I think you have to be clear and distinguish here for new contributors.
+
+I am mindful of the point you make, but sometimes, context matters.
+
+This discussion is taking place on a mailing list called 
+"cygwin-patches", whose express purposes is for "submitting patches to 
+the Cygwin DLL".
+
+Also see the title of the page [1].
+
+>> Yes, as previously discussed ([1]), we should do something about 
+>> packages and ancillary programs in cygwin-apps and everything else, 
+>> but that is a task for another day, and preferably for someone who is 
+>> not me.
+>>
+>> [1] https://cygwin.com/pipermail/cygwin-apps/2024-November/043939.html
+>>
+>>> BSD, but Cygwin is LGPL3+?
+>>
+>> And?
+> 
+> We provide a BSD release which covers newlib, but should not really be 
+> necessary for just Cygwin winsup, should it, or is there some other reason?
+
+The reason is Red Hat. This is touched upon in [1].
+
+But I'd apparently forgotten about [3], which says that's no longer a 
+concern. So we can probably move to simply asking people to license 
+their changes for the Cygwin DLL under the LGPL.
+
+But I'm not going to change that unilaterally, so this will have to wait 
+until Corinna is available.
+
+[3] https://cygwin.com/pipermail/cygwin-patches/2025q3/014182.html
+
+>>> What should we be doing about GnuPG2 signed -S commits?
+>>> I could easily add that, but unsure what the infra and tooling is 
+>>> like for repo writers?
+>> I don't think there is any reason not to use signed commits.
+> 
+> So we should recommend -s -S and the other relevant headers?
+
+This already mentions -s for 'Signed-off-by:'
+
+The use of signed commits is, I think, a detail for the patch applier, 
+not the patch author.
+
+(Yes, everyone who can push should be using signed commits, but that's a 
+different topic for another discussion...)
