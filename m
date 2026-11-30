@@ -1,180 +1,58 @@
-Return-Path: <SRS0=KZKO=JT=nifty.ne.jp=takashi.yano@sourceware.org>
-Received: from mta-snd-e09.mail.nifty.com (mta-snd-e09.mail.nifty.com [106.153.227.121])
-	by sourceware.org (Postfix) with ESMTPS id F0C1F4B7A1DF
-	for <cygwin-patches@cygwin.com>; Mon, 30 Nov 2026 11:43:08 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org F0C1F4B7A1DF
-Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=nifty.ne.jp
-Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=nifty.ne.jp
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org F0C1F4B7A1DF
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=106.153.227.121
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796038989; cv=none;
-	b=I5PFU/oJbYrPGi+iWT3QTHrWA8ddObkCwD4qwnHEU3Gzv6dqWTO9xdUDGrC4tzirzyyf5eQnXLX/XIdMeUTsVQQNuyMA1PVjz9sR0m40SEV4J9dr90wWia0yIaFoHHNDpjqvvWM9l41bNxNdQkUtVFMWB9RvTaL1J88OqXGsKc0=
+Return-Path: <SRS0=rZ5b=JT=dronecode.org.uk=jon.turney@sourceware.org>
+Received: from btprdrgo001.btinternet.com (btprdrgo001.btinternet.com [65.20.50.6])
+	by sourceware.org (Postfix) with ESMTP id 35D224BCA412
+	for <cygwin-patches@cygwin.com>; Mon, 30 Nov 2026 22:15:30 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 35D224BCA412
+Authentication-Results: sourceware.org; dmarc=none (p=none dis=none) header.from=dronecode.org.uk
+Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=dronecode.org.uk
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 35D224BCA412
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=65.20.50.6
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796076930; cv=none;
+	b=AbBAp30q+u6kgEAk0PsDMwH6ftqdt1pkr97lwPM66PM9ZZmFwxlQhS8AiDWg1bOez8C1ccHbSFBJLpUJuWfbtBc6UQfpTGGtcFh4QkCF6fPASl42YvL5Ue6wG3lr47BMs7Ano3mZuQQJpgIF7JOFze98lQ4G3DxYT8DTkAK74NY=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1796038989; c=relaxed/simple;
-	bh=HZBcC1YCtuziJuUsHFT30JDrCN39VnCzd3xi3Wajo90=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version:DKIM-Signature; b=auoRX92NBFX+Ju6jpdkJAyK37nhbYh4nRPeTs2vyJU5YOetCcD61Y1uGbBFBLTYjsdV4O0PMz5Nhdo/YfJgjMvYdwKow6dy1kPJKhxh+T3cwJ+GZtPx2gprwuvyWITXRxFzTcoIcAT7GI/re1yhIkxfIS+u2LM0rcIxtE4tFqEA=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=IYW992au
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org F0C1F4B7A1DF
-Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=IYW992au
-Received: from HP-Z230 by mta-snd-e09.mail.nifty.com with ESMTP
-          id <20261130114306327.YEAM.60338.HP-Z230@nifty.com>;
-          Mon, 30 Nov 2026 20:43:06 +0900
-From: Takashi Yano <takashi.yano@nifty.ne.jp>
-To: cygwin-patches@cygwin.com
-Cc: Takashi Yano <takashi.yano@nifty.ne.jp>
-Subject: [PATCH v2] Cygwin: pty: Do not use terminfo to determine the terminal capability
-Date: Mon, 30 Nov 2026 20:42:44 +0900
-Message-ID: <20261130114259.192-1-takashi.yano@nifty.ne.jp>
-X-Mailer: git-send-email 2.51.0
+	t=1796076930; c=relaxed/simple;
+	bh=hTkmiXTNIAX4X32beuMjg/d+Hc8PLkVnT5IsINdvPPc=;
+	h=Message-ID:Date:MIME-Version:Subject:From; b=WveemP8wnbHR35CbyrkNn7/hqrqLZeoNTJF7YQH/2QqsyL0jDxQU0kXplenxvWyODvXdDsie7S5sstLDvk6GRzK35XbLvTGcCbW7B3fcXSd6r44TtpdLhK22Avw3X8jarUqpWD7eSVJclO1K7DsxcPy0gxP5pLX9zKwC37pSwhI=
+ARC-Authentication-Results: i=1; sourceware.org
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 35D224BCA412
+Authentication-Results: btinternet.com;
+    auth=pass (PLAIN) smtp.auth=jonturney@btinternet.com
+X-Originating-IP: [62.49.58.142]
+X-OWM-Source-IP: 62.49.58.142
+X-OWM-Env-Sender: jon.turney@dronecode.org.uk
+X-SNCR-Rigid: 6A700E341965D6CE
+X-VadeSecure-score: verdict=clean score=0/300, class=clean
+X-RazorGate-Vade: dmFkZTEC+ooXSBrh7Infy4l2XZEr/zuS3DiDMFm78Wp3yBFBlMCQ7kPzabte/TncKZXiwE0JfBVgY2pyCFNS+Txl5SVuB6sydTCEs5IRSkESN1LgC2ZY7bCHgxjG6G8rywsK0PcrhUsUw9v0QOip+RM2+5PY/ZPSK3RPr1LyqVqy2LNhfXx5y89lYOnX5bsSCTUJMXMSfhS2hJFaJJE3TjiG6yk7M5FFBXJbgeNZMYGD/QadJv1Q+UqvWxljtEjwhtLLMgvZbFAVKqETHhstsU1zSJHSz39erVMjg/5Ukvn/tQT0yVr2XW3/RMGcHyoI+I3JKumB2fMNPkFaXBfRcl47KYjqjbWLWAQ4da5ayL99Do034ygfUMNAyZEQkM2rCZ8waRy5tpFWVSCHrWSjqfvP7zKGENt1PX3rDtCAR+g4IaVZxVvrWEPt15NiQKcvjECCXdEFQXF+8tDrPR7BcgciGxbpIlh0OTV4GPJYjUfnQce9i6Ojh+2UlET+rBoUSOYbrau7ehfpm2U7Vqnsk7SqgFVKUqxebZOY+6YEFD+gBHCJQ6n09IjgEW5KPUlLB5Rehc5N6Eldawe4+5B+onT+Bv3FygTHK3Eh6e8vbHbOtfizuom/dCSHDFzlggSHokbq4zwJL61cy9m7KCwBZk3XgLOzMgIyeVGtgXCHv/qw7XqVag
+X-RazorGate-Vade-Verdict: clean 0
+X-RazorGate-Vade-Classification: clean
+Received: from [192.168.1.109] (62.49.58.142) by btprdrgo001.btinternet.com (authenticated as jonturney@btinternet.com)
+        id 6A700E341965D6CE; Mon, 30 Nov 2026 22:15:24 +0000
+Message-ID: <263b7041-1ad3-42aa-b3a7-1297e5621921@dronecode.org.uk>
+Date: Mon, 30 Nov 2026 22:15:22 +0000
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] gendef: fix SEH directives in AArch64 sigdelayed
+References: <9eed0ee5-428c-420a-9788-67d14368f3b1@arm.com>
+ <69bf89b9-73dd-40eb-951f-356fbb7ff3d3@arm.com>
+ <99c4757d-b886-411b-9887-464999d363a7@dronecode.org.uk>
+ <58a2c092-09a0-4c61-944e-b29d5d27b257@dronecode.org.uk>
+ <c301e89b-ae2a-4296-a538-df27c7a100eb@arm.com>
+From: Jon Turney <jon.turney@dronecode.org.uk>
+Content-Language: en-GB
+Cc: cygwin-patches@cygwin.com, Mate Dimand <Mate.Dimand@arm.com>
+In-Reply-To: <c301e89b-ae2a-4296-a538-df27c7a100eb@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1796038986;
- bh=+sgWqofUN4hOTMtiV2AEi/cL5VIXjWfZvVoJHe+HiZM=;
- h=From:To:Cc:Subject:Date;
- b=IYW992auZ6PVQoIAjP/HXM781QFGN9JxCVndD8RNjCEdTg8NBgLR5Vbo0Yob2Z/m6zFWNHq+
- KpS3zQ6VRQdJtZIufKJeDozyZTLk7wOj7Y5i68MhXefRDmaYaD4FrtA5o2q95ybp4ewu2zxvkq
- SJG7M/IMdgY2vmVMBdfVD3fEd7qWszVqejdwqCG8EqnK3KP1RFQs9FjW5LVkAds/NjVbltIDFz
- GhhAowzuJ3XMIeg9shQ3ayCjowqB6dbFdvflj/mdlKnkr8D00U3EOnNBLuIoV5zBA86Fa9xUoP
- MaWIi3MgP15047NngjoxvSZNST2HNhXbT82KNtU5YiNALSDw==
-X-Spam-Status: No, score=-10.5 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+X-Spam-Status: No, score=-1.3 required=5.0 tests=BAYES_00,JMQ_SPF_NEUTRAL,KAM_DMARC_STATUS,MISSING_HEADERS,RCVD_IN_DNSWL_NONE,RCVD_IN_PBL,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=no autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-Currently, pty checks whether the terminal has ANSI escape sequences
-support which is needed by pseudo console using terminfo. If not, pty
-does not start psuedo console. However, it does not seem natural for
-a POSIX emulation layer to refer to terminfo. This patch disables
-terminfo lookups and relying solely on checking the CSI6n responce
-with a timeout.
+On 24/11/2026 10:34, Máté Dimand wrote:
+> Hi Jon,
+> 
+> Sorry for the delayed response. I can confirm that all Cygwin patches 
+> contributed by Arm employees (Máté Dimand, Evgeny Karpov, Igor 
+> Podgainoi), including past and future ones, follow the 2-clause BSD 
+> license (BSD-2-Clause).
 
-Fixes: 4e08fe42c9f3 ("Cygwin: pty: Disable pseudo console if TERM does not have CSI6n.")
-Signed-off-by: Takashi Yano <takashi.yano@nifty.ne.jp>
-Reviewed-by:
----
- winsup/cygwin/fhandler/pty.cc | 85 +++++++----------------------------
- 1 file changed, 16 insertions(+), 69 deletions(-)
-
-diff --git a/winsup/cygwin/fhandler/pty.cc b/winsup/cygwin/fhandler/pty.cc
-index 6d0183f5d..f06058c13 100644
---- a/winsup/cygwin/fhandler/pty.cc
-+++ b/winsup/cygwin/fhandler/pty.cc
-@@ -4274,80 +4274,32 @@ fhandler_pty_slave::close_pseudoconsole (tty *ttyp, DWORD force_switch_to)
-     }
- }
- 
--static bool
--has_ansi_escape_sequences (const WCHAR *env)
-+bool
-+fhandler_pty_slave::term_has_pcon_cap (const WCHAR *env)
- {
-+  if (get_ttyp ()->pcon_cap_checked)
-+    return get_ttyp ()->has_csi6n;
-+
-   /* Retrieve TERM name */
-   const char *term = NULL;
-   char term_str[260];
-   if (env)
-     {
--    for (const WCHAR *p = env; *p != L'\0'; p += wcslen (p) + 1)
--      if (swscanf (p, L"TERM=%236s", term_str) == 1)
--	{
--	  term = term_str;
--	  break;
--	}
-+      for (const WCHAR *p = env; *p != L'\0'; p += wcslen (p) + 1)
-+	if (swscanf (p, L"TERM=%236s", term_str) == 1)
-+	  {
-+	    term = term_str;
-+	    break;
-+	  }
-     }
-   else
-     term = getenv ("TERM");
- 
--  if (!term)
--    return false;
--
--  /* If cursor_home is not "\033[H", terminal is not supposed to
--     support ANSI escape sequences. */
--  char tinfo[260];
--  __small_sprintf (tinfo, "/usr/share/terminfo/%02x/%s", term[0], term);
--  path_conv path (tinfo);
--  WCHAR wtinfo[260];
--  path.get_wide_win32_path (wtinfo);
--  HANDLE h;
--  h = CreateFileW (wtinfo, GENERIC_READ, FILE_SHARE_READ,
--		   NULL, OPEN_EXISTING, 0, NULL);
--  if (h == NULL)
--    return false;
--  char terminfo[4096];
--  DWORD n;
--  ReadFile (h, terminfo, sizeof (terminfo), &n, 0);
--  CloseHandle (h);
--
--  int num_size = 2;
--  if (*(int16_t *)terminfo == 01036 /* MAGIC2 */)
--    num_size = 4;
--  const int name_pos = 12; /* Position of terminal name */
--  const int name_size = *(int16_t *) (terminfo + 2);
--  const int bool_count = *(int16_t *) (terminfo + 4);
--  const int num_count = *(int16_t *) (terminfo + 6);
--  const int str_count = *(int16_t *) (terminfo + 8);
--  const int str_size = *(int16_t *) (terminfo + 10);
--  const int cursor_home = 12; /* cursor_home entry index */
--  if (cursor_home >= str_count)
--    return false;
--  int str_idx_pos = name_pos + name_size + bool_count + num_size * num_count;
--  if (str_idx_pos & 1)
--    str_idx_pos ++;
--  const int16_t *str_idx = (int16_t *) (terminfo + str_idx_pos);
--  const char *str_table = (const char *) (str_idx + str_count);
--  if (str_idx + cursor_home >= (int16_t *) (terminfo + n))
--    return false;
--  if (str_idx[cursor_home] == -1)
--    return false;
--  const char *cursor_home_str = str_table + str_idx[cursor_home];
--  if (cursor_home_str >= str_table + str_size)
--    return false;
--  if (cursor_home_str >= terminfo + n)
--    return false;
--  if (strcmp (cursor_home_str, "\033[H") != 0)
--    return false;
--  return true;
--}
--
--bool
--fhandler_pty_slave::term_has_pcon_cap (const WCHAR *env)
--{
--  if (get_ttyp ()->pcon_cap_checked)
--    return get_ttyp ()->has_csi6n;
-+  if (!term || !*term || strcmp (term, "dumb") == 0)
-+    {
-+      get_ttyp ()->pcon_cap_checked = true;
-+      return false;
-+    }
- 
-   DWORD n;
-   char buf[1024];
-@@ -4355,10 +4307,6 @@ fhandler_pty_slave::term_has_pcon_cap (const WCHAR *env)
-   int len;
-   int wait_cnt = 0;
- 
--  /* Check if terminal has ANSI escape sequence. */
--  if (!has_ansi_escape_sequences (env))
--    goto maybe_dumb;
--
-   /* Check if terminal has CSI6n */
-   WaitForSingleObject (input_mutex, mutex_timeout);
-   /* Set pcon_activated and pcon_start so that the response
-@@ -4410,7 +4358,6 @@ not_has_csi6n:
-   get_ttyp ()->pcon_start = false;
-   get_ttyp ()->pcon_activated = false;
-   ReleaseMutex (input_mutex);
--maybe_dumb:
-   get_ttyp ()->pcon_cap_checked = true;
-   return false;
- }
--- 
-2.51.0
-
+Thank you.
