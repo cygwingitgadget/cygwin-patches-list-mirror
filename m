@@ -1,171 +1,133 @@
-Return-Path: <SRS0=lnbL=JU=SystematicSW.ab.ca=Brian.Inglis@sourceware.org>
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by sourceware.org (Postfix) with ESMTPS id 4AEA64BCA2D0
-	for <cygwin-patches@cygwin.com>; Tue,  1 Dec 2026 05:51:37 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 4AEA64BCA2D0
-Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=SystematicSW.ab.ca
-Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=SystematicSW.ab.ca
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 4AEA64BCA2D0
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=216.40.44.16
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796104297; cv=none;
-	b=PlFKHVy8ZdVwGFbPhvJdU+TZCv5hCcMlSX9shAtnLjoF3X9yWBie2A1aoQCbm3L6NeCDqb1CzwqNUky4DaDFaFfae+BxNYbzsPKTfLu7PH6KKBTuE9QWYSy8e3lK8wwaxnzF9oxg5iL52d3ru2UbQmgHTCq/9HUyzXTLYmfD5WI=
+Return-Path: <SRS0=kLDN=JU=gmail.com=elennaro@sourceware.org>
+Received: from mail-ed1-x536.google.com (mail-ed1-x536.google.com [IPv6:2a00:1450:4864:20::536])
+	by sourceware.org (Postfix) with ESMTPS id 64BD04BA5433
+	for <cygwin-patches@cygwin.com>; Tue,  1 Dec 2026 19:16:48 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 64BD04BA5433
+Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=gmail.com
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 64BD04BA5433
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=2a00:1450:4864:20::536
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796152608; cv=none;
+	b=dYEfOwh/F25gixDVECXSSQ3Ny5w5SCAHHkiCvYJZm4niZeeVYNn/WP+gOB0GQzsVji0K5VNT9NBGDM7OU7Fp3qsv066GSs2l1xeSG2jjiORYECSJpRUGfG83Nvh09weMmo9nkeCwZ7BxE5cdmAkxsVvExd7RfPh1roisrAAFa28=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1796104297; c=relaxed/simple;
-	bh=TxCUPi8zPoLiLAmnrz9YIgl6p5oiOijkk1qO7mL8p2M=;
-	h=Message-ID:Date:MIME-Version:From:Subject:To:DKIM-Signature; b=iMbaKO/ushJXFbnh5a5haxb5aVN/J3kCBpTgEVo1oU8ZY6C1ppZ47VRUVFDF0hq8ROYAlq2/MaBCcI2JV6GK1uGL9g8SpmZXwGSIZaiCh/DxElSmOAoxMIeMnZDyz/8K2FP2DbbdgarnGH9Ufjf/iijZNmPutT8PGsO1+qVdiIo=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=SystematicSW.ab.ca header.i=@SystematicSW.ab.ca header.a=rsa-sha256 header.s=he header.b=Jpstg6Z3
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 4AEA64BCA2D0
+	t=1796152608; c=relaxed/simple;
+	bh=AuwEyN+0yLFOISi9wyaYNHXPSPMpA0rkYW17XJz4uUE=;
+	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version; b=i2WrBcN/EHo+0gK+PkjgLCEJkHXUlQPO85SAO3miICesewGzb+N/0fZwZ2Hys3auFPtTifBJCfeA610FEZlqd3ri7k4u1BXQNWKgedCBWW4RAXmLqjqE7qf1L1jCXaHG4v4oZarkdJmUp5WFQ8qlV/l8lQL0TuCtG5npkI5Ohps=
+ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnRlY2xF
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 64BD04BA5433
 Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=SystematicSW.ab.ca header.i=@SystematicSW.ab.ca header.a=rsa-sha256 header.s=he header.b=Jpstg6Z3
-Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id CD5E41402B6
-	for <cygwin-patches@cygwin.com>; Tue,  1 Dec 2026 05:51:36 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: Brian.Inglis@SystematicSW.ab.ca) by omf03.hostedemail.com (Postfix) with ESMTPA id 50FAF6000A
-	for <cygwin-patches@cygwin.com>; Tue,  1 Dec 2026 05:51:35 +0000 (UTC)
-Message-ID: <28284920-33d8-4fc4-9fc9-8db9c5393a54@SystematicSW.ab.ca>
-Date: Mon, 30 Nov 2026 23:51:34 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnRlY2xF
+Received: by mail-ed1-x536.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso8124008a12.2
+        for <cygwin-patches@cygwin.com>; Tue, 01 Dec 2026 11:16:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796152607; x=1796757407; darn=cygwin.com;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Le35tO4hhKx51iKHrkDi9DfPi7onxBf+ZrA47FfHDXY=;
+        b=qnRlY2xFflv2XJ3LP71L0hFYqY9S9BSJc1po822LQa2+xFoah8SvMEtEdHLoqwET9M
+         LRsckeTDy6CQjuSRLYhANrZGyLupGFAioMav+TR7uHleRuYB8VPh4LyIVbBa1pKCaEo7
+         Vi1oA+5eMAjWPZVhYOkTnUYAsI+viejcCce+rCtcrQUk1AfNyjNMD6cmskUu5QFdTg+Y
+         qMx9RASIZ3YM1aFfaF+eNex2XQZvvsctw+x/0290FUQROXvRh5zZgmuSj6Ut6PxtBLTz
+         1ERxpxAfQrZffZiNSLiYI4jVI+jyFdDgcDF42Zlanl7egqEQ4KZHy3C4jWgc6iI1tHtz
+         DTPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796152607; x=1796757407;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Le35tO4hhKx51iKHrkDi9DfPi7onxBf+ZrA47FfHDXY=;
+        b=GxCaLjYnQgnn0mBqt2zuKAjoiZTPqllor57eiPlBLT0yMAFmtWlLtbkcKho6MWJv0K
+         4DnSAk7qG0qcArxgwQGlFdzCcbKMKuW+dbcH7wtVHwMdEs/z5JPHbzrBGVMYG8PCbaZN
+         BmziNrt3wNipR+RQZ9MfSwKXoQqVRgsUo58ecxUgOCAZj0xFLG8lLkF0vGtQKsRFUyUS
+         G81TxnQFK5RguC6IlJJkHDj85vw6SjGTGd3gLqQ3xP6aoq3zWWBEFiGO4Q4C/dp5sbl0
+         b5G6iRRkX1dIeaum4+M/jhNiJi6QQGolZbarqdPGPXHIqx4k7CDX267fKYMiWAMl05mn
+         lXCA==
+X-Gm-Message-State: APuU4Z+YjS8iz0g7dCxn7KFW+ResTRs1RJBXRchgwZTcyvet7F87AR/L
+	jMc5rpx/uyM8N9xdECID2Gbke47YV7+XQBSuzu5ErZoBx4IVotr9Es1ZwbKcAB8h
+X-Gm-Gg: AZFdTZdZ4Se9QQtBpe1JIrEwhkGiboNbuBkqEZFS2VBhRDI3xC6HBaWplFZ0mu0exFX
+	2hAaFIdVsMK7jd8evjnZ9yacLZVaHk2Ezd/QIsfbc3nMX0PeMC1g3angrdSjUaKRQN0z64UX7rL
+	aMIXRluU//ycG7igeGztkjdvPqdAaRHuZKtCw/8FPFxex+GwUWQhvO8BcUk7b5KjrDe1uBHlc1X
+	TmeeoXT4z0riaFhwoyv3TqhyNa0oiv3TPvMAI9tnN/rYImbvMJa+BFuhCKCuwWM/SoS8Mr2c2lH
+	uUm2NVKZNf0VB8PtVEbgP+u3KFdD3cPLUw4njj32yY+g0RDEGUS+aCk2eJ1OwiQA14Z2oaOr6dU
+	UigafKkijLkGQezKhqKJ2XFEDyolMwlX5RjkSsPF/wBh2tyhfp1YtxQpm9NekjLzLpQLrvVgyAx
+	O09NQAZZMIwdGov/mInAGhyNhIDTyg+x0oQCj5TzZ/8e0joIDEqZzeMKeYP6yCUdz4PTs3bb1zS
+	WGbrQ55j9xulcWgg/aLveXnQL1MlxAXyomjFs/Ni9HSgocMl+jiyI8/TAUhVR+PHeN7k9ZPG8cU
+	t13Mu/TxkFY+vZyp5nU4lZCiMnLgPKJ53w==
+X-Received: by 2002:a17:907:10cb:b0:c42:2f4e:522a with SMTP id a640c23a62f3a-c513a8584a9mr2291942166b.25.1796152607088;
+        Tue, 01 Dec 2026 11:16:47 -0800 (PST)
+Received: from SAN-PC ([188.123.131.92])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51fd431524sm297351266b.32.2026.12.01.11.16.46
+        for <cygwin-patches@cygwin.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 11:16:46 -0800 (PST)
+From: Elennaro <elennaro@gmail.com>
+To: cygwin-patches@cygwin.com
+Subject: [PATCH] Cygwin: /proc/registry: close root key handle in open_key
+Date: Tue,  1 Dec 2026 23:14:16 +0400
+Message-ID: <20261201191416.2043-1-elennaro@gmail.com>
+X-Mailer: git-send-email 2.54.0.windows.1
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Brian Inglis <Brian.Inglis@SystematicSW.ab.ca>
-Reply-To: Cygwin Patches <cygwin-patches@cygwin.com>
-Subject: Re: The meaning of "Signed-off-by:" in patches
-Content-Language: en-GB
-To: Cygwin Patches <cygwin-patches@cygwin.com>
-References: <636bc5ac-7500-4d18-966d-ffb73d87da3c@dronecode.org.uk>
- <96aba361-6358-403e-b2e8-a9f39000f4a4@SystematicSW.ab.ca>
- <e9b5add5-05f6-4911-95fc-eca7384aa195@dronecode.org.uk>
- <afdc1d88-4c58-4fc6-b2f2-4105b0f83c08@SystematicSw.ab.ca>
- <40e98854-4981-49d6-b195-af86fe56cb1f@dronecode.org.uk>
-Organization: Systematic Software
-In-Reply-To: <40e98854-4981-49d6-b195-af86fe56cb1f@dronecode.org.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: 50FAF6000A
-X-Stat-Signature: ob7udf4zpk9a7d4fhnkxnxrbdbayz7hg
-X-Spam-Status: No, score=-2.4 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,RCVD_IN_DNSWL_NONE,SPF_HELO_PASS,SPF_PASS,TXREP,UNPARSEABLE_RELAY shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
-X-Session-Marker: 427269616E2E496E676C69734053797374656D6174696353572E61622E6361
-X-Session-ID: U2FsdGVkX1/20oqQ9swz4q/r3CdIRt3ccW3SJJ5l7ig=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=SystematicSW.ab.ca; h=message-id:date:mime-version:from:reply-to:subject:to:references:in-reply-to:content-type:content-transfer-encoding; s=he; bh=UohthSP4OFAHQy8KNOkueH3djFFBE7Fddc78+wvbLhw=; b=Jpstg6Z3J3qXr/9qyN1Sl+3iMeUBpAJonNxnOrsl56Y/UD3vwMU9S5nba74HuQKa/eLgAxLq5lS0fhCOtJWCmebRkyvTw39TLGn5RHuh6brTAHX0cso/i/LDvTAlw0o6P8r3Tmqndr+SDSqY2s6CDewJ2NrSO7Nxxw8tUDKUWCTH++5vaJl9j3NkTSEIDvrOXmbvYJJgVrsuq3MbwKTNlQT5sePVyFkok7h1moDEwuxqXZto6BT/3kSYvTf2HecHS5fipc+VahL3eXhZ0pDakqU05xO0zgToSxP60NJlI3KxOfyVxwYhlw5JKZBVlKeYYA+XAaLwnlC4KKrRoJbY9g==
-X-HE-Tag: 1796104295-259424
-X-HE-Meta: U2FsdGVkX1+QtARrafr9DrXbDi1J9c18XcWYMC1loVhCUgDEwEEVgYUHqGQR/mhtVQq9wd2CWKnv0QUX5Ab8PoBw9Wc+IHUVzJj7LIwDn/ToJaLVInG1GZip0yVy2vt0ZmbrILWGiOnqJM8V/F8lbtz9z1CYUZlFfB2vB5wTRfhq5xbQPCoG8Mc6gwBuJJ/0xo81y54OoNwYtSP0DAhKBxClQLZqlu1FrHdW6WsfBMwvc/Uy+3AgMPrWHc5FZJwVmRIk0Ns8o97ODshmwlBxiGM34uT0HGt2ot1QW4ohbZ65ZWXEHv3MfIJNs+x0F1yUJtJQeRHV77IvGarCSazQk+tgxIoZQ96iO6I47KNdeTSDC3v91dt7ukEm80aTnqVZH2P2wwVPGe6aobfRRQQkhp/jfoAk7sqkNAfemeHhL5gJy9GPlWaPcKaC1mu2UT7M3HnkWnEASQ2pp0SM/jgtGROgKmilad6JEx8etXGqS9pMgRSAizth54NDUUitT/ZBflrprwaof2/lK4ywT6XP2b/2/YpJazykMCkfPna22cxi5asiBxqb94/nECJHRLCtXkFlcuEbV+RBpgp8wPT6tG8LhnPnxXh7NQFACx+PsuTIQ6KcUgSnpg==
+X-Spam-Status: No, score=-12.8 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FROM,GIT_PATCH_0,RCVD_IN_DNSWL_NONE,RCVD_IN_PBL,SPF_HELO_NONE,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-On 2026-11-30 16:38, Jon Turney wrote:
-> On 23/10/2026 03:03, Brian Inglis wrote:
->> On 2026-10-22 10:22, Jon Turney wrote:
->>> On 18/10/2026 18:53, Brian Inglis wrote:
->>>> On 2026-10-18 04:56, Jon Turney wrote:
->>>>>
->>>>> I've made a (long overdue) revision to the "Contributing the the Cygwin 
->>>>> DLL" page [1], to state what we think "Signed-off-by:" in a patch means 
->>>>> (going forward), by reference to the DCO [2].
->>>>>
->>>>> Hopefully, this is uncontroversial and unproblematic, but please let me 
->>>>> know if you think otherwise...
->>>>>
->>>>> [1] https://cygwin.com/contrib/dll.html#before_starting_legal
->>>>> [2] https://developercertificate.org/
->>>>
->>>> Ignoring the DCO Copyright which does not imply it applies there, but it
->>>
->>> I don't understand what you are trying to say here.
->>
->> The copyright is (c) Linux Foundation, which was confusing for me, and 
->> required re-reading everything to be sure what it meant.
-> 
-> That (only) applies to the text on that page.
-> 
->>>> would be worth while stating something like where the DCO is applied to the 
->>>> Cygwin project, authors, and contributors; also newlib licence is
->>>
->>> Sorry. Rather than being explicit, I assumed that it was clear from context 
->>> that I am only talking about changes to the winsup/ subdirectory of the 
->>> newlib-cygwin repository.
->>
->> I think you have to be clear and distinguish here for new contributors.
-> 
-> I am mindful of the point you make, but sometimes, context matters.
-> 
-> This discussion is taking place on a mailing list called "cygwin-patches", whose 
-> express purposes is for "submitting patches to the Cygwin DLL".
-> 
-> Also see the title of the page [1].
+open_key() fetches the root key via fetch_hkey().  Since commit
+b2ec6677eda5, fetch_hkey() returns a real handle for HKEY_CLASSES_ROOT,
+HKEY_CURRENT_USER and HKEY_CURRENT_CONFIG, opened with
+RegOpenUserClassesRoot(), RegOpenCurrentUser() and RegOpenKeyExW().
+open_key() closes the parent key only if parentOpened is set, and that
+flag is only set for subkeys, so the root handle leaks as soon as the
+path has a second component.
 
-You are assuming from that all contributors understand all the context and all 
-the rules.
-People submit patches because there are issues they feel need fixed.
+Every stat(), open() and opendir() below these roots leaks a handle.
+A tree walk below /proc/registry/HKEY_CURRENT_USER piles up about
+10,000 key handles per second, and the kernel paged pool grows with
+them (pool tags "Key " and "VReg") until the process exits.
+HKEY_LOCAL_MACHINE and HKEY_USERS are not affected, because
+fetch_hkey() returns the predefined handle for them.
 
-Perhaps section "Before you get started (legal)" needs moved up below the first 
-section.
+Set parentOpened for the root key when it is a real handle, using the
+same "handle < HKEY_CLASSES_ROOT" test as fhandler_registry::close().
+Predefined handles are still never closed.
 
->>> Yes, as previously discussed ([1]), we should do something about packages and 
->>> ancillary programs in cygwin-apps and everything else, but that is a task for 
->>> another day, and preferably for someone who is not me.
->>>
->>> [1] https://cygwin.com/pipermail/cygwin-apps/2024-November/043939.html
-     [4]
->>>> BSD, but Cygwin is LGPL3+?
->>>
->>> And?
->>
->> We provide a BSD release which covers newlib, but should not really be 
->> necessary for just Cygwin winsup, should it, or is there some other reason?
-> 
-> The reason is Red Hat. This is touched upon in [1].
-> 
-> But I'd apparently forgotten about [3], which says that's no longer a concern. 
-> So we can probably move to simply asking people to license their changes for the 
-> Cygwin DLL under the LGPL.
-> 
-> But I'm not going to change that unilaterally, so this will have to wait until 
-> Corinna is available.
-> 
-> [3] https://cygwin.com/pipermail/cygwin-patches/2025q3/014182.html
-> 
->>>> What should we be doing about GnuPG2 signed -S commits?
->>>> I could easily add that, but unsure what the infra and tooling is like for 
->>>> repo writers?
->>> I don't think there is any reason not to use signed commits.
->>
->> So we should recommend -s -S and the other relevant headers?
-> 
-> This already mentions -s for 'Signed-off-by:'
-> 
-> The use of signed commits is, I think, a detail for the patch applier, not the 
-> patch author.
-> 
-> (Yes, everyone who can push should be using signed commits, but that's a 
-> different topic for another discussion...)
+Addresses: https://cygwin.com/pipermail/cygwin/2026-October/260140.html
+Fixes: b2ec6677eda5 ("Fix memory and handle leaks due to fdopendir:")
+Signed-off-by: Elennaro <elennaro@gmail.com>
+---
+I provide this patch to the Cygwin sources under the 2-clause BSD
+license.
 
-Under the first section, the newlib note:
+Measured on msys2-runtime 3.6.9 (Git for Windows, Cygwin 3.6 based),
+unpatched: a 20 second tree walk below
+/proc/registry/HKEY_CURRENT_USER raised the process's handles on that
+key from 0 to about 210,000, pool tag "Key " from 4 to 59 MB and
+"VReg" from 1 to 43 MB.  All of it returns to baseline when the
+process exits.  The same walk below /proc/registry/HKEY_USERS stays
+flat at about 170 handles.  The original reporter says the
+3.7.0-0.618 test release leaks as well.
 
-"Note: The newlib library (used by Cygwin for some common "libc"-like functions) 
-has different contribution rules. See their project page for more information."
+I have not built a patched DLL; the change follows the code path
+above and mirrors the existing close() logic.  Downstream report:
+https://github.com/msys2/msys2-runtime/issues/369
 
-needs changed to read something more like:
+ winsup/cygwin/fhandler/registry.cc | 3 +++
+ 1 file changed, 3 insertions(+)
 
-(used by Cygwin as libc for most functions not requiring to access the MS 
-Windows API)
-
-and that COPYING.NEWLIB licence file RH statement (1) suffers from extreme link 
-and content bit rot, and needs updated to reference some actual licence under 
-the OSI list.
-"A copy of this license is available at http://www.opensource.org/licenses.", 
-appears to be meaningless, as Red Hat matches nothing in the OSI list, the 
-earliest archive.org links are dead redirects, and the actual documents have 
-links to licence *templates* similar to current licences.
-Those statements match nothing in the OSI or SPDX license lists which contains 
-or is derived from BSD, with less than a 50% match for anything, as is says 
-nothing about with/without fee, nor anything about retention of copyrights, 
-notices, or conditions.
-The SPDX License Diff tool recommends picking from Any-OSI! ;^>
-
+diff --git a/winsup/cygwin/fhandler/registry.cc b/winsup/cygwin/fhandler/registry.cc
+index 26ee05f..06f9e37 100644
+--- a/winsup/cygwin/fhandler/registry.cc
++++ b/winsup/cygwin/fhandler/registry.cc
+@@ -1091,6 +1091,9 @@ open_key (const char *name, REGSAM access, DWORD wow64, bool isValue)
+ 	  if (hKey == (HKEY) INVALID_HANDLE_VALUE)
+ 	    return hKey;
+ 	  hParentKey = hKey;
++	  /* HKCR, HKCU and HKCC are real handles opened by fetch_hkey (),
++	     predefined handles must not be closed. */
++	  parentOpened = (hKey < HKEY_CLASSES_ROOT);
+ 	}
+     }
+   return hKey;
 -- 
-Take care. Thanks, Brian Inglis              Calgary, Alberta, Canada
+2.54.0.windows.1
 
-La perfection est atteinte                   Perfection is achieved
-non pas lorsqu'il n'y a plus rien à ajouter  not when there is no more to add
-mais lorsqu'il n'y a plus rien à retrancher  but when there is no more to cut
-                                 -- Antoine de Saint-Exupéry
