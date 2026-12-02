@@ -1,107 +1,136 @@
 Return-Path: <SRS0=YSog=JV=dronecode.org.uk=jon.turney@sourceware.org>
 Received: from btprdrgo009.btinternet.com (btprdrgo009.btinternet.com [65.20.50.46])
-	by sourceware.org (Postfix) with ESMTP id 460BA4BAB574
-	for <cygwin-patches@cygwin.com>; Wed,  2 Dec 2026 13:02:50 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 460BA4BAB574
+	by sourceware.org (Postfix) with ESMTP id C07B84BAB575
+	for <cygwin-patches@cygwin.com>; Wed,  2 Dec 2026 13:02:51 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org C07B84BAB575
 Authentication-Results: sourceware.org; dmarc=none (p=none dis=none) header.from=dronecode.org.uk
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=dronecode.org.uk
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 460BA4BAB574
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org C07B84BAB575
 Authentication-Results: sourceware.org; arc=none smtp.remote-ip=65.20.50.46
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796216570; cv=none;
-	b=Efjt43U7UMyhaSv2jTZ33e+/wyUzJHZTPDJ/pnsIffTYKbuC3mV5w3wqWDV5qEg7QNgW3+kAPUZ03vLBhye9w6M5q1UzhClx7UPOuxRMugVt+uHKaeC/ayBSfTraitbSqPhaWuTDHJdnPm5GQq5gMa0J0SmCmlYr8YwVCMi1o3U=
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796216572; cv=none;
+	b=rRuZGXcQDKys7V/pKkBLaZ4OCG8coSUoAVu/CVPh1V3OqxUVxneOv3UvDIEEO+JicgsvlOUcH3glmzprZxLzHlsfel/BtO2TruUgbsbEtHXiEdYeLpUraWRPMSAmR/9lE5Mu4E1CgObPj0A9fRdlcynH4GHiO/rvRTy9zmptZBE=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1796216570; c=relaxed/simple;
-	bh=6bNdFHnq3HgaP3JgtpSvC8N10XY8Lo3u+ij3NTIoVm8=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version; b=gFURo3bznUDLkQOmoLQphKFzXPB46AnYN1n8HHjU0OVF8mJU4RdJ3gEccxHIZiTb8Qu+JoIEAncKapx9MENlrtX6mLlueVOX5Tnp5w7ESd7s8T1/dahCMwyECj0L6kIecA4OK5SOyncfsqwLnhXua5xur+e69QQbOOF9w67JM8Y=
+	t=1796216572; c=relaxed/simple;
+	bh=GKOHD02UCWnucATdUkWobe8cvhgduA9Nl4E4N/ogpPM=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version; b=rLxCMbW8QaLan/Agk6CiIXgcDf+91a90g+qjSDmoyGd4vKnvvuJ9RGtL7mPuYQo/zTyCzts/T9d6QPLPL5cF1IblFvnEW0dFzyjLI4iUFO5b7cd3X7+FqtiJvGWkhzU26h4JZYNhm9aX8DbavimGfZLeDaqDMvI4M61p7rc8sso=
 ARC-Authentication-Results: i=1; sourceware.org
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 460BA4BAB574
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org C07B84BAB575
 Authentication-Results: btinternet.com; none
 X-Originating-IP: [62.49.58.142]
 X-OWM-Source-IP: 62.49.58.142
 X-OWM-Env-Sender: jon.turney@dronecode.org.uk
-X-SNCR-Rigid: 6A715FF319571184
+X-SNCR-Rigid: 6A715FF3195711C9
 X-VadeSecure-score: verdict=clean score=0/300, class=clean
-X-RazorGate-Vade: dmFkZTGIxz9s7gXXzR9Ub2S54Hf3u23S/+W+W00wndLQVyCy5pkB+5PPWRiTq+TLScai+KKfd0liotaYXkXOntpuTPGqr0v5DWytqhh4dluQlGcIBmKiLdl7QE1D+cnB8T6jTI4RvlbqUL3B41LL/Qe5KCHwTSC0WgDzookD+a5luuiPsL0tKIUEcWGxKa/J7Y8oY2O0jShT2reOUrb7qovB5ZvpttuUqj0dZY9nA5fjctmWI75LNUzwvkJ9/i7cNTAHfrcAL69zTAy2syQiKKqPWJ3ka1YsIbiwGL8xBpFzrZuzk9TcKBAWSKwEnggGeLPsVoPwV4gd+fWc/m4Le8rdW9TaZ1WGt/YElyT05WPojLrlmXUaJw0+A6cdihxhsjdYZQ2VpMQBBPNmT8SrJRTgykLDzsKAmZ+Rs+U3LdEZKMLaKV2SZ2pTbABz1QDwroYkT1ySUKlNSrkdgQYuEPNjUbgDUY3qWTJGCB4qie735T2BhmKdPPssKcJIj32NXZYFC2wHFDcfxRnzg6+Z24TSAXXK9B+sKTv6nxqZSC7SFL4piRDR1sBbq2w1D17QGVEcip8DygfpqVqpsKQonhF58VV02IrCXOev3ao7eDDP8tx+FvG6iPi6f+Ojgn4uwHNF/ivLqh02GE597Ao4mLfTgMcsqNppgH9bTTJLPF685svbHg
+X-RazorGate-Vade: dmFkZTGIxz9s7gXXzR9Ub2S54Hf3u23S/+W+W00wndLQVyCy5pkB+5PPWRiTq+TLScai+KKfd0liotaYXkXOntpuTPGqr0v5DWytqhh4dluQlGcIBmKiLdl7QE1D+cnB8T6jTI4RvlbqUL3B41LL/Qe5KCHwTSC0WgDzookD+a5luuiPsL0tKIUEcWGxKa/J7Y8oY2O0jShT2reOUrb7qovB5ZvpttuUqj0dZY9nA5fjctmWI75LNUzwvkJ9/i7cNTAHfrcAL69zTAy2syQiKKqPWJ3ka1YsIbiwGL8xBpFzrZuzk9TcKBAWSKwEnggGeLPsVoPwV4gd+fWc/m4Le8rdW9TaPq1ZbcrsLB8xzGhwL0GDYNLPqSEpMDSDGxdG3YNguaDbC1bWvR2U5R8Ov2c1S7MJnv5dP4NoLFseIiUvj3jilPge7c8eA1SUIFfuET5lHesDbVqXYXwjzoP1PYpI4X7QGL4+AdJOgocUIHbYTdUXzsgJAeafh/FiY78OkkDnrG8qOISUXa/mlb60k5ESXyV5qOVFbA85vgSKIBumlGwxJIq8WHOOvUJ+BkAH72HD5FsQ1P4ZQEdQXP5eL/5LYvQbJcqDIhxHk0DQYSjSf82gu8aJv0dujnyxuHLWsaoKKJ8uQzn+CHSpwhuACAf7iHYwNoY3HzhU2D7YGxluz9n4NA
 X-RazorGate-Vade-Verdict: clean 0
 X-RazorGate-Vade-Classification: clean
 Received: from tambora (62.49.58.142) by btprdrgo009.btinternet.com (authenticated as jonturney@btinternet.com)
-        id 6A715FF319571184; Wed, 2 Dec 2026 13:02:49 +0000
+        id 6A715FF3195711C9; Wed, 2 Dec 2026 13:02:50 +0000
 From: Jon Turney <jon.turney@dronecode.org.uk>
 To: cygwin-patches@cygwin.com
 Cc: Jon Turney <jon.turney@dronecode.org.uk>
-Subject: [PATCH 1/2] Cygwin: Remove uses of deprecated volatile qualifier in fork.cc
-Date: Wed,  2 Dec 2026 13:02:41 +0000
-Message-ID: <20261202130243.25670-2-jon.turney@dronecode.org.uk>
+Subject: [PATCH 2/2] Cygwin: Avoid warnings about deprecated volatile incyg increment/decrement
+Date: Wed,  2 Dec 2026 13:02:42 +0000
+Message-ID: <20261202130243.25670-3-jon.turney@dronecode.org.uk>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261202130243.25670-1-jon.turney@dronecode.org.uk>
 References: <20261202130243.25670-1-jon.turney@dronecode.org.uk>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-8.0 required=5.0 tests=BAYES_00,GIT_PATCH_0,JMQ_SPF_NEUTRAL,KAM_DMARC_STATUS,RCVD_IN_DNSWL_NONE,RCVD_IN_MSPIKE_H4,RCVD_IN_MSPIKE_WL,RCVD_IN_PBL,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+X-Spam-Status: No, score=-8.3 required=5.0 tests=BAYES_00,GIT_PATCH_0,JMQ_SPF_NEUTRAL,KAM_DMARC_STATUS,RCVD_IN_DNSWL_NONE,RCVD_IN_MSPIKE_H4,RCVD_IN_MSPIKE_WL,RCVD_IN_PBL,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-../../../../src/winsup/cygwin/fork.cc:47:40: error: ‘volatile’-qualified parameter is deprecated [-Werror=volatile]
-../../../../src/winsup/cygwin/fork.cc:48:39: error: ‘volatile’-qualified parameter is deprecated [-Werror=volatile]
-../../../../src/winsup/cygwin/fork.cc:135:39: error: ‘volatile’-qualified parameter is deprecated [-Werror=volatile]
-../../../../src/winsup/cygwin/fork.cc:208:40: error: ‘volatile’-qualified parameter is deprecated [-Werror=volatile]
+Replace with InterlockedIncrement/Decrement.
 
-The volatile-marked parameter here is unused in child(), so clearly that
-can be dropped.
+We probably don't care much about the atomicity of read-modify-write,
+since incyg is only modified by the thread owning the TLS block it's in)
 
-In parent(), the two placeds the volatile-marked parameter is used it's
-stripped off (once by case, and once by being passed as a varidic
-argument to child_copy().
+But volatile is trying to represent the fact that we want a memory
+barrier to exist after modifications to incyg.
 
-So, I've no idea what these are supposed to be doing, and the commit
-which added them (in 2007) isn't very informative.
+../../../../src/winsup/cygwin/signal.cc: In function ‘void abort()’:
+../../../../src/winsup/cygwin/signal.cc:407:11: warning: ‘++’ expression of ‘volatile’-qualified type is deprecated [-Wvolatile]
+../../../../src/winsup/cygwin/dcrt0.cc: In function ‘void dll_crt0_1(void*)’:
+../../../../src/winsup/cygwin/dcrt0.cc:805:11: warning: ‘++’ expression of ‘volatile’-qualified type is deprecated [-Wvolatile]
+../../../../src/winsup/cygwin/dcrt0.cc:981:15: warning: ‘--’ expression of ‘volatile’-qualified type is deprecated [-Wvolatile]
+../../../../src/winsup/cygwin/dcrt0.cc:1006:15: warning: ‘--’ expression of ‘volatile’-qualified type is deprecated [-Wvolatile]
+../../../../src/winsup/cygwin/exceptions.cc: In static member function ‘static int exception::handle(EXCEPTION_RECORD*, void*, CONTEXT*, PDISPATCHER_CONTEXT)’:
+../../../../src/winsup/cygwin/exceptions.cc:841:6: warning: ‘++’ expression of ‘volatile’-qualified type is deprecated [-Wvolatile]
+../../../../src/winsup/cygwin/exceptions.cc:856:6: warning: ‘--’ expression of ‘volatile’-qualified type is deprecated [-Wvolatile]
 ---
- winsup/cygwin/fork.cc | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ winsup/cygwin/dcrt0.cc      | 6 +++---
+ winsup/cygwin/exceptions.cc | 4 ++--
+ winsup/cygwin/signal.cc     | 2 +-
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/winsup/cygwin/fork.cc b/winsup/cygwin/fork.cc
-index 722d21bdb..b5d02c318 100644
---- a/winsup/cygwin/fork.cc
-+++ b/winsup/cygwin/fork.cc
-@@ -44,8 +44,8 @@ class frok
-   int child_pid;
-   int this_errno;
-   HANDLE hchild;
--  int parent (volatile char * volatile here);
--  int child (volatile char * volatile here);
-+  int parent (char * here);
-+  int child (char * here);
-   bool error (const char *fmt, ...);
-   friend int dofork (void **, bool, bool *);
- };
-@@ -132,7 +132,7 @@ child_info::prefork (bool detached)
- }
- 
- int
--frok::child (volatile char * volatile here)
-+frok::child (char * here)
+diff --git a/winsup/cygwin/dcrt0.cc b/winsup/cygwin/dcrt0.cc
+index 1c5e4cce8..3ccd6641b 100644
+--- a/winsup/cygwin/dcrt0.cc
++++ b/winsup/cygwin/dcrt0.cc
+@@ -802,7 +802,7 @@ dll_crt0_1 (void *)
  {
-   HANDLE& hParent = ch.parent;
+   extern void initial_setlocale ();
  
-@@ -205,7 +205,7 @@ frok::child (volatile char * volatile here)
+-  _my_tls.incyg++;
++  InterlockedIncrement(&_my_tls.incyg);
+   /* Inherit "parent" exec'ed process sigmask */
+   if (spawn_info && __in_forkee != FORKING)
+     _my_tls.sigmask = spawn_info->sigmask;
+@@ -978,7 +978,7 @@ dll_crt0_1 (void *)
+     {
+       /* Handle any signals which may have arrived */
+       _my_tls.call_signal_handler ();
+-      _my_tls.incyg--;	/* Not in Cygwin anymore */
++      InterlockedDecrement(&_my_tls.incyg);	/* Not in Cygwin anymore */
+     }
+   else
+     {
+@@ -1003,7 +1003,7 @@ dll_crt0_1 (void *)
+       /* Handle any signals which may have arrived */
+       sig_dispatch_pending (false);
+       _my_tls.call_signal_handler ();
+-      _my_tls.incyg--;	/* Not in Cygwin anymore */
++      InterlockedDecrement(&_my_tls.incyg);	/* Not in Cygwin anymore */
+       cygwin_exit (user_data->main (__argc, newargv, environ));
+     }
+   __asm__ ("				\n\
+diff --git a/winsup/cygwin/exceptions.cc b/winsup/cygwin/exceptions.cc
+index 1284ab17c..75f0f66e3 100644
+--- a/winsup/cygwin/exceptions.cc
++++ b/winsup/cygwin/exceptions.cc
+@@ -838,7 +838,7 @@ exception::handle (EXCEPTION_RECORD *e, exception_list *frame, CONTEXT *in,
+      undefined so we just set those to the faulting instruction too.  */
+   si.si_addr = (si.si_signo == SIGSEGV || si.si_signo == SIGBUS)
+ 	       ? (void *) e->ExceptionInformation[1] : (void *) in->_CX_instPtr;
+-  me.incyg++;
++  InterlockedIncrement(&me.incyg);
+   sig_send (NULL, si, &me);	/* Signal myself */
+   if ((NTSTATUS) e->ExceptionCode == STATUS_STACK_OVERFLOW)
+     {
+@@ -853,7 +853,7 @@ exception::handle (EXCEPTION_RECORD *e, exception_list *frame, CONTEXT *in,
+       global_sigs[SIGSEGV].sa_handler = SIG_DFL;
+       sig_send (NULL, si, &me);
+     }
+-  me.incyg--;
++  InterlockedDecrement(&me.incyg);
+   e->ExceptionFlags = 0;
+   return ExceptionContinueExecution;
  }
- 
- int
--frok::parent (volatile char * volatile stack_here)
-+frok::parent (char * stack_here)
+diff --git a/winsup/cygwin/signal.cc b/winsup/cygwin/signal.cc
+index 544f9489e..522b25b49 100644
+--- a/winsup/cygwin/signal.cc
++++ b/winsup/cygwin/signal.cc
+@@ -404,7 +404,7 @@ killpg (pid_t pgrp, int sig)
+ extern "C" void
+ abort (void)
  {
-   HANDLE forker_finished;
-   DWORD rc;
-@@ -698,7 +698,7 @@ dofork (void **proc, bool do_atfork_handlers, bool *with_forkables)
- 
-     ischild = !!setjmp (grouped.ch.jmp);
- 
--    volatile char * volatile stackp;
-+    char * stackp;
- #if defined(__x86_64__)
-     __asm__ volatile ("movq %%rsp,%0": "=r" (stackp));
- #elif defined(__aarch64__)
+-  _my_tls.incyg++;
++  InterlockedIncrement(&_my_tls.incyg);
+   sig_dispatch_pending ();
+   /* Ensure that SIGABRT can be caught regardless of blockage. */
+   sigset_t sig_mask;
 -- 
 2.56.0
 
