@@ -1,107 +1,142 @@
-Return-Path: <SRS0=NqHE=JV=gmail.com=elennaro@sourceware.org>
-Received: from mail-ed1-x532.google.com (mail-ed1-x532.google.com [IPv6:2a00:1450:4864:20::532])
-	by sourceware.org (Postfix) with ESMTPS id 87BCA4B99F64
-	for <cygwin-patches@cygwin.com>; Wed,  2 Dec 2026 13:50:23 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 87BCA4B99F64
+Return-Path: <SRS0=4kZs=JW=gmail.com=kierenj@sourceware.org>
+Received: from mail-wm1-x331.google.com (mail-wm1-x331.google.com [IPv6:2a00:1450:4864:20::331])
+	by sourceware.org (Postfix) with ESMTPS id 466764B9FA17
+	for <cygwin-patches@cygwin.com>; Thu,  3 Dec 2026 06:31:28 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 466764B9FA17
 Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=gmail.com
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 87BCA4B99F64
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=2a00:1450:4864:20::532
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796219423; cv=none;
-	b=I0NAGMgqBAu9FK0Wih+L0lgNwtjUJBMWsJfuvgeTWfZrNgcyQOXEoW3k4Jco5NPsz9D4NfX7m6CYGF2fBxSWyzRbAECmi5v03s0i5KyGgaL+nwRau9ENo2+dGrT207/+EIGPcq9p2dpGSk1KYcUwUSHIBGdqgEG2ap4DmqQ2auI=
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 466764B9FA17
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=2a00:1450:4864:20::331
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796279488; cv=none;
+	b=XKiqTgmqROVGPO1iORxeynsnCoBw83qwVbt2PdghpYGYbmWPj1IKRv2P8JTUYVFXn5j/ks4uH2lCMZKS4YC7ggEOrIIMQyYlXoDUUiK1f2mZutfDgsNuJ4JG1uLD8tW0khq0qyoCsDt8AprS+WN8cN2NdgTED7DpkM8wAoWLd/Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1796219423; c=relaxed/simple;
-	bh=FR7vx/QD1bddUq6/5TUeZI+ZKWX6pWte91ndVFvHYBA=;
-	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version; b=GFbD1fibj/XjAgHVgki6spBJPphT5WQH7zGV+twHzTsqCDCX6PIqEo0vRd38WyRbsNoJeNsLkc57zJ+5pm0u3uEHeQOt/sxDEG5hEob4OrxpllzvQwcznCNvdqF+CVpTvMHrFuF7ChgK59gtRcJOKgvaIaaNKqzVv55aDpV1dIc=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=whU1YvY6
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 87BCA4B99F64
+	t=1796279488; c=relaxed/simple;
+	bh=Q1CbazSWhF9f1RLN+Tu97ZFvqleMIo96BWhl/2n/7wE=;
+	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version; b=ciXVtnuMHV3jutmRDi7OS8eINH+lMrmVrGtwtNxcj2TmlCKDqmveC86bSrR7xx0b6vi9WtU2JSlAzbKUGXIqNkXalwYpcGmdYv/Dm1HAcDVkoKcxaiX95WZFiEPNIl+KB5HAQQ79hFDS7WovZJJUcJl5omJG7oHHXOOUCx4j2CU=
+ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6DtwpNT
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 466764B9FA17
 Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=whU1YvY6
-Received: by mail-ed1-x532.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so15141639a12.3
-        for <cygwin-patches@cygwin.com>; Wed, 02 Dec 2026 05:50:23 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6DtwpNT
+Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso121343105e9.3
+        for <cygwin-patches@cygwin.com>; Wed, 02 Dec 2026 22:31:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796219422; x=1796824222; darn=cygwin.com;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7HCC2gt64H6sbmprF4wy8YswCZRC+A02ywj7z+UpdLA=;
-        b=whU1YvY6I5Y+GlsiGi907y5Has2LiKEg6tARZkIoaWRsYFwckJ0MsAr3wpgMjnr/dD
-         4CQEhCEcKlIuUD52Xm41KivMEHdYEIWr5tMW4pdLQ7BQSc9/jaRPya32AUe/6UUsZHq1
-         NUmSR6O5zCzj+qqc9QMI6b/ltHhCYfbT8774YS80k46CHaT6kH7KhIYfipqnuRvnpRn7
-         kadJWf+SSXw1FAbXm6sZGj6xZHSn52zYS7ZnwMWg1qGNhfaGIhREBJu2A5MmcKot4c4e
-         dAVu50bsoEr53apPMKC3LNE3j4PrcsZTQCsdaCdqMGbwvqW2I7wdoReuI3deLz6ptCFU
-         7jbA==
+        d=gmail.com; s=20260707; t=1796279486; x=1796884286; darn=cygwin.com;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7xx3tPeaBd/i1HMlhVrjWHrUDU8nitlWUBWaxGXSwXU=;
+        b=I6DtwpNTj8zFIUfVN0hBf35vmvhPw66dT++fplZFySIgKQBNMeOwOWm39gkwR2Z24e
+         +fqyHewKEXoKHRl2lIeeVmz13HxfZ0KPKfRPYnbQNSgK0KI2XWap8E0ngUYFz8G+x3Am
+         HKrlLNH1vJwlUvWhCktMAhrV/9uYeEat/szX8fW89H+ku0QF5VvwA3crnwgeYru3HvYn
+         CdmaStOyI1z9zwwk/EOzfQDU3+sCP7zEE694eTUs8WA04b05lTzmYUObUMq0908rEwpo
+         9P3Ax26uLml84frPGU3giPQR3kB4HjIZoZLoIzEUZUdcPBbjDg/BTmSKJsn4r18v6lnV
+         hMwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796219422; x=1796824222;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7HCC2gt64H6sbmprF4wy8YswCZRC+A02ywj7z+UpdLA=;
-        b=AJ19UE2oSZ+aXxe0jR2/zUhdxo9NVbQK/JZ46hCvpTGT38EU5CpesXdEEQDAovlXBy
-         5lBpHVkwj6BKTJZZBA+7BPQHvTjhKSD3E2ZhDxKp6EIKzQzFKjtn7wIYJcGHqeDuKIHF
-         d7smJ89bae4zAyfM8HBuA0nY3xHT2E2s0gXd1Sc3mr2L2QNpIv5zQEK8FEN/kKgYzC1J
-         ynCgEvaA0RsSj+Lq+3JvTGg1YRF/3muOoezRg/78AGElFVeFDnYYwVW6b1Gt/RK+fj7l
-         vN5G2ErRKSGYObvBjcuDpi28BIuvDDI91h8G7NglSXoO4MZUBC9p0V+67KnhcGKnMFcr
-         a0XA==
-X-Gm-Message-State: APuU4Z+KwgqJcQm08sxcJ9zjZuQoNdgpKVV2MLDLcUt3gvMFf/dGABD1
-	1OVmijE3d95To+hJxR/PvlrpnlZTwLbHstKhOo0P7kqTErJ/fiYPATzOrfWiwBPp
-X-Gm-Gg: AZFdTZeLgfpZ40pHD58+sK7SyQns/dJNEmb+ob/qZ3LjXddbiKYN4+aD+qca0cgMU+w
-	xFYjVLJPXMlskDkoxLw61wBk29yEdtSsxaEZSHsgsk8p1p6hCqqKuZTiVY6DE1hD78Jc5cI2lhf
-	06LKy0i1s9LY8DXlO3UbyTztyBbEWrhPh7BNVm/n/0xSzKYFw18HgenYfE2tuBsZI8KaCPRbOHV
-	inmAY9ICaxZCqiIEGBk/qTjVNP2b9/VjnGyO+H2MWquKv4lO8G10rA4Mxuln2C0lP6lG+dwyI7T
-	aMxacmfYioA7W0V63P5t50YxcZFYHjmUg4lqyZ3tts5ZH9xRYbSLpxtR7AGcqAoB/DmwlZEcHVa
-	vKqUtY1zAK8IaTjaNezV+YAdhkiBlp0LLmiuQk60K6HJpcFSSvVHT2d0Jqntyzy/apPEvkmUVny
-	8IEIHN4PbJqb/yxG8yPr7XL9ylzMSWegfJ0+Ip82gJDIgFU8gIteZ+j8TY5hdr9sbDmI6gBehM3
-	3knyu5OZs7vbLQCWvchNYd6NkykKq6oXrUs4sWUBx8jXsJ+En2nZ0MToNKqGbGMghP8QBHITn4b
-	mXXuSwlAvoyyNf4psx2UXPJr5VgMr/QPzw==
-X-Received: by 2002:aa7:c689:0:b0:6b5:8695:f838 with SMTP id 4fb4d7f45d1cf-6ba37ec7e1cmr22572323a12.39.1796219422086;
-        Wed, 02 Dec 2026 05:50:22 -0800 (PST)
-Received: from SAN-PC ([188.123.131.92])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba3710601esm16225794a12.27.2026.12.02.05.50.21
+        d=1e100.net; s=20260707; t=1796279486; x=1796884286;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=7xx3tPeaBd/i1HMlhVrjWHrUDU8nitlWUBWaxGXSwXU=;
+        b=I5JBKl2+eK2EVnMTp93Lc/ijG0g047nVc3rL7RScR9q9OUBhcGhw74Vi1e0mgtSXR8
+         ygU01UGjDiNALQEtrsDDDwpTBPI1dSHqHp/XsJdFLvSXj2PuYij6D6SR2rbBj72tNlc1
+         xfa9Vhgfd8XlX+iH0ZpjxV1hN4AYysMxnHkzjb9rBQZ51Qo37XuC9NMHy8YdmZJI6Xni
+         twZ3cFfl6BLews+s55FTStFJPqrvnEoGHm/lVXAC6NrbMVSX802hDWkmN/oZ/0VhtMnA
+         ZYDHbewn4TZjH3DJEAKzw4YhMNSxe5WSAQEtXlp3Ruvo5zbxwUjRA5Ufoh37K0OGPAve
+         2O8w==
+X-Gm-Message-State: APuU4Z8dVv4z5eI/v9N1IgqFTK50BVd9+JWkP38KX0NbURAX3HpB+tbc
+	taJAgjqyPVkBSUwqphYsLOtcYF4zuGmNKJ0FFTEMOP4KZu7S6BYGuaIueQHzf3Rd
+X-Gm-Gg: AZFdTZe3l2bMOyIqFwvh+Vm2zvkQXcgVOWafLh7K3TqY+RVY+/F5MT/WjeOjqYrnKl5
+	tMicS4TrbpXYYvQgRtJidySTJoZsdb5XSbVqKdhhHx2Wgj53bpYRUKb6vYVpf3KqgaPrf5uPUSh
+	I/h/2YcHCzd6xs7zzDOtU4s1T6snzW0F0+FORQ2HAHhhyOBL9itenZdfjBJqFZF8se4bxqDoZOB
+	N/RBkd+p4f1O5ttLCrBwptece/wU+hPSAQHCh85INU3cb7WAKhO0KeISTJOC3ZqGeH7CwoLXwqM
+	rzyzHPe8S9sHuSjdyZ/8etvcRewo9LpkM8C4ecQaJJjOU9n6ElFODLyAwTptiRP3GjPK+HuN8yV
+	ygRjgjcpVU+QAUPJFI9/Xm9hHhQEvB46WHLqfY0qTozvOQeiyrVIk0FRjPzAtQjUlSZZjMOIP/X
+	Mo+aE5k9pK4mQES2AgxVQDDVSteRNXfAyEToreHI1mErDVb+EfewZlG1J0Sbf9wc5TsGmqQCh4z
+	4uXwT5CU0DWlkogD8URBGZqZT8/dzRXLJTPLo6NJ7KMqyLiKVHXp0cX6aq4xHmhm53T+QN4FX4b
+	LrYPLF8xOCHl08aYF8ZwCZBDdBNzherLKsSiX5t655awxu0SU5aVLkzem1qybl4xhS3U01ekio7
+	OcXqLe9GZ2Ux26A==
+X-Received: by 2002:a05:600c:3b1a:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bb88820bfamr909052655e9.30.1796279485911;
+        Wed, 02 Dec 2026 22:31:25 -0800 (PST)
+Received: from Urithiru ([193.117.211.168])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbdff53b41sm54305675e9.0.2026.12.02.22.31.25
+        for <cygwin-patches@cygwin.com>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:50:21 -0800 (PST)
-From: Elennaro <elennaro@gmail.com>
+        Wed, 02 Dec 2026 22:31:25 -0800 (PST)
+From: Kieren Johnstone <kierenj@gmail.com>
 To: cygwin-patches@cygwin.com
-Cc: Elennaro <elennaro@gmail.com>
-Subject: Re: [PATCH] Cygwin: /proc/registry: close root key handle in open_key
-Date: Wed,  2 Dec 2026 17:44:31 +0400
-Message-ID: <20261202134431.956-1-elennaro@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
-In-Reply-To: <20261202083527.1876-1-elennaro@gmail.com>
-References: <20261202083527.1876-1-elennaro@gmail.com>
+Subject: [PATCH] Cygwin: termios: Skip process enumeration for ordinary characters
+Date: Thu,  3 Dec 2026 06:31:09 +0000
+Message-ID: <20261203063109.3036426-1-kierenj@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-4.2 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,FREEMAIL_FROM,RCVD_IN_DNSWL_NONE,RCVD_IN_PBL,SPF_HELO_NONE,SPF_PASS,TXREP shortcircuit=no autolearn=no autolearn_force=no version=3.4.6
+X-Spam-Status: No, score=-12.8 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FROM,GIT_PATCH_0,RCVD_IN_DNSWL_NONE,SPF_HELO_NONE,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-A follow-up on testing, since the submission said the patch was only
-verified by reading the code: the change has now been built and
-tested.
+process_sigs() is called for every character written to a pty master,
+from line_edit() and from the pty master's fast path to the native
+pipe, and for every key event read from the console.  Each call starts
+by building a winpids list, which opens every Cygwin process and maps
+its shared memory, before the character is looked at.
 
-Setup: msys-2.0.dll built with this patch on top of msys2-runtime
-3.6.12 (git-for-windows/msys2-runtime PR #149, CI build), placed in
-an isolated directory next to a copy of find.exe; compared with the
-unpatched DLL of msys2-runtime 3.6.7.  Windows 11.  open_key() is
-identical in the msys2-runtime fork and vanilla master.
+The list is only needed when the character is Ctrl-C, VINTR, VQUIT or
+VSUSP, and for VEOF, where line_edit() needs to know whether a
+non-Cygwin process may be reading the tty.  For any other character
+process_sigs() sends no signal or console event, and its callers treat
+the result as "not signalled".  Yet the enumeration runs for every
+character, so typing or pasting into a terminal such as mintty costs
+time proportional to the number of characters times the number of
+Cygwin processes, about 40 microseconds per process and character.
+With about 200 processes running, writing 2000 characters to a pty
+master took 15.6 seconds.
 
-Handle leak, "find <root> -path '*nomatch*'", process handle count:
+Return not_signalled early for all other characters, so that the
+enumeration only happens for the characters whose handling depends on
+it.  With this patch the same write takes 3 milliseconds, whether 5 or
+200 processes are running, and Ctrl-C, Ctrl-\, Ctrl-Z and Ctrl-D still
+signal the foreground process group or end the input as before.
 
-  root                  unpatched              patched
-  HKEY_CURRENT_USER     21,931 -> 192,162 (20 s)  187 -> 189, max 190 (20 s)
-  HKEY_CLASSES_ROOT      1,498 ->   8,837 (10 s)  ~185 flat (20 s)
-  HKEY_CURRENT_CONFIG   35 -> 116,789 *           35 -> 185, max 186 *
-  HKEY_USERS (control)  flat                      184 -> 187, max 191 (10 s)
+Addresses: https://github.com/git-for-windows/git/issues/6587
+Fixes: c05c36a7c8af ("Cygwin: pty, console: Fix Ctrl-C handling for non-cygwin apps.")
+Assisted-by: Claude Opus 5.5
+Signed-off-by: Kieren Johnstone <kierenj@gmail.com>
+---
+I provide this patch to the Cygwin sources under the 2-clause BSD
+license.
 
-  * HKCC is too small for a timed walk, so one process walked it 500
-    times (the root passed 500 times as a start point).
+Testing: I built the MSYS2 runtime from Git for Windows' main branch,
+whose process_sigs() is identical to the one here, with and without
+this change, and wrote to a pty master with 5 and with about 200
+processes running.  Besides the timings above, ^C, ^\ and ^Z still
+signal the foreground process group (SIGINT, SIGQUIT and a SIGTSTP
+stop) and ^D on an empty line still ends canonical input.  I have not
+tested non-Cygwin programs in the foreground, the console or GDB; for
+ordinary characters, the only result the early return changes is
+not_signalled_with_nat_reader, which line_edit() uses only for VEOF.
 
-Kernel paged pool followed the handles: pool tags "Key " and "VReg"
-grew to 55 MB / 39 MB with the unpatched DLL and stayed at baseline
-(5.6 MB / 1.3 MB) with the patch.
+ winsup/cygwin/fhandler/termios.cc | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Correctness: "find <tree> -printf '%y %s %p\n'" over
-HKEY_CURRENT_CONFIG (20 entries) and an HKEY_CURRENT_USER subtree
-(34 entries) produced byte-identical output with the patched and the
-unpatched DLL, and the patched walk visits more paths in the same
-time (37,631 vs 32,777 in the 20 s HKCU run).
+diff --git a/winsup/cygwin/fhandler/termios.cc b/winsup/cygwin/fhandler/termios.cc
+index 65c5b93df..4abfae1b2 100644
+--- a/winsup/cygwin/fhandler/termios.cc
++++ b/winsup/cygwin/fhandler/termios.cc
+@@ -334,6 +334,15 @@ fhandler_termios::process_sigs (char c, tty* ttyp, fhandler_termios *fh)
+   bool with_debugger = false; /* GDB is debugging cygwin app. */
+   bool with_debugger_nat = false; /* GDB is debugging non-cygwin app. */
+ 
++  /* Enumerating the processes below is costly, so only do it for the
++     characters handled there; keep this check in line with them.  VEOF
++     is included because line_edit() needs not_signalled_with_nat_reader
++     to decide how to treat it. */
++  if (c != '\003' && !CCEQ (ti.c_cc[VINTR], c)
++      && !CCEQ (ti.c_cc[VQUIT], c) && !CCEQ (ti.c_cc[VSUSP], c)
++      && !CCEQ (ti.c_cc[VEOF], c))
++    return not_signalled;
++
+   winpids pids ((DWORD) 0);
+   for (unsigned i = 0; i < pids.npids; i++)
+     {
+-- 
+2.55.0.windows.5
+
