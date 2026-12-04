@@ -1,138 +1,119 @@
-Return-Path: <SRS0=/4oG=JX=gmail.com=gitgitgadget@sourceware.org>
-Received: from mail-pl1-x62f.google.com (mail-pl1-x62f.google.com [IPv6:2607:f8b0:4864:20::62f])
-	by sourceware.org (Postfix) with ESMTPS id E4B834BA2E0C
-	for <cygwin-patches@cygwin.com>; Fri,  4 Dec 2026 08:29:09 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org E4B834BA2E0C
-Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=gmail.com
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org E4B834BA2E0C
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=2607:f8b0:4864:20::62f
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796372950; cv=none;
-	b=UXQ+tSSjbgTlLZj9r53M63/VbydBGl5xbZBgqOViyurF8x7y/625ehU7MES0NC7Eg8fpx1NA9mXj3pbIa4NENCP+IHKj5giU6nTo3VVq83TE5fUo7/75KzfyMSkmNr720BPEUhLJKjngT3aVTXi4nW5XLpBZZp2JZ1auyChPtKs=
+Return-Path: <SRS0=nSmK=JX=maxrnd.com=mark@sourceware.org>
+Received: from m0.truegem.net (m0.truegem.net [69.55.228.47])
+	by sourceware.org (Postfix) with ESMTPS id 67BB24BA799C
+	for <cygwin-patches@cygwin.com>; Fri,  4 Dec 2026 09:45:17 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 67BB24BA799C
+Authentication-Results: sourceware.org; dmarc=none (p=none dis=none) header.from=maxrnd.com
+Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=maxrnd.com
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 67BB24BA799C
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=69.55.228.47
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796377517; cv=none;
+	b=B27cB5e8uEeK7mZfrQYnQ8RG9VOfa4MGtb9l4TdO2QBSx0Ha/H7AojQH/1NgCt0w6LBJjLFjfsbrv5n0zS/HJFlK/+TOgPL8POy2DQJXJqOXdahoIvsLATDMbJ4FLwIDTOVSmrYA6nCbeU1yD+IJAWhYwj950DpHpTsC7Q6QPlE=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1796372950; c=relaxed/simple;
-	bh=ORwZl27vTgjsup2x52neG1oboajmtFQKvjeConz74x0=;
-	h=DKIM-Signature:Message-Id:From:Date:Subject:MIME-Version:To; b=eB/Rvsk9hYQq/cPuYtNjVA+XALjiwu5bDZdOsTVQlyA38Ugp8zosL9+nnocvZrb2A8tW9O6jRis5r5XMmKfQP6GEeaimrJaAy9H4TuGVGCdrZnIO1yIQu9SOyl4nycnU/nG4gQ0TBypGckyEIdiQ4mlxn8Pw0YJ2R6cdVIRBA50=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tvuzXos6
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org E4B834BA2E0C
-Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tvuzXos6
-Received: by mail-pl1-x62f.google.com with SMTP id d9443c01a7336-2e9ae391a05so5144615ad.1
-        for <cygwin-patches@cygwin.com>; Fri, 04 Dec 2026 00:29:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796372949; x=1796977749; darn=cygwin.com;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9Z8alXHnLOA3/HzcpTUAPkhapmUsZ1L5CiX6EtUzQ9g=;
-        b=tvuzXos6j7GLUZvlqh0Xr5YshAUqRNpgncs2OxVNqE8Ei4Pt3DvhKuERsKrkURt0vo
-         yM2g5LfE/oTUaatna5/XoYwjR8VIALirDLDmlklqGUNDcIVVHoPYg0575zcKvHIenw9T
-         E/m+aBsx4gobzGbeNXRZtZBTl2k9CnUTKYbAsqBd1qFLdOlR09w+qvJTXVMQVl2TYpUC
-         nxwFLyypd1pSRnb8XgJFI1wS7ClI4AaO416p/B6/WgsjBq1XwUk7VDb57qmmMq73lxNB
-         +5P5WFxEdOFMANJ71UHpfKnKpVyeNBg8RbrjxCWeGA01K9Irqnowqba5evPY+rx0BN+H
-         cU/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372949; x=1796977749;
-        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
-         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9Z8alXHnLOA3/HzcpTUAPkhapmUsZ1L5CiX6EtUzQ9g=;
-        b=d9m7IQrXQwsyUHLdo17vnypcnqE03iftSPJfKoz6i5C+sUjNLuw7cPjrcJkeYpgBYE
-         P3M0Glmoe6RGeRXKu3/cQRmqC3CbR22VcD0RCXm6eoYak9hI5uY0b5DTNjLdqCucVpuz
-         qlQxOS30uwApzKx6uF2967CPDvxW8cAC73QJlyL+v3W2mz7LGi88O+9J3v7ezy4n8z1N
-         pSahMMn81ZIsFJLjyX8+QZWbBCmpNg2b1/BgfTzLUnGTXIlr5xllByGVhbPLyir+CCDy
-         eLYuKyCOJ5rUqZIduDb6Rg27RSBUNYtg92+pwBglmCEjtR8IVGPeFwy50uF7oR3ggIcn
-         7sxA==
-X-Gm-Message-State: APuU4Z9IZOur6RJ9MgZjsK4lLRE3ApHgzRLljU9GWXE6RTRX9Lx8w5qP
-	tr3ked+MO3Xw+3F8qs0xod+FmZIbZFc6QyiTzJs+bLig+73pKzzyLOpOM4fYsA==
-X-Gm-Gg: AZFdTZdDHY3dSNJoE4Dicc0VBSE4Xc5HiFfbGh08SbxUWQcNviSii6ycLrphLoElJL7
-	HGrP51K6RCrQpJkiXba/Ore9D+y9H3E/TNTWqqgAc4SM9lCqmwL6DVtSTi9AUqXU1z+4hqSPrqK
-	ihT0pVkp50QSOy+VljNpnV1epxq80uJarkbf3LR3MkmjpPKP3STycTEo5kM2WhFbz1sR4vgN96y
-	Lf0oSobPwz4LRt8OwEaXBNenpUU3FpJgwCUpliUOHomNdI9vdcCYILsGgtIzln+bw6pXOPCUVTf
-	K/MHeV0riy5R2vHpr0fKTMwHubWLKocmE8ondN7sClE2OF8CoBA8mMapNM7DTApeyNbjXw3qsBL
-	9scrYJ5Bxiu4gyxHkfdhadGSnIRDwngo5/RUlgmqyz5ltorq7L/agW1KhoukjoSeMqtgeG13GvO
-	L/xBRCnMlu9rmSmJjLJ2/l93XGHcv1ASZkkPmgy1jMaByC49TAOXao/QnxzjeCwFvoUyz8Gn8a/
-	auiD+hY1saHj0LxVoVKZru/yxSeqdRtFIr7k2+IpUO7Ejst+SCQ9DTxHLHkWhtvbGpMTsCSNYL/
-	TIOuk4whEhksYzDW6ffte8xdXPjQfzo=
-X-Received: by 2002:a17:902:ccc2:b0:2ef:dc41:8a2d with SMTP id d9443c01a7336-2f1ba05b81dmr8489695ad.3.1796372948194;
-        Fri, 04 Dec 2026 00:29:08 -0800 (PST)
-Received: from [127.0.0.1] ([13.71.232.180])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9e40sm7440605ad.23.2026.12.04.00.29.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:29:07 -0800 (PST)
-Message-Id: <pull.21.cygwin.1796372946547.gitgitgadget@gmail.com>
-From: "Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com>
-Date: Fri, 04 Dec 2026 08:29:06 +0000
-Subject: [PATCH] Cygwin: pipes: nt_create: stop retrying after unexpected
- errors
-Fcc: Sent
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	t=1796377517; c=relaxed/simple;
+	bh=ruaATyCMEEdeFz07tmNSZwKJRQS06qeUthnmkw5Zt3Y=;
+	h=Message-ID:Date:MIME-Version:Subject:From:To; b=JC8rEKlHjCOqZCK/j46B7CniKb55Zor81ZlhlCaQCAng9ANG/Ig5IdBxi4EFDzXaIbJAD+zENb/9A8Q4Y8QzuVgt7SKUNTc1LLCnt5Ex6n1UGUK4bR6VtnmfeIJCSI5k6RZZ3KbJbPN4916sQra9TT0vW7oJkOAF+gLWDaEf1ZE=
+ARC-Authentication-Results: i=1; sourceware.org
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 67BB24BA799C
+Received: (from daemon@localhost)
+	by m0.truegem.net (8.12.11/8.12.11) id 6B49w4xE098768
+	for <cygwin-patches@cygwin.com>; Fri, 4 Dec 2026 01:58:04 -0800 (PST)
+	(envelope-from mark@maxrnd.com)
+Received: from 50-1-253-193.fiber.dynamic.sonic.net(50.1.253.193), claiming to be "[192.168.4.101]"
+ via SMTP by m0.truegem.net, id smtpdNCt92Q; Fri Dec  4 01:57:59 2026
+Message-ID: <da9dfa57-2f01-4654-836a-d0b8fbb64e5d@maxrnd.com>
+Date: Fri, 4 Dec 2026 01:45:12 -0800
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Cygwin: /proc/registry: close root key handle in open_key
+From: Mark Geisert <mark@maxrnd.com>
 To: cygwin-patches@cygwin.com
-Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
-    Johannes Schindelin <johannes.schindelin@gmx.de>
-X-Spam-Status: No, score=-11.4 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FROM,GIT_PATCH_0,RCVD_IN_DNSWL_NONE,SPF_HELO_NONE,SPF_PASS,TXREP,URI_TRY_3LD shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+References: <20261202083527.1876-1-elennaro@gmail.com>
+ <a5772a0f-2eea-43f0-813d-ba7cdeed5246@maxrnd.com>
+Content-Language: en-US
+In-Reply-To: <a5772a0f-2eea-43f0-813d-ba7cdeed5246@maxrnd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-7.8 required=5.0 tests=BAYES_00,BODY_8BITS,GIT_PATCH_0,KAM_DMARC_STATUS,SPF_HELO_NONE,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-From: Johannes Schindelin <johannes.schindelin@gmx.de>
+Hello Elennaro,
 
-The `nt_create()` function keeps calling `NtCreateNamedPipeFile()` with
-a fresh pipe name as long as the read handle is NULL, so a name
-collision does not make `pipe(2)` fail. Any other unexpected status is
-supposed to end the attempt: the status is recorded and the read handle
-is reset.
+This patch passed my simple tests and looks good coding-wise.
+It has now been applied to Cygwin 3.7.0 and 3.6.x source.
+Thanks,
 
-Before 82643bd18e (Cygwin: pipes: nt_create: set read handle to NULL in
-error case, 2021-09-03), after that reset, the read handle was
-`INVALID_HANDLE_VALUE`, which ended the loop. That commit changed it to
-`NULL` so that callers would not get `INVALID_HANDLE_VALUE` back. But
-`NULL` is exactly the loop's retry condition. As a result, `pipe(2)`
-never fails with an `errno` on such errors. It spins forever trying new
-pipe names instead.
+..mark
 
-Stop looping once an error has been recorded. That way, the error is
-returned as intended and the read handle stays NULL.
+On 12/3/2026 12:25 AM, Mark Geisert wrote:
+> Hello Elennaro,
+> 
+> On 12/2/2026 12:35 AM, Elennaro wrote:
+>> open_key() fetches the root key via fetch_hkey().  Since commit
+>> b2ec6677eda5, fetch_hkey() returns a real handle for HKEY_CLASSES_ROOT,
+>> HKEY_CURRENT_USER and HKEY_CURRENT_CONFIG, opened with
+>> RegOpenUserClassesRoot(), RegOpenCurrentUser() and RegOpenKeyExW().
+>> open_key() closes the parent key only if parentOpened is set, and that
+>> flag is only set for subkeys, so the root handle leaks as soon as the
+>> path has a second component.
+>>
+>> Every stat(), open() and opendir() below these roots leaks a handle.
+>> A tree walk below /proc/registry/HKEY_CURRENT_USER piles up about
+>> 10,000 key handles per second, and the kernel paged pool grows with
+>> them (pool tags "Key " and "VReg") until the process exits.
+>> HKEY_LOCAL_MACHINE and HKEY_USERS are not affected, because
+>> fetch_hkey() returns the predefined handle for them.
+>>
+>> Set parentOpened for the root key when it is a real handle, using the
+>> same "handle < HKEY_CLASSES_ROOT" test as fhandler_registry::close().
+>> Predefined handles are still never closed.
+>>
+>> Addresses: https://cygwin.com/pipermail/cygwin/2026-October/260140.html
+>> Fixes: b2ec6677eda5 ("Fix memory and handle leaks due to fdopendir:")
+>> Signed-off-by: Elennaro <elennaro@gmail.com>
+>> ---
+>> I provide this patch to the Cygwin sources under the 2-clause BSD
+>> license.
+>>
+>> Measured on msys2-runtime 3.6.9 (Git for Windows, Cygwin 3.6 based),
+>> unpatched: a 20 second tree walk below
+>> /proc/registry/HKEY_CURRENT_USER raised the process's handles on that
+>> key from 0 to about 210,000, pool tag "Key " from 4 to 59 MB and
+>> "VReg" from 1 to 43 MB.  All of it returns to baseline when the
+>> process exits.  The same walk below /proc/registry/HKEY_USERS stays
+>> flat at about 170 handles.  The original reporter says the
+>> 3.7.0-0.618 test release leaks as well.
+>>
+>> I have not built a patched DLL; the change follows the code path
+>> above and mirrors the existing close() logic.  Downstream report:
+>> https://github.com/msys2/msys2-runtime/issues/369
+>>
+>>   winsup/cygwin/fhandler/registry.cc | 3 +++
+>>   1 file changed, 3 insertions(+)
+>>
+>> diff --git a/winsup/cygwin/fhandler/registry.cc b/winsup/cygwin/ 
+>> fhandler/registry.cc
+>> index 26ee05f..06f9e37 100644
+>> --- a/winsup/cygwin/fhandler/registry.cc
+>> +++ b/winsup/cygwin/fhandler/registry.cc
+>> @@ -1091,6 +1091,9 @@ open_key (const char *name, REGSAM access, DWORD 
+>> wow64, bool isValue)
+>>         if (hKey == (HKEY) INVALID_HANDLE_VALUE)
+>>           return hKey;
+>>         hParentKey = hKey;
+>> +      /* HKCR, HKCU and HKCC are real handles opened by fetch_hkey (),
+>> +         predefined handles must not be closed. */
+>> +      parentOpened = (hKey < HKEY_CLASSES_ROOT);
+>>       }
+>>       }
+>>     return hKey;
+> 
+> Thank you for the patch and supporting documentation.  The patch looks 
+> good to me.  After local testing, I will apply it to the Cygwin 3.7.0 
+> and 3.6.x source trees.
+> With appreciation,
+> 
+> ..mark
+> 
 
-Fixes: 82643bd18e20 ("Cygwin: pipes: nt_create: set read handle to NULL in error case")
-Assisted-by: Claude Opus 5.5
-Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
----
-    Cygwin: pipes: nt_create: stop retrying after unexpected errors
-    
-    While working with Safet on supporting running inside MXC containers
-    [https://learn.microsoft.com/en-us/windows/apps/develop/mxc/] (yes, I
-    know, the "C" in MXC already stands for "containers", but... I want to
-    be clear which MXC [https://en.wikipedia.org/wiki/MXC] I am talking
-    about), I noticed this bug. It is a straight-up fix for a bug introduced
-    in 2021, unrelated to AppContainers and MXC, so here it is as a separate
-    contribution.
-    
-    Just to be clear, this patch is based off of cygwin-3_6-branch, but it
-    also applies cleanly to main.
-
-Published-As: https://github.com/cygwingitgadget/cygwin/releases/tag/pr-21%2Fdscho%2Flet-nt_create-not-hang-v1
-Fetch-It-Via: git fetch https://github.com/cygwingitgadget/cygwin pr-21/dscho/let-nt_create-not-hang-v1
-Pull-Request: https://github.com/cygwingitgadget/cygwin/pull/21
-
- winsup/cygwin/fhandler/pipe.cc | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/winsup/cygwin/fhandler/pipe.cc b/winsup/cygwin/fhandler/pipe.cc
-index 2ff5dfa2f..cbeaecb08 100644
---- a/winsup/cygwin/fhandler/pipe.cc
-+++ b/winsup/cygwin/fhandler/pipe.cc
-@@ -1073,7 +1073,7 @@ nt_create (LPSECURITY_ATTRIBUTES sa_ptr, HANDLE &r, HANDLE &w, DWORD psize,
-      Retrying will probably never be necessary, but we want
-      to be as robust as possible.  */
-   NTSTATUS err = STATUS_SUCCESS;
--  while (!r)
-+  while (!r && !err)
-     {
-       static volatile ULONG pipe_unique_id;
-       LONG id = InterlockedIncrement ((LONG *) &pipe_unique_id);
-
-base-commit: c0a841d048bc8205b54c8a00358b17e6d7e61634
--- 
-cygwingitgadget
