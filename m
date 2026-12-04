@@ -1,120 +1,138 @@
-Return-Path: <SRS0=1AdM=JW=nibm.my=ismailfahmi@sourceware.org>
-Received: from pmg2.sfdns.net (pmg2.sfdns.net [103.27.73.19])
-	by sourceware.org (Postfix) with ESMTPS id CEAC64B9FA13
-	for <cygwin-patches@cygwin.com>; Thu,  3 Dec 2026 15:43:38 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org CEAC64B9FA13
-Authentication-Results: sourceware.org; dmarc=pass (p=reject dis=none) header.from=nibm.my
-Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=nibm.my
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org CEAC64B9FA13
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=103.27.73.19
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796312619; cv=none;
-	b=HP8t1t6h7NtOPij/BDLX5kd+1D0qiTBTM02x67T2CmJ7gG1E6xApv6fpDumY8b05oV3pZByhWQnRtq+AWYf2ufspu3rF4DCfJ8dHqGpLHmOR/hJhDe8GD6rH1aVRWZUX09lxvZ8kAZoYwcg3Rb+1RKaNw2b/yR2AU+1fseOSttk=
+Return-Path: <SRS0=/4oG=JX=gmail.com=gitgitgadget@sourceware.org>
+Received: from mail-pl1-x62f.google.com (mail-pl1-x62f.google.com [IPv6:2607:f8b0:4864:20::62f])
+	by sourceware.org (Postfix) with ESMTPS id E4B834BA2E0C
+	for <cygwin-patches@cygwin.com>; Fri,  4 Dec 2026 08:29:09 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org E4B834BA2E0C
+Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=gmail.com
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org E4B834BA2E0C
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=2607:f8b0:4864:20::62f
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796372950; cv=none;
+	b=UXQ+tSSjbgTlLZj9r53M63/VbydBGl5xbZBgqOViyurF8x7y/625ehU7MES0NC7Eg8fpx1NA9mXj3pbIa4NENCP+IHKj5giU6nTo3VVq83TE5fUo7/75KzfyMSkmNr720BPEUhLJKjngT3aVTXi4nW5XLpBZZp2JZ1auyChPtKs=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1796312619; c=relaxed/simple;
-	bh=cNf9yN6gnE717uMsnPc9wlVqeuQa+vfS5XZlyZRoPck=;
-	h=DKIM-Signature:From:Subject:To:MIME-Version:Date:Message-Id; b=pw62ZltaQc5ucAIhskJNRsb2ubmRp6rN6vjpkQdQ4C8IRqQ5dym77kk0bd6dRRZ4J4DErKju1fKwNnDa6fQsfwa8+xtrvpJ0e4GPW5gfa70KdwxqrZDtB8ObVwB9H+ewqyBVWo+0omabzUUwisUfSqLTF74jtgXLSWFCOztnX4E=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nibm.my header.i=@nibm.my header.a=rsa-sha256 header.s=default header.b=EhQ9KurZ
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org CEAC64B9FA13
+	t=1796372950; c=relaxed/simple;
+	bh=ORwZl27vTgjsup2x52neG1oboajmtFQKvjeConz74x0=;
+	h=DKIM-Signature:Message-Id:From:Date:Subject:MIME-Version:To; b=eB/Rvsk9hYQq/cPuYtNjVA+XALjiwu5bDZdOsTVQlyA38Ugp8zosL9+nnocvZrb2A8tW9O6jRis5r5XMmKfQP6GEeaimrJaAy9H4TuGVGCdrZnIO1yIQu9SOyl4nycnU/nG4gQ0TBypGckyEIdiQ4mlxn8Pw0YJ2R6cdVIRBA50=
+ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tvuzXos6
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org E4B834BA2E0C
 Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nibm.my header.i=@nibm.my header.a=rsa-sha256 header.s=default header.b=EhQ9KurZ
-Received: from pmg2.sfdns.net (localhost.localdomain [127.0.0.1])
-	by pmg2.sfdns.net (Proxmox) with ESMTP id B3807279BC
-	for <cygwin-patches@cygwin.com>; Thu, 03 Dec 2026 23:42:53 +0800 (+08)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nibm.my;
-	s=default; h=Message-Id:Date:MIME-Version:Content-Type:To:Subject:From:Sender
-	:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=cNf9yN6gnE717uMsnPc9wlVqeuQa+vfS5XZlyZRoPck=; b=EhQ9KurZqFgX2r85i/YWY6a2DL
-	1VU4GzMpUIKV2EQnEtkPJi3lLM6WVjm/utyxQO2FJnoZbDqXXDUIf9wOWXJMzTU/JONvf0VcgVaji
-	V3HAIuMs3B/QhedNow3K3K7ex+uporER6k4JEUf2fpIMqqhy2RKZzYgMnMmrIixRj0ZVWHdz3+iU4
-	0K+xJaJNdZ8hAI66c8MLJXdESacjSOa99OgDrSGZrl0fIiVzKwFsEmQC0sXCa4/iRBfKM2VeGDGyH
-	GwgcDkwrYnZA+9CuJzexmAGiChh9rkk1ZVekuFdgsx8YCYXculyPtHq+2oIttUzz5ka1kM1g2dBqA
-	jlnVglZg==;
-From: "HR Management" <ismailfahmi@nibm.my>
-Subject: Your Payroll Approval is Pending
-To: <cygwin-patches@cygwin.com>
-Content-Type: multipart/alternative; boundary="wjMpl3JnfRRydRCQ2RsqWss7MGlFM=_kP1"
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tvuzXos6
+Received: by mail-pl1-x62f.google.com with SMTP id d9443c01a7336-2e9ae391a05so5144615ad.1
+        for <cygwin-patches@cygwin.com>; Fri, 04 Dec 2026 00:29:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796372949; x=1796977749; darn=cygwin.com;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9Z8alXHnLOA3/HzcpTUAPkhapmUsZ1L5CiX6EtUzQ9g=;
+        b=tvuzXos6j7GLUZvlqh0Xr5YshAUqRNpgncs2OxVNqE8Ei4Pt3DvhKuERsKrkURt0vo
+         yM2g5LfE/oTUaatna5/XoYwjR8VIALirDLDmlklqGUNDcIVVHoPYg0575zcKvHIenw9T
+         E/m+aBsx4gobzGbeNXRZtZBTl2k9CnUTKYbAsqBd1qFLdOlR09w+qvJTXVMQVl2TYpUC
+         nxwFLyypd1pSRnb8XgJFI1wS7ClI4AaO416p/B6/WgsjBq1XwUk7VDb57qmmMq73lxNB
+         +5P5WFxEdOFMANJ71UHpfKnKpVyeNBg8RbrjxCWeGA01K9Irqnowqba5evPY+rx0BN+H
+         cU/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796372949; x=1796977749;
+        h=cc:to:mime-version:content-transfer-encoding:content-type:fcc
+         :subject:date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9Z8alXHnLOA3/HzcpTUAPkhapmUsZ1L5CiX6EtUzQ9g=;
+        b=d9m7IQrXQwsyUHLdo17vnypcnqE03iftSPJfKoz6i5C+sUjNLuw7cPjrcJkeYpgBYE
+         P3M0Glmoe6RGeRXKu3/cQRmqC3CbR22VcD0RCXm6eoYak9hI5uY0b5DTNjLdqCucVpuz
+         qlQxOS30uwApzKx6uF2967CPDvxW8cAC73QJlyL+v3W2mz7LGi88O+9J3v7ezy4n8z1N
+         pSahMMn81ZIsFJLjyX8+QZWbBCmpNg2b1/BgfTzLUnGTXIlr5xllByGVhbPLyir+CCDy
+         eLYuKyCOJ5rUqZIduDb6Rg27RSBUNYtg92+pwBglmCEjtR8IVGPeFwy50uF7oR3ggIcn
+         7sxA==
+X-Gm-Message-State: APuU4Z9IZOur6RJ9MgZjsK4lLRE3ApHgzRLljU9GWXE6RTRX9Lx8w5qP
+	tr3ked+MO3Xw+3F8qs0xod+FmZIbZFc6QyiTzJs+bLig+73pKzzyLOpOM4fYsA==
+X-Gm-Gg: AZFdTZdDHY3dSNJoE4Dicc0VBSE4Xc5HiFfbGh08SbxUWQcNviSii6ycLrphLoElJL7
+	HGrP51K6RCrQpJkiXba/Ore9D+y9H3E/TNTWqqgAc4SM9lCqmwL6DVtSTi9AUqXU1z+4hqSPrqK
+	ihT0pVkp50QSOy+VljNpnV1epxq80uJarkbf3LR3MkmjpPKP3STycTEo5kM2WhFbz1sR4vgN96y
+	Lf0oSobPwz4LRt8OwEaXBNenpUU3FpJgwCUpliUOHomNdI9vdcCYILsGgtIzln+bw6pXOPCUVTf
+	K/MHeV0riy5R2vHpr0fKTMwHubWLKocmE8ondN7sClE2OF8CoBA8mMapNM7DTApeyNbjXw3qsBL
+	9scrYJ5Bxiu4gyxHkfdhadGSnIRDwngo5/RUlgmqyz5ltorq7L/agW1KhoukjoSeMqtgeG13GvO
+	L/xBRCnMlu9rmSmJjLJ2/l93XGHcv1ASZkkPmgy1jMaByC49TAOXao/QnxzjeCwFvoUyz8Gn8a/
+	auiD+hY1saHj0LxVoVKZru/yxSeqdRtFIr7k2+IpUO7Ejst+SCQ9DTxHLHkWhtvbGpMTsCSNYL/
+	TIOuk4whEhksYzDW6ffte8xdXPjQfzo=
+X-Received: by 2002:a17:902:ccc2:b0:2ef:dc41:8a2d with SMTP id d9443c01a7336-2f1ba05b81dmr8489695ad.3.1796372948194;
+        Fri, 04 Dec 2026 00:29:08 -0800 (PST)
+Received: from [127.0.0.1] ([13.71.232.180])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9e40sm7440605ad.23.2026.12.04.00.29.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:29:07 -0800 (PST)
+Message-Id: <pull.21.cygwin.1796372946547.gitgitgadget@gmail.com>
+From: "Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com>
+Date: Fri, 04 Dec 2026 08:29:06 +0000
+Subject: [PATCH] Cygwin: pipes: nt_create: stop retrying after unexpected
+ errors
+Fcc: Sent
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 MIME-Version: 1.0
-Date: Thu, 3 Dec 2026 15:19:09 +0000
-Message-Id: <2026031215190903AB8E8FE6-0C071A59C3@nibm.my>
-X-Get-Message-Sender-Via: server.nibm.my: authenticated_id: ismailfahmi@nibm.my
-X-Authenticated-Sender: server.nibm.my: ismailfahmi@nibm.my
-X-Spam-Status: No, score=-0.3 required=5.0 tests=BAYES_50,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,RCVD_IN_HOSTKARMA_W,RCVD_IN_MSPIKE_H2,SPF_HELO_NONE,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+To: cygwin-patches@cygwin.com
+Cc: Johannes Schindelin <johannes.schindelin@gmx.de>,
+    Johannes Schindelin <johannes.schindelin@gmx.de>
+X-Spam-Status: No, score=-11.4 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FROM,GIT_PATCH_0,RCVD_IN_DNSWL_NONE,SPF_HELO_NONE,SPF_PASS,TXREP,URI_TRY_3LD shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-This is a multi-part message in MIME format
+From: Johannes Schindelin <johannes.schindelin@gmx.de>
 
---wjMpl3JnfRRydRCQ2RsqWss7MGlFM=_kP1
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+The `nt_create()` function keeps calling `NtCreateNamedPipeFile()` with
+a fresh pipe name as long as the read handle is NULL, so a name
+collision does not make `pipe(2)` fail. Any other unexpected status is
+supposed to end the attempt: the status is recorded and the read handle
+is reset.
 
+Before 82643bd18e (Cygwin: pipes: nt_create: set read handle to NULL in
+error case, 2021-09-03), after that reset, the read handle was
+`INVALID_HANDLE_VALUE`, which ended the loop. That commit changed it to
+`NULL` so that callers would not get `INVALID_HANDLE_VALUE` back. But
+`NULL` is exactly the loop's retry condition. As a result, `pipe(2)`
+never fails with an `errno` on such errors. It spins forever trying new
+pipe names instead.
 
-Payroll Policy Acknowledgment =E2=80=93 HR Notice
+Stop looping once an error has been recorded. That way, the error is
+returned as intended and the read handle stays NULL.
 
- =F0=9F=93=8B sf_ucfirst(sf_substring(cygwin.com, 1,
- 6)) HR Notice: New Payroll Policy Acknowledgment Required
+Fixes: 82643bd18e20 ("Cygwin: pipes: nt_create: set read handle to NULL in error case")
+Assisted-by: Claude Opus 5.5
+Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
+---
+    Cygwin: pipes: nt_create: stop retrying after unexpected errors
+    
+    While working with Safet on supporting running inside MXC containers
+    [https://learn.microsoft.com/en-us/windows/apps/develop/mxc/] (yes, I
+    know, the "C" in MXC already stands for "containers", but... I want to
+    be clear which MXC [https://en.wikipedia.org/wiki/MXC] I am talking
+    about), I noticed this bug. It is a straight-up fix for a bug introduced
+    in 2021, unrelated to AppContainers and MXC, so here it is as a separate
+    contribution.
+    
+    Just to be clear, this patch is based off of cygwin-3_6-branch, but it
+    also applies cleanly to main.
 
-Dear sf_ucfirst(sf_substring(cygwin.com, 1,
- 6)) Team,
+Published-As: https://github.com/cygwingitgadget/cygwin/releases/tag/pr-21%2Fdscho%2Flet-nt_create-not-hang-v1
+Fetch-It-Via: git fetch https://github.com/cygwingitgadget/cygwin pr-21/dscho/let-nt_create-not-hang-v1
+Pull-Request: https://github.com/cygwingitgadget/cygwin/pull/21
 
- We have recently updated our company payroll policy to ensure compliance a=
-nd streamline our processes.
- You can now review the new policy on the sf_ucfirst(sf_substring(cygwin.co=
-m, 1,
- 6)) HR Portal.
+ winsup/cygwin/fhandler/pipe.cc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-=F0=9F=94=97 Sign Policy on HR Portal https://russiandissidentart4ukraine.c=
-om/contact?pid=3DY3lnd2luLXBhdGNoZXNAY3lnd2luLmNvbQ=3D=3D
+diff --git a/winsup/cygwin/fhandler/pipe.cc b/winsup/cygwin/fhandler/pipe.cc
+index 2ff5dfa2f..cbeaecb08 100644
+--- a/winsup/cygwin/fhandler/pipe.cc
++++ b/winsup/cygwin/fhandler/pipe.cc
+@@ -1073,7 +1073,7 @@ nt_create (LPSECURITY_ATTRIBUTES sa_ptr, HANDLE &r, HANDLE &w, DWORD psize,
+      Retrying will probably never be necessary, but we want
+      to be as robust as possible.  */
+   NTSTATUS err = STATUS_SUCCESS;
+-  while (!r)
++  while (!r && !err)
+     {
+       static volatile ULONG pipe_unique_id;
+       LONG id = InterlockedIncrement ((LONG *) &pipe_unique_id);
 
-=E2=9C=85 Acknowledgment Record =E2=80=93 Payroll Policy
-
- This section is automatically generated by the HR Portal upon submission.
- HR will use it to track compliance.
-
- Field
- Details
-
-Receiver's Email
-
-cygwin-patches@cygwin.com
-
-Time Received
-
-3:19:09 PM
-
-Date
-
-Thursday, December 3, 2026
-
-Status
-
-Pending
-
- Deadline:
- Thursday, December 3, 2026
-
- It is mandatory for all staff members to complete this acknowledgment.
- If you have any questions regarding the policy content, please reach out t=
-o the HR department immediately.
-
- =C2=A0
-
-Thank you for your prompt cooperation.
-
-Best regards,
-
- sf_ucfirst(sf_substring(cygwin.com, 1,
- 6)) Human Resources Department
-
-hr@cygwin.com
-
- =E2=9A=A0=EF=B8=8F Reminder: Failure to sign by the deadline may result in=
- delayed payroll processing.
- Please contact HR at hr@cygwin.com for assistance.
-
---wjMpl3JnfRRydRCQ2RsqWss7MGlFM=_kP1--
-
-
+base-commit: c0a841d048bc8205b54c8a00358b17e6d7e61634
+-- 
+cygwingitgadget
