@@ -1,165 +1,626 @@
-Return-Path: <SRS0=8PJ2=JY=withlootlabs.com=james@sourceware.org>
-Received: from mail-yx1-xb12c.google.com (mail-yx1-xb12c.google.com [IPv6:2607:f8b0:4864:20::b12c])
-	by sourceware.org (Postfix) with ESMTPS id 031064BA79B9
-	for <cygwin-patches@cygwin.com>; Sat,  5 Dec 2026 14:08:32 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 031064BA79B9
-Authentication-Results: sourceware.org; dmarc=pass (p=reject dis=none) header.from=withlootlabs.com
-Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=withlootlabs.com
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 031064BA79B9
-Authentication-Results: sourceware.org; arc=pass smtp.remote-ip=2607:f8b0:4864:20::b12c
-ARC-Seal: i=2; a=rsa-sha256; d=sourceware.org; s=key; t=1796479712; cv=pass;
-	b=sYSZGNsCdb3X2ZTBLTNyLDZ8e92reZhmKWLKLiNgTZ+3JgJpqaI7NQvdE2HmhpyhY+G9WKY2GajcDog7GmQsZceYXatEBzKOM4RWtHDHc4FqHxqLXG54q7WnwyXsura7ZCcNOC+CQJqVOzaWjBMp9lWCgVH9x7byemzo2rL+E+U=
-ARC-Message-Signature: i=2; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1796479712; c=relaxed/simple;
-	bh=JPM70KuMJ3mRb7b1H22eC/IvePGiwJDkpuSMG7CQphs=;
-	h=DKIM-Signature:From:MIME-Version:Date:Message-ID:Subject:To; b=dnrur7sO2tsAtcLrSC1HXAQrXrIF4ixoQZeesb7Fqptswc0zKuR+UvgdS/NXgZLcNqtcn79gacE0I00/srRAZRmJu3nqdyxQ9YgBuEvlzC4BxyrLEPrp593kQddAR+nTp2GvyU/6wUkotYfP4/BNwp1g1dAd/FHl3sSnlLzEAmk=
-ARC-Authentication-Results: i=2; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=withlootlabs.com header.i=@withlootlabs.com header.a=rsa-sha256 header.s=google header.b=HCWKWruf
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 031064BA79B9
+Return-Path: <SRS0=lcoE=JY=nifty.ne.jp=takashi.yano@sourceware.org>
+Received: from mta-snd-w05.mail.nifty.com (mta-snd-w05.mail.nifty.com [106.153.227.37])
+	by sourceware.org (Postfix) with ESMTPS id C06944C0EC50
+	for <cygwin-patches@cygwin.com>; Sat,  5 Dec 2026 23:32:53 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org C06944C0EC50
+Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=nifty.ne.jp
+Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=nifty.ne.jp
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org C06944C0EC50
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=106.153.227.37
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796513574; cv=none;
+	b=G1KcR1jwci4qenz/FVK9P2m8kPDjKH4vMSs6Ol5ucm4w0xOETFmXXoB1yOdmT8Eipi3NgqcpKXqBZhM0pVnPb6YKRRywxUrVIZBH0HBQeicjPP/H1s53PgBivqILEy4jB5Nx2fL0W+mgHpiK+zTAUxqaolBlR4eIZtiTS2FozeE=
+ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
+	t=1796513574; c=relaxed/simple;
+	bh=WJjclsS0942gZpfcCPfi1TTbCrrlPzXaetjFqeeWnso=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:DKIM-Signature; b=ropJHed+1r4ui+axfLD6KBxGvKCXZ1BB+CwAFjLsVPV4y7Quz0E/2BtTul3N8MVjsRTD0zONe1kOVDP3U9mNH8Ol8EH0UMahWi7FV7GnkjfsmoLpWXuT2QSvn0sw6zqLg/hnd068yys7hORdzJ/Q9/gzZ6wZPq08wvGXEIKMABg=
+ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=PJ7znKBU
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org C06944C0EC50
 Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=withlootlabs.com header.i=@withlootlabs.com header.a=rsa-sha256 header.s=google header.b=HCWKWruf
-Received: by mail-yx1-xb12c.google.com with SMTP id 956f58d0204a3-67c0c431728so272336d50.1
-        for <cygwin-patches@cygwin.com>; Sat, 05 Dec 2026 06:08:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796479711; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FndYahqwoUsWRTaVh74GbufGNz7Gzu+p2ZlWCNrNKGdVBlcWAMW9ICrpTpJ133geQI
-         Bw/640Yv6aTjW0238zM5jWD4S+CZD+OrxH3wm0OsGvab8zRdrv1I4JQXnTcwWhLjzZbP
-         1iT3RC1Kg+MdqB6xVXag18dkEdWrQRRA37X0dEjn7UO4EniVbXkBqn/spv6jvDSED6A4
-         uXj5XMhIMyNjVdRJM7MsqsgUCxlxUs3lvo4mZvoAcq7YBgkxPXLRw9u7UtDnIVonFtWs
-         H65Yb1/pGtFC9YvZunD/5aP23fQf5r0pFubdCdVmhAFD/HZvMRdaJVC2IsvpTVj5u8GS
-         /osQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:mime-version:reply-to:from
-         :list-unsubscribe-post:list-unsubscribe:references:in-reply-to
-         :dkim-signature;
-        bh=EgM/ezzBh6bCjTDrCn5Ymg3Ydlc5BfxVuCjgo1tq5C8=;
-        fh=YLobnwiB6mlxg8mZw4jwzI5+9rNrzFWI954radGPi+I=;
-        b=ZzWF5cJjLmtWJBbEhFHuFoWQPWblUlVhPaoof1cSskqpKqHQ0QVaEwBAnPMtoSC0VK
-         976aLX3mKAw5C93JNa3LjlExB+fleZTwSBniPFqw3ET/Wh1wbbT5GPIkvpxKH6rizHkT
-         MxpKBTVWrBb4BXKQm7dzSyEA0iLT5f8s1Uxf2Vfe/jSFPFawKhcYNihwOKbPnIqCIatl
-         rEanSmSv0vV+SnnKLfSha60R0HH3Wu7d9TEkmXL5TaEU1oyeXqe2IEgjUpPhuRTZF0+z
-         qtqoL3AK1Hw7ryj2Fa6LojWnqWeH3DBSZEmr4Zu6HuhkKPwidLHNDsfTjqUJ6IbvrFSt
-         PeQA==;
-        darn=cygwin.com
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=withlootlabs.com; s=google; t=1796479711; x=1797084511; darn=cygwin.com;
-        h=content-type:to:subject:message-id:date:mime-version:reply-to:from
-         :list-unsubscribe-post:list-unsubscribe:references:in-reply-to:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EgM/ezzBh6bCjTDrCn5Ymg3Ydlc5BfxVuCjgo1tq5C8=;
-        b=HCWKWrufHmQtgfaO9HLq4arGuuLw7o4qO5WnghMlDGxjtiaknbliZPLs9pw0+j2iBz
-         OWOKcbf26I3/KCXHrk1wEmCAqiWgUMm9swwFawL6bSgp4v4wRdOXaskC1WYc+o08xT5Z
-         YAKTjT25u2btKppeKOIWzRf04f7rWk/44a6lcHV0w+v99Z7PEdikYhCqsL05k91V/+rx
-         RFcf0CiTXu/CPeDkNkz8rip4dL2KtSqibdf44qEnc4SCNpu/nWT1Z2bLdYwpJAKeRRMK
-         8V/CQ5AgcofYD/ywGzO3gKmIgrQ+q5FhYzUPOa5zYxVJu9bWc1nQBH12RqhCejjD5uQe
-         Blcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796479711; x=1797084511;
-        h=content-type:to:subject:message-id:date:mime-version:reply-to:from
-         :list-unsubscribe-post:list-unsubscribe:references:in-reply-to
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=EgM/ezzBh6bCjTDrCn5Ymg3Ydlc5BfxVuCjgo1tq5C8=;
-        b=KpcSdZpt2BOQRg1+kmrVzzE01K2Jm5dUCjtZhQESlNxqk/kDew5Uk2hzv9KUEJetzL
-         BKg0L/LT9mX/bfq2a38spuYSwzuyB1Bg6FCaE2Glmhn0k4m0GenHECoLP6l9bRDUvkQl
-         D7Q2rbDr2FwTb2DcwaUBvPRBKo/soRGyBSEL0gBlUcuHSTu/tBb9BNIlV8stN3q6O+Zz
-         /EqLJqBMGMtwEGRuasWEdPl1zXIE17JKR8lQvyNtVMh0hGJnU2N1kqXzyag3Xg2WtUtJ
-         wX2H+mGivgrYsG83quxXwm5l2PskETl39V79XJqpT4bx1DUr4Yype/LVj3LNu7nZYizj
-         C/sw==
-X-Gm-Message-State: AB4q+uHBUcCzuNSY4l1hj671RzgwHd161ypfl262bEyxL1AFbSgvNWEZ
-	GE2vilWSnVyYNEsjTraH+dVDbBg6fGAARmzIijIKuD7/49W32WV4s07ljl7Y+Ai7f4MmGBRg9mu
-	S22Rgz9+P9cdanSUV+/Ruc39+n5YM6lUjuN6zAvGfzQDMtJgJ9ZNXUA==
-X-Gm-Gg: AZFdTZdyH9vKCqK4/+3smINu9bZ4VL6XQJerSwiK+BkxL6LJv2/wWau1V1lMjLvWSA9
-	W09AKZImXxdyOOnIsk3rx0+STgzCP+SY5OKBtDupW7uZgCU3oIGcgVFDFBn6vZ+FJB+JXVhpbEa
-	bilkyXWkKnLoqcEq26Lht824WuXFrEuokL+vAlAAAD4oN4SzQ94cLMjHUR2bQEkSw6Xj7XjXd8a
-	Jo2j5TU8tuHbLvdGNl9HuOeAonShps6veohshxU02/ns+H2rKsp/hBPbd1koVjXPgb2+Yb4iF+P
-	Qmz4E01wMoIo4CRAvCVSfAlKJdncasIXMNA4Ie04iNe7ECqEp7M/V3hB+7woQDCFTrhM6lCCxrj
-	SXsx8NAqUrR81zaSmdRwuVP5sOUYU8gLyXx0X362srNszTFKbufF+/aduig==
-X-Received: by 2002:a05:690e:190c:b0:67d:daef:a7d5 with SMTP id
- 956f58d0204a3-67febab4284mr2370846d50.3.1796479711169; Sat, 05 Dec 2026
- 06:08:31 -0800 (PST)
-Received: from 802872706782 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 5 Dec 2026 06:08:29 -0800
-In-Reply-To: <CABaC=910bpWaHeGX9eVdmuvDBHLsTLkZTr0zDporxSN2DVHYtw@mail.gmail.com>
-References: <CABaC=910bpWaHeGX9eVdmuvDBHLsTLkZTr0zDporxSN2DVHYtw@mail.gmail.com>
-List-Unsubscribe: <https://link.withlootlabs.com/c/Ct3ZzgVcD53_vx3QQoZRpw~~.QGBrBmJXzZeBsfwJEq5uL9ekkO5L.C2WodCFKlkUiQZ1tOPrNYw~~?source=header>,
- <mailto:james@withlootlabs.com?subject=unsubscribe>
-List-Unsubscribe-Post: List-Unsubscribe=One-Click
-From: James Hacohen <james@withlootlabs.com>
-Reply-To: james@withlootlabs.com
-MIME-Version: 1.0
-Date: Sat, 5 Dec 2026 06:08:29 -0800
-X-Gm-Features: Aa3M54qQrC-I4nyKUl7W6jyewl1O-tXsEPJUphRkngw07mZelooD21uqybibYzs
-Message-ID: <CABaC=923hSLc4O5f0qzNxgacYXyMXgKu0wJ02U6mcZHNQeDC7g@mail.gmail.com>
-Subject: Re: Bringing your site back to Lootlabs?
+	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=PJ7znKBU
+Received: from HP-Z230 by mta-snd-w05.mail.nifty.com with ESMTP
+          id <20261205233251240.HHKG.117312.HP-Z230@nifty.com>;
+          Sun, 6 Dec 2026 08:32:51 +0900
+From: Takashi Yano <takashi.yano@nifty.ne.jp>
 To: cygwin-patches@cygwin.com
-Content-Type: multipart/alternative; boundary="00000000000007f7850661e38701"
-X-Spam-Status: No, score=2.9 required=5.0 tests=BAYES_50,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_IMAGE_ONLY_32,HTML_MESSAGE,RCVD_IN_DNSWL_NONE,SPF_HELO_NONE,SPF_PASS,TXREP,URIBL_ABUSE_SURBL shortcircuit=no autolearn=no autolearn_force=no version=3.4.6
-X-Spam-Level: **
+Cc: Takashi Yano <takashi.yano@nifty.ne.jp>
+Subject: [PATCH v8] Cygwin: pty: Handle win32 input mode rather than omitting it
+Date: Sun,  6 Dec 2026 08:32:31 +0900
+Message-ID: <20261205233242.182-1-takashi.yano@nifty.ne.jp>
+X-Mailer: git-send-email 2.51.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1796513571;
+ bh=iV1LDqbZt1LEZ5TkcygEa/sjjd2HE4fqufg9AycTNmM=;
+ h=From:To:Cc:Subject:Date;
+ b=PJ7znKBUWu3ybWwR65l7K6OazWe3pyu4MYpJfNUkapEZHUfvGm2+yeY2H3/++STyXbpwPLAk
+ o76jRRSTEtO5EMjkLwka5ugAExHUdw3t/9gLaobEA2NAWcZkNg3Gkb0TkXHJCq0NfW074XYinX
+ vA0HIaQLhAXZlcanshbNr8n5v7yauDUEKdo0eqqgu2/JrWEJwOqLePUS4t/z+0aitfi16EUlWm
+ zad2O1IFB/BS3uQetyqXz0dAmZqVz4jIFU9cbUIuyftXWaFXlby1DPNTTiT1/VazH2pWyT2k7I
+ ClfEEuvvGBUXPKFKdgnWYfLyS1pxypJzlXMApQWcRNyBCYag==
+X-Spam-Status: No, score=-10.5 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,RCVD_IN_DNSWL_NONE,SPF_HELO_PASS,SPF_PASS,TXREP,T_FILL_THIS_FORM_SHORT shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
---00000000000007f7850661e38701
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Currently, win32 input mode request from pseudo console is omitted
+to avoid incorrect Ctrl-C handling. This patch makes pty handle win32
+input mode properly instead of removing that sequence (SCI?9001h/l)
+from the output of the pseudo console.
 
-Hi Cygwin-patches,
+Fixes: b7541ef1242a ("Cygwin: pty: Omit win32-input-mode sequence from pseudo console")
+Signed-off-by: Takashi Yano <takashi.yano@nifty.ne.jp>
+Reviewed-by:
+---
+v2: Remove SCI?9001h/l if the foreground process is cygwin process.
+v3: Toggle win32 input mode based on pty_input_state in transfer_input().
+v4: Add missing initialization for win32input_mode.
+v5: Disable win32 input mode before calling transfer_input() in
+    cleanup_for_non_cygwin_app().
+    Check if the terminal has win32-input-mode and remember the result.
+v6: Filter the response for CSI?9001$p in master::write().
+    Decode win32 input mode sequences when a cygwin app is foreground
+    instead of toggling win32 input mode.
+v7: Wait for CSI?9001l when pcon is closed while win32 input mode is
+    enabled.
+v8: Clear checking_win32input_mode and eow32i when waiting timeout.
+    Make surrogate first fhandler_pty_master member.
+    Handle return value of process_sigs() in win32input mode handling.
+    Make win32input_mode volatile.
 
-Just bumping this in case it got buried. Payouts are weekly or bi-weekly,
-by PayPal ($1 fee), or by Paxum or Capitalist with no fee, and crypto is
-available.
+ winsup/cygwin/fhandler/pty.cc           | 321 ++++++++++++++++++++++--
+ winsup/cygwin/local_includes/fhandler.h |  18 +-
+ winsup/cygwin/local_includes/tty.h      |   4 +
+ winsup/cygwin/tty.cc                    |   4 +
+ 4 files changed, 324 insertions(+), 23 deletions(-)
 
-Would a short comeback trial on a few links be worth a look?
+diff --git a/winsup/cygwin/fhandler/pty.cc b/winsup/cygwin/fhandler/pty.cc
+index f06058c13..a6b8ff159 100644
+--- a/winsup/cygwin/fhandler/pty.cc
++++ b/winsup/cygwin/fhandler/pty.cc
+@@ -2434,6 +2434,16 @@ fhandler_pty_master::close (int flag)
+ 	      helper_h_process = 0;
+ 	      helper_goodbye = NULL;
+ 	    }
++	  /* If master is closed without client cleanup, the master
++	     process no longer forward the data from master pty to
++	     parent tty because it is on the closing phase. So it
++	     is necessary to write to parent tty directly here. */
++	  if (get_ttyp ()->win32input_mode && cygheap && cygheap->ctty)
++	    {
++	      DWORD n;
++	      WriteFile (cygheap->ctty->get_output_handle (),
++			 "\033[?9001l", 8, &n, NULL);
++	    }
+ 	}
+     }
+ 
+@@ -2513,13 +2523,175 @@ fhandler_pty_master::line_edit_maybe (const char *ptr, size_t len,
+     return line_edit (ptr, len, ti, n);
+ }
+ 
++#define ALT_PRESSED (LEFT_ALT_PRESSED | RIGHT_ALT_PRESSED)
++#define CTRL_PRESSED (LEFT_CTRL_PRESSED | RIGHT_CTRL_PRESSED)
++
++static bool
++decode_win32input (char *buf, int a[6], size_t &len,
++		   tty *ttyp, fhandler_pty_master *fh)
++{
++  len = 0;
++  char tmp[16];
++  INPUT_RECORD r;
++  r.EventType = KEY_EVENT;
++  r.Event.KeyEvent.wVirtualKeyCode = a[0];
++  r.Event.KeyEvent.wVirtualScanCode = a[1];
++  r.Event.KeyEvent.uChar.UnicodeChar = a[2];
++  r.Event.KeyEvent.bKeyDown = a[3];
++  r.Event.KeyEvent.dwControlKeyState = a[4];
++  r.Event.KeyEvent.wRepeatCount = a[5];
++  if (r.Event.KeyEvent.bKeyDown == 1
++      /* Do not check bKeyDown for surrogate
++	 pair because it is 0 in legacy console */
++      || r.Event.KeyEvent.uChar.UnicodeChar > 0xff)
++    {
++      DWORD ctrl_key_state =
++	r.Event.KeyEvent.dwControlKeyState;
++      WCHAR wc = r.Event.KeyEvent.uChar.UnicodeChar;
++      int nread = 0;
++      if (fh->surrogate_first ()  && wc && (wc < 0xdc00 || wc > 0xdfff))
++	{ /* Broken surrogate pair. Flush surrogate_first. */
++	  nread = sys_wcstombs (tmp, 16, &fh->surrogate_first (), 1);
++	  memcpy (buf + len, tmp, nread);
++	  len += nread;
++	  fh->surrogate_first () = 0;
++	}
++      if (wc && wc <= 0xff)
++	{
++	  /* Allow Ctrl-Space to emit ^@ */
++	  if (r.Event.KeyEvent.wVirtualKeyCode == ' '
++	      && (ctrl_key_state & CTRL_PRESSED)
++	      && !(ctrl_key_state & ALT_PRESSED))
++	    buf[len++] = '\0';
++	  else
++	    {
++	      if ((ctrl_key_state & ALT_PRESSED)
++		  && wc <= 0x7f)
++		buf[len++] = '\033'; /* Meta */
++	      buf[len++] = r.Event.KeyEvent.uChar.AsciiChar;
++	    }
++	}
++      else if (wc)
++	{
++	  nread = 0;
++	  if (fh->surrogate_first ())
++	    {
++	      /* handle surrogate pairs */
++	      WCHAR pair[2] = { fh->surrogate_first (), wc };
++	      nread = sys_wcstombs (tmp, 16, pair, 2);
++	      fh->surrogate_first () = 0;
++	    }
++	  else if (wc >= 0xd800 && wc <= 0xdbff)
++	    fh->surrogate_first () = wc;
++	  else
++	    nread = sys_wcstombs (tmp, 16, &wc, 1);
++	  if (nread)
++	    {
++	      memcpy (buf + len, tmp, nread);
++	      len += nread;
++	    }
++	}
++      else
++	{ /* arrow/function keys */
++	  /* FIXME:
++	     The current code generates cygwin terminal
++	     sequence rather than xterm sequence. */
++	  const char *add =
++	    fhandler_console::get_nonascii_key (r, tmp);
++	  if (add)
++	    {
++	      size_t add_len = strlen (add);
++	      memcpy (buf + len, add, add_len);
++	      len += add_len;
++	    }
++	}
++    }
++  return true;
++}
++
++static bool
++handle_win32input_for_pcon (char *buf, int a[6], size_t &len,
++			    tty *ttyp, fhandler_pty_master *fh)
++{
++  bool ret = false;
++  decode_win32input (buf, a, len, ttyp, fh);
++  for (size_t i = 0; i < len; i++)
++    {
++      fhandler_termios::process_sig_state r =
++	fhandler_termios::process_sigs (buf[i], ttyp, fh);
++      if (r == fhandler_termios::done_with_debugger ||
++	  (r == fhandler_termios::signalled
++	   && !(ttyp->ti.c_lflag & NOFLSH) && buf[i] != '\003'))
++	ret = true;
++    }
++  len = 0;
++  return ret;
++}
++
++bool
++fhandler_pty_master::handle_win32input (char *buf, char c, size_t &len,
++	bool (*func)(char *, int *, size_t &, tty *, fhandler_pty_master *))
++{
++  len = 0;
++  if (c == '\033' || w32i_idx)
++    {
++      if (c == '\033')
++	{
++	  if (w32i_idx)
++	    {
++	      memcpy (buf, w32i_buf, w32i_idx);
++	      len += w32i_idx;
++	    }
++	  w32i_idx = 0;
++	}
++      w32i_buf[w32i_idx++] = c;
++      w32i_buf[w32i_idx] = '\0';
++      bool do_flush = false;
++      if (c == '_')
++	{
++	  int a[6];
++	  if (sscanf (w32i_buf, "\033[%d;%d;%d;%d;%d;%d_",
++		      a, a + 1, a + 2, a + 3, a + 4, a + 5) == 6)
++	    {
++	      size_t inc;
++	      if (func (buf + len, a, inc, get_ttyp (), this))
++		w32i_idx = 0;
++	      else
++		do_flush = true;
++	      len += inc;
++	    }
++	  else
++	    do_flush = true;
++	}
++      else if (c == 'R' && get_ttyp ()->eow32i)
++	{
++	  int x, y;
++	  if (sscanf (w32i_buf, "\033[%d;%dR", &y, &x) == 2)
++	    {
++	      get_ttyp ()->eow32i = false;
++	      w32i_idx = 0;
++	    }
++	}
++      else if (isalpha (c))
++	do_flush = true;
++      if (do_flush || w32i_idx == sizeof (w32i_buf) - 1)
++	{
++	  memcpy (buf + len, w32i_buf, w32i_idx);
++	  len += w32i_idx;
++	  w32i_idx = 0;
++	}
++      return true;
++    }
++  return false;
++}
++
+ ssize_t
+ fhandler_pty_master::write (const void *ptr, size_t len)
+ {
+   size_t orig_len = len;
+ 
+   ssize_t ret;
+-  char *p = (char *) ptr;
++  const char *p = (const char *) ptr;
+   termios &ti = tc ()->ti;
+ 
+   bg_check_types bg = bg_check (SIGTTOU);
+@@ -2531,7 +2703,9 @@ fhandler_pty_master::write (const void *ptr, size_t len)
+   get_ttyp ()->discard_input = false;
+ 
+   int pcon_start_mode =
+-    get_ttyp ()->pcon_start ? 1 : (get_ttyp ()->pcon_start_csi_c ? 2 : 0);
++    get_ttyp ()->pcon_start ? 1 :
++    get_ttyp ()->pcon_start_csi_c ? 2 :
++    get_ttyp ()->checking_win32input_mode ? 3 : 0;
+ 
+   /* This input transfer is needed when cygwin-app which is started from
+      non-cygwin app is terminated while pseudo console is disabled. */
+@@ -2559,6 +2733,7 @@ fhandler_pty_master::write (const void *ptr, size_t len)
+ 	 pseudo console sometimes does not recognize it.  Therefore,
+ 	 put them together into wpbuf and write all at once. */
+       /* Do the same for CSIc. */
++      /* Do the same for CSI?9001$p as well */
+       static const int wpbuf_len = 64; /* Enough space for CSIc response */
+       static char wpbuf[wpbuf_len];
+       static int ixput = 0;
+@@ -2604,6 +2779,11 @@ fhandler_pty_master::write (const void *ptr, size_t len)
+ 	      get_ttyp ()->pcon_start_csi_c = false;
+ 	      state = 2;
+ 	    }
++	  if (state == 1 && wp_tid == _my_tls.thread_id && p[i] == 'y')
++	    {
++	      get_ttyp ()->checking_win32input_mode = false;
++	      state = 2;
++	    }
+ 	  if (state == 2)
+ 	    {
+ 	      /* req_fixup_pcon_cur_pos is true if "ESC[6n" was sent
+@@ -2625,13 +2805,14 @@ fhandler_pty_master::write (const void *ptr, size_t len)
+ 	      ixput = 0;
+ 	      state = 0;
+ 	      wp_tid = 0;
+-	      if (!get_ttyp ()->pcon_start && !get_ttyp ()->pcon_start_csi_c)
++	      if (!get_ttyp ()->pcon_start && !get_ttyp ()->pcon_start_csi_c
++		  && !get_ttyp ()->checking_win32input_mode)
+ 		break;
+ 	    }
+ 	}
+       ReleaseMutex (input_mutex);
+ 
+-      if (pcon_start_mode
++      if (pcon_start_mode && pcon_start_mode <= 2
+ 	  && !get_ttyp ()->pcon_start && !get_ttyp ()->pcon_start_csi_c)
+ 	{ /* Pseudo console initialization has been done in above code. */
+ 	  WaitForSingleObject (input_mutex, mutex_timeout);
+@@ -2674,6 +2855,9 @@ fhandler_pty_master::write (const void *ptr, size_t len)
+ 	return orig_len;
+     }
+ 
++  tmp_pathbuf tp;
++  char *buf = tp.c_get ();
++  size_t nlen;
+   /* Write terminal input to to_slave_nat pipe instead of output_handle
+      if current application is native console application. */
+   WaitForSingleObject (input_mutex, mutex_timeout);
+@@ -2681,9 +2865,7 @@ fhandler_pty_master::write (const void *ptr, size_t len)
+       && get_ttyp ()->pty_input_state == tty::to_nat)
+     { /* Reaches here when non-cygwin app is foreground and pseudo console
+ 	 is activated. */
+-      tmp_pathbuf tp;
+-      char *buf = tp.c_get ();
+-      size_t nlen = len;
++      nlen = len;
+       if (get_ttyp ()->term_code_page != CP_UTF8)
+ 	{
+ 	  static mbstate_t mbp;
+@@ -2731,9 +2913,18 @@ fhandler_pty_master::write (const void *ptr, size_t len)
+ 	    GetConsoleMode (h_pcon_in_dupped, &cons_mode);
+ 	}
+ 
++      char *buf2 = tp.c_get ();
+       len = nlen;
+-      for (size_t i = 0, j = 0; i < len; i++)
++      nlen = 0;
++      for (size_t i = 0; i < len; i++)
+ 	{
++	  size_t inc;
++	  if (handle_win32input (buf2 + nlen, buf[i], inc,
++				 handle_win32input_for_pcon))
++	    {
++	      nlen += inc;
++	      continue;
++	    }
+ 	  process_sig_state r = process_sigs (buf[i], get_ttyp (), this);
+ 	  if (r != done_with_debugger &&
+ 	      (r != signalled || (ti.c_lflag & NOFLSH) || buf[i] == '\003'))
+@@ -2745,20 +2936,48 @@ fhandler_pty_master::write (const void *ptr, size_t len)
+ 		   not happen if ENABLE_VIRTUAL_TERMINAL_INPUT is set. */
+ 		if (c == '\010') /* Ctrl-H */
+ 		  c = '\177';  /* Backspace */
+-	      buf[j++] = c;
++	      buf2[nlen++] = c;
+ 	    }
+-	  else
+-	    nlen--;
+ 	}
+ 
+       DWORD n;
+       if (nlen)
+-	WriteFile (to_slave_nat, buf, nlen, &n, NULL);
++	WriteFile (to_slave_nat, buf2, nlen, &n, NULL);
+       ReleaseMutex (input_mutex);
+ 
+       return orig_len;
+     }
+ 
++  p = (const char *) ptr;
++  if (get_ttyp ()->win32input_mode
++      && get_ttyp ()->pty_input_state == tty::to_cyg)
++    {
++      nlen = 0;
++      for (size_t i = 0; i < len; i++)
++	{
++	  size_t inc;
++	  line_edit_status status;
++	  if (handle_win32input (buf, p[i], inc, decode_win32input))
++	    status = line_edit (buf, inc, ti, &ret);
++	  else
++	    {
++	    /* not a win32 input mode sequence */
++	      inc = 1;
++	      status = line_edit (p + i, inc, ti, &ret);
++	    }
++	  if (status > line_edit_signalled && status != line_edit_pipe_full)
++	    {
++	      ReleaseMutex (input_mutex);
++	      return -1;
++	    }
++	  if (ret < (ssize_t) inc)
++	    break;
++	  nlen = i + 1;
++	}
++      ReleaseMutex (input_mutex);
++      return nlen;
++    }
++
+   /* The code path reaches here when pseudo console is not activated
+      or cygwin process is foreground even though pseudo console is
+      activated. */
+@@ -3238,8 +3457,7 @@ fhandler_pty_master::workarounds_for_pseudo_console_output (char *outbuf,
+ 	      }
+ 	    state = 0;
+ 	  }
+-	else if (saw_question_mark
+-		 && (arg == 9001 || arg == 1004)
++	else if (saw_question_mark && arg == 1004
+ 		 && (outbuf[i] == 'h' || outbuf[i] == 'l'))
+ 	  {
+ 	    memmove (&outbuf[start_at], &outbuf[i+1], rlen-i-1);
+@@ -3247,6 +3465,15 @@ fhandler_pty_master::workarounds_for_pseudo_console_output (char *outbuf,
+ 	    i = start_at - 1;
+ 	    state = 0;
+ 	  }
++	else if (saw_question_mark && ttyp->has_win32input_mode
++		 && arg == 9001 && (outbuf[i] == 'h' || outbuf[i] == 'l'))
++	  {
++	    if (outbuf[i] == 'h')
++	      ttyp->win32input_mode = true;
++	    else if (ttyp->win32input_mode)
++	      ttyp->eow32i = true;
++	    state = 0;
++	  }
+ 	else if (outbuf[i] == '\033')
+ 	  {
+ 	    start_at = i;
+@@ -3409,6 +3636,15 @@ wait_event:
+ 	      ptr += written;
+ 	      wlen = (rlen -= written);
+ 	    }
++	  if (p->ttyp->eow32i)
++	    {
++	      WriteFile(p->to_master, "\033[6n", 4, &written, NULL);
++	      DWORD t0 = GetTickCount ();
++	      while (p->ttyp->eow32i && GetTickCount () - t0 < 100)
++		Sleep (1);
++	      p->ttyp->eow32i = false; /* for timeout */
++	      p->ttyp->win32input_mode = false;
++	    }
+ 	  continue;
+ 	}
+ 
+@@ -4245,6 +4481,9 @@ fhandler_pty_slave::close_pseudoconsole (tty *ttyp, DWORD force_switch_to)
+ 	  /* HeapFree() will be called in ClosePseudoConsole() */
+ 	  ClosePseudoConsole ((HPCON) hp);
+ 	  CloseHandle (ttyp->h_pcon_conhost_process);
++	  DWORD t0 = GetTickCount ();
++	  while (ttyp->win32input_mode && GetTickCount () - t0 < 100)
++	    Sleep (1);
+ 	  ttyp->pcon_activated = false;
+ 	  ttyp->switch_to_nat_pipe = false;
+ 	  ttyp->nat_pipe_owner_pid = 0;
+@@ -4349,6 +4588,46 @@ fhandler_pty_slave::term_has_pcon_cap (const WCHAR *env)
+   get_ttyp ()->has_csi6n = true;
+   get_ttyp ()->pcon_cap_checked = true;
+ 
++  /* Check for win32 input mode */
++  WaitForSingleObject (input_mutex, mutex_timeout);
++  /* checking_win32input_mode will be cleared in master write() */
++  get_ttyp ()->checking_win32input_mode = true;
++  WriteFile (get_output_handle (), "\033[?9001h", 8, &n, NULL);
++  WriteFile (get_output_handle (), "\033[?9001$p", 9, &n, NULL);
++  WriteFile (get_output_handle (), "\033[?9001l", 8, &n, NULL);
++  ReleaseMutex (input_mutex);
++  p = buf;
++  len = sizeof (buf) - 1;
++  wait_cnt = 0;
++  do
++    {
++      if (::bytes_available (n, get_handle_nat ()) && n)
++	{
++	  ReadFile (get_handle_nat (), p, len, &n, NULL);
++	  p += n;
++	  len -= n;
++	  *p = '\0';
++	  char *p1 = strrchr (buf, '\033');
++	  int a1, a2;
++	  char c, d;
++	  if (p1 == NULL
++	      || sscanf (p1, "\033[?%d;%d%c%c", &a1, &a2, &c, &d) != 4
++	      || a1 != 9001 || c != '$' || d != 'y')
++	    continue;
++	  get_ttyp ()->has_win32input_mode = (a2 == 1);
++	  break;
++	}
++      else if (++wait_cnt > 100) /* Timeout */
++	{
++	  get_ttyp ()->checking_win32input_mode = false;
++	  get_ttyp ()->has_win32input_mode = false;
++	  break;
++	}
++      else
++	Sleep (1);
++    }
++  while (len);
++
+   return true;
+ 
+ not_has_csi6n:
+@@ -4410,8 +4689,6 @@ fhandler_pty_master::get_master_fwd_thread_param (master_fwd_thread_param_t *p)
+   SetEvent (thread_param_copied_event);
+ }
+ 
+-#define ALT_PRESSED (LEFT_ALT_PRESSED | RIGHT_ALT_PRESSED)
+-#define CTRL_PRESSED (LEFT_CTRL_PRESSED | RIGHT_CTRL_PRESSED)
+ void
+ fhandler_pty_slave::transfer_input (tty::xfer_dir dir, HANDLE from, tty *ttyp,
+ 				    HANDLE input_available_event,
+@@ -4733,7 +5010,17 @@ fhandler_pty_slave::cleanup_for_non_cygwin_app (handle_set_t *p, tty *ttyp,
+     }
+   ReleaseMutex (p->input_mutex);
+   if (ttyp->pcon_activated)
+-    close_pseudoconsole (ttyp, force_switch_to);
++    {
++      close_pseudoconsole (ttyp, force_switch_to);
++      if (ttyp->win32input_mode) /* For safety */
++	{
++	  DWORD n;
++	  pinfo master (ttyp->master_pid);
++	  HANDLE to_master = get_handle_from_process (master->dwProcessId,
++						      ttyp->to_master ());
++	  WriteFile(to_master, "\033[?9001l", 8, &n, NULL);
++	}
++    }
+   else
+     hand_over_only (ttyp, force_switch_to);
+   ReleaseMutex (p->pipe_sw_mutex);
+diff --git a/winsup/cygwin/local_includes/fhandler.h b/winsup/cygwin/local_includes/fhandler.h
+index d37c604f2..a8293df48 100644
+--- a/winsup/cygwin/local_includes/fhandler.h
++++ b/winsup/cygwin/local_includes/fhandler.h
+@@ -1937,7 +1937,13 @@ class fhandler_termios: public fhandler_base
+   virtual void release_input_mutex_if_necessary (void) {};
+   virtual void discard_input () {};
+   dev_t dev_referred_via;
++  static bool process_alive (DWORD pid);
++  static DWORD get_console_process_id (DWORD pid, bool match,
++				       bool cygwin = false,
++				       bool stub_only = false,
++				       bool nat = false);
+ 
++ public:
+   /* Result status of processing keys in process_sigs(). */
+   enum process_sig_state {
+     signalled, /* Signalled normally */
+@@ -1948,13 +1954,7 @@ class fhandler_termios: public fhandler_base
+     done_with_debugger /* The key was processed (CTRL_C_EVENT was sent)
+ 			  for inferior of GDB. */
+   };
+-  static bool process_alive (DWORD pid);
+-  static DWORD get_console_process_id (DWORD pid, bool match,
+-				       bool cygwin = false,
+-				       bool stub_only = false,
+-				       bool nat = false);
+ 
+- public:
+   virtual pid_t tc_getpgid () { return 0; };
+   tty_min*& tc () {return _tc;}
+   fhandler_termios () :
+@@ -2589,6 +2589,9 @@ private:
+   HANDLE helper_h_process;
+   HANDLE h_pcon_in_dupped;
+   DWORD nat_pipe_owner_pid_dupped;
++  char w32i_buf[64];
++  int w32i_idx;
++  WCHAR surrogate_prev;
+ 
+ public:
+   HANDLE get_echo_handle () const { return echo_r; }
+@@ -2657,6 +2660,9 @@ public:
+   line_edit_status line_edit_maybe (const char *p, size_t len, termios&,
+ 				    ssize_t *n);
+   void fixup_pcon_cursor_position (int x, int y);
++  bool handle_win32input (char *, char, size_t &,
++      bool (*func) (char *, int *, size_t &, tty *, fhandler_pty_master *));
++  WCHAR& surrogate_first () { return surrogate_prev; }
+ };
+ 
+ class fhandler_dev_null: public fhandler_base
+diff --git a/winsup/cygwin/local_includes/tty.h b/winsup/cygwin/local_includes/tty.h
+index c5102eb81..a7cce3c77 100644
+--- a/winsup/cygwin/local_includes/tty.h
++++ b/winsup/cygwin/local_includes/tty.h
+@@ -146,6 +146,10 @@ private:
+   bool discard_input;
+   bool stop_fwd_thread;
+   bool req_fixup_pcon_cur_pos;
++  bool has_win32input_mode;
++  volatile bool win32input_mode;
++  volatile bool eow32i;
++  bool checking_win32input_mode;
+ 
+ public:
+   HANDLE from_master_nat () const { return _from_master_nat; }
+diff --git a/winsup/cygwin/tty.cc b/winsup/cygwin/tty.cc
+index ba65aca3d..e44261c38 100644
+--- a/winsup/cygwin/tty.cc
++++ b/winsup/cygwin/tty.cc
+@@ -306,6 +306,10 @@ tty::init ()
+   last_sig = 0;
+   discard_input = false;
+   stop_fwd_thread = false;
++  has_win32input_mode = false;
++  win32input_mode = false;
++  eow32i = false;
++  checking_win32input_mode = false;
+ }
+ 
+ HANDLE
+-- 
+2.51.0
 
-Best,
-James
-Discord: jamesdean887
-
-
-Email: james.h@lootlabs.gg
-Discord: @Discord_Lootlabs <https://discord.gg/PABjjqwR>
-Discord Handle: @james_lootlabs
-<https://discord.com/users/1448589834410004511>
-You Can Also Sign up Here: lootlabs.gg/signup <https://lootlabs.gg/sign-up/>
-
-If you'd prefer not to receive email from me, Unsubscribe here
-<https://link.withlootlabs.com/c/gtiuN2iYsWOMh7voyesebg~~.I5wehEIRnnahZbbud=
-S6L3ASASl6L.B3p5vAFucdHDYWD-RyuvDQ~~?source=3Dlink>
-=2E
-
-On Thu, 3 Dec 2026 00:52:27 -0800, James Hacohen <cygwin-patches@cygwin.com>
-wrote:
->
-> Hi Cygwin-patches,
->
-> It's James from Lootlabs. We worked together before on your site, and I
-> noticed your links haven't been getting sessions for a while, so I wanted
-> to reach out personally.
->
-> If you're open to it, I can set you up with a 2=E2=80=933 day comeback tr=
-ial at an
-> increased rate on your links, so you can see how it performs now with no
-> long commitment. Your account is still there, so restarting takes a few
-> minutes.
->
-> What changed on your side: a different locker, new traffic sources, or a
-> pause?
->
-> Best,
-> James
-> Discord: jamesdean887
->
->
-> Email: james.h@lootlabs.gg
-> Discord: @Discord_Lootlabs <https://discord.gg/PABjjqwR>
-> Discord Handle: @james_lootlabs
-> <https://discord.com/users/1448589834410004511>
-> You Can Also Sign up Here: lootlabs.gg/signup
-> <https://lootlabs.gg/sign-up/>
->
-> If you'd prefer not to receive email from me, Unsubscribe here
-> <https://link.withlootlabs.com/c/VBoSuSkYhkOgYputUf0h-A~~.wkAPd4EtBrRqxtY=
-mfC9G8KtqjOtI.RPHbWQLBE2qWmBpSgEyfPw~~?source=3Dlink>
-> .
-
---00000000000007f7850661e38701--
