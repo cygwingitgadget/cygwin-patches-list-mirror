@@ -1,200 +1,132 @@
-Return-Path: <SRS0=pSQy=JX=nifty.ne.jp=takashi.yano@sourceware.org>
-Received: from mta-snd-w07.mail.nifty.com (mta-snd-w07.mail.nifty.com [106.153.227.39])
-	by sourceware.org (Postfix) with ESMTPS id 26F9C4BA23DF
-	for <cygwin-patches@cygwin.com>; Fri,  4 Dec 2026 23:25:58 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 26F9C4BA23DF
-Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=nifty.ne.jp
-Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=nifty.ne.jp
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 26F9C4BA23DF
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=106.153.227.39
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1796426760; cv=none;
-	b=Jfu/cMB4baQGKx8ctT/yac1K13T3vAiug9I0u6Mr4jNrC46KMe0hEqhYWT7t6JZ8vhU8pZ+mt2hgm5NRFpLPognJAc3apT+XSyy4Cjez0KhttmNVP8mySDyLxaNbOM/hFwqkF5S1rJM36p+yzDJNAth6BwP0u8Bhilaaz9LwBVM=
-ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1796426760; c=relaxed/simple;
-	bh=eshoSEU7DuWupHhdEqVFiyELNnaCy1pTzlWft+PnTiY=;
-	h=Date:From:To:Subject:Message-Id:Mime-Version:DKIM-Signature; b=MJyvZtMt7KFMV3qUm0PmxoJlM6dVplteeD0mgTBGpX+2qOludSq125q5Q6WS7NnXVDv5tfZdvEAXnXKd9dSST9Q5itOz4NsLiz8ve0xEYVJAxBOeTOIo6sxDgj1udgyr0rsC/mPTTlMaIu2RhSOlAzpSmUkgUvcJ7VGhjUdfJls=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=ThoiccCf
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 26F9C4BA23DF
-Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=ThoiccCf
-Received: from HP-Z230 by mta-snd-w07.mail.nifty.com with ESMTP
-          id <20261204232556295.CJPQ.18412.HP-Z230@nifty.com>
-          for <cygwin-patches@cygwin.com>; Sat, 5 Dec 2026 08:25:56 +0900
-Date: Sat, 5 Dec 2026 08:25:55 +0900
-From: Takashi Yano <takashi.yano@nifty.ne.jp>
-To: cygwin-patches@cygwin.com
-Subject: Re: [PATCH v2] Cygwin: pipes: nt_create: stop retrying after
- unexpected errors
-Message-Id: <20261205082555.418532c79421610dafa1d4f3@nifty.ne.jp>
-In-Reply-To: <pull.21.v2.cygwin.1796399326763.gitgitgadget@gmail.com>
-References: <pull.21.cygwin.1796372946547.gitgitgadget@gmail.com>
-	<pull.21.v2.cygwin.1796399326763.gitgitgadget@gmail.com>
-X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.30; i686-pc-mingw32)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1796426756;
- bh=DZSHsBL5fH9AVaN84S3CcKNpITSraAvMttNUgge5gDs=;
- h=Date:From:To:Subject:In-Reply-To;
- b=ThoiccCfOCPwdmBCOlBmgl1qyx+OIMlz5wJ1Ivr3Ckqbg8vJkknaj/daml9A4Adc6nzlIr0f
- 4iWyFgWlXF8yEoPHFHXoOs9je75UFRvnTgSYD2q0uCyumMikbw9SoGeCJ8w+cYkRqu/4DPbysH
- Yi9B6pmHhOy4w/cZO2U1LzZmRaqL37vb4KPjM3Vh7DmJTzzd9Yf13FFws//twJcmKAxY9t1QgF
- yMDn4muZAfSNsNvjvoVEd0RqhrFKR7XD/p1VRZWvBa5QepisQi3c5/UvgEqAPzbEdnoyIpn5tH
- MN7PWlwTwqgB6efM8PVontpMCFBdYnB2I8jA6Q4JXY4yTAOQ==
-X-Spam-Status: No, score=-11.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,NICE_REPLY_A,RCVD_IN_DNSWL_NONE,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+Return-Path: <SRS0=xTQv=JY=schoolcontactslist.com=Mia.Rodriguez@sourceware.org>
+Received: from MA0PR01CU012.outbound.protection.outlook.com (mail-southindiaazlp170110002.outbound.protection.outlook.com [IPv6:2a01:111:f403:c409::2])
+	by sourceware.org (Postfix) with ESMTPS id 043E74BA23D0;
+	Sat,  5 Dec 2026 01:55:20 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 043E74BA23D0
+Authentication-Results: sourceware.org; dmarc=pass (p=quarantine dis=none) header.from=schoolcontactslist.com
+Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=schoolcontactslist.com
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 043E74BA23D0
+Authentication-Results: sourceware.org; arc=pass smtp.remote-ip=2a01:111:f403:c409::2
+ARC-Seal: i=2; a=rsa-sha256; d=sourceware.org; s=key; t=1796435720; cv=pass;
+	b=v8jpH6tMV+3V9NSGFlXTnIV6ESCKTAR0YLeYtAOYY/AS/Zg/uIwg3Mj0unV+FybUqyHj/onYKB0pwnEo5xlc3df+QJMuGKhNugDQFZLt0Od3nNQybkuYhxUG6NPUOhtv3i/not6JWLoFdFknc28WiB+7mJk3RWilKLDNVkktA5M=
+ARC-Message-Signature: i=2; a=rsa-sha256; d=sourceware.org; s=key;
+	t=1796435720; c=relaxed/simple;
+	bh=HSmazUYs7WBOaS4eoORUMKquO61KxRJ8Y16/SBiwNNY=;
+	h=From:Subject:Date:Message-ID:MIME-Version; b=mjsw1QFetQQfY3verpgLVIxi5mIXV/EFM+O9DAmgA2/gaAuHfX9Fmvw0aKGTLGAN81s0mcs3JK8FGU9dsjHehbbvhxXIfCKH9msriOPIGVZPDsSQx0qR2pqr1UbJcTqIqEP4hV1rCWhs1Hi6IziwuNeuH5tNNtTLtySbEcmnbfU=
+ARC-Authentication-Results: i=2; sourceware.org
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 043E74BA23D0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mFM6BhyLErJ+lzM8MHwd4ffH85FQYr5/a92MQ7kcXfLAXIa0MhNkcI5vKlE+wrNUjQhOAuu/g8WPt2tf2KEBlMeM6mpv1We02REb/+/PdDSswJa3nL6BXd1HVtLjJH1R+E3uBIC76f86UH4Ukp1VQYn/dSd47lOMNjOz5x4nTenkTvq0ivl23/ISz87Ntc94Y5uvyqUm5Rl06dtVeJraAlU1oYS1oNWg/raHPT3FS7jcwhof+113uy8UIcN7VDaL1C6fvbSawlohnX7aa95wY6busWdRUaIGRRBGAPC3D5kWuAbb9RjsxTevEY4qZSGftWGIFAbvIG9maWGZ0MwKwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HSmazUYs7WBOaS4eoORUMKquO61KxRJ8Y16/SBiwNNY=;
+ b=woiVd9ceynoBbJDWz02TwqS9RcxWP3dfxt/xq/U+u5wIOnQumnVbDx86Vd+2KKj9N+ljy7WzzG/Dr5ikhgo3HOtxD9+jTbsXVPewLKbnBMix/1O6MIVcSBTO5Afz0b8zHGt0pjnvswaDKsWGpMnQzd1wqPWxpzuqK96UVnu7iGSqe2hKjtF5SHm1fIbrA2gxXhuldKj6teYKBet2c32WRbteDL4Qqykx2g4Rw2/5oGxM324pI+rBV730aQG8KzSMSWIyMiPj9MBmYbMlYsh1oucz3ugxEhrp02Uavas0UC0GdcxVGqYMSRsNKNtJ6Msh5bgyTZkDPbvdySHwWXVcKg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=schoolcontactslist.com; dmarc=pass action=none
+ header.from=schoolcontactslist.com; dkim=pass
+ header.d=schoolcontactslist.com; arc=none
+Received: from MA0PR01MB6843.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:5e::9)
+ by MA5PR01MB10985.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:168::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 01:55:13 +0000
+Received: from MA0PR01MB6843.INDPRD01.PROD.OUTLOOK.COM
+ ([fe80::a6bd:d561:85d7:264f]) by MA0PR01MB6843.INDPRD01.PROD.OUTLOOK.COM
+ ([fe80::a6bd:d561:85d7:264f%5]) with mapi id 15.21.0688.010; Sat, 5 Dec 2026
+ 01:55:12 +0000
+From: Mia Rodriguez <Mia.Rodriguez@schoolcontactslist.com>
+Subject: District Contacts
+Thread-Topic: District Contacts
+Thread-Index: Ad2EW5aZxAQSeUlcTSa53Drmh4tDmA==
+Date: Sat, 5 Dec 2026 01:55:12 +0000
+Message-ID:
+ <MA0PR01MB68436E2C82AA42C649F362B694492@MA0PR01MB6843.INDPRD01.PROD.OUTLOOK.COM>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=schoolcontactslist.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MA0PR01MB6843:EE_|MA5PR01MB10985:EE_
+x-ms-office365-filtering-correlation-id: 6778a4d2-70b8-4ffb-c410-08df5272cced
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|1800799024|366016|376014|23010399003|38070700021|10067099003|56012099006|7055299009|261022105027099003|261028144727099003|261026121527099003|261026140227099003|18002099003|8096899003;
+x-microsoft-antispam-message-info:
+ SEk/Ytsmj9MECwoPO0Ou4VWT8x9dte8YDENTMvBl6R3z8BvYn1N3RV3xPMayIGEOz/Hx//1LbXBWceV2K0RVZ+AjW3W4NDaGh5G3dJx19jzBYA5E4k7GMHPaAR9QMdvy4UDTpOLxi0h/iM387CvpfcC2QylioHkXGv6oiBMHapZElBtOq1wu1o8cJNthu1I7Vn9iEeWBcTY8gGZWqhtwf/AqjIS3hxi4ObyqD8VYKBjC0YEfXG1AhZAEjlrOPhwG0E5aqC8VYslM4PBmMJgwI6ZB99XAQHFbacCW9VzYWuP79q3PJvdwpSDmgG4c5c/9fU5Q3ixUQYe0YHrchVKg+1iyCOfBJdwD3M57Urgkve6nrP65FaHoWskd6pzq+5Rs9GoqILMdNoaMUf2XxsUDKroVg3R16+wzTLkrIuAyP/a0kCnqGWbXjUkY1oC5DQZqwNjbB0+yfvDh9D0id3qHxLPfa18gGiCkwxOLt7el0D92XGIX29hPu0r/+s3M0GDGvhlQrokM+hquwwN83nATIAsxSAoVg/Yn1ZkWlxlTRuduQj0CNevUtoLjvFp3pya0F/Oz7Q9bfSGdtjJKoEzzV863EZzvW8frbeesbhsq8Jh/1ADWlM0zV4cZQ9F9dKeZF8mZyWTrG2dMSeDjVIWoBxgaWIi0mqi3hD3qY0H3REirqHb1sn0xN1aS1i3efLt+ZvkuiZrJ8+/hwiIBGRSXdyAiwqP/pK2IstYjdOHbZ1afS48TN37hr14s6vGJBb8/
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MA0PR01MB6843.INDPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(366016)(376014)(23010399003)(38070700021)(10067099003)(56012099006)(7055299009)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(18002099003)(8096899003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?BdaIk9CVOhgfy5MEhyaVFMnfj4oPJKeyaIynkF+3qtEp9YYPbPgqU6etMgi8?=
+ =?us-ascii?Q?LAQz7OQnZUVcN7rafqotwJoFENYVdbosZiFJ6njqaXKXE4RO3u9xWqxmCyaU?=
+ =?us-ascii?Q?OborKTGYHvHhZdzXVElbB4jOVVIG/Rn4X1n2KWnnCDLB+SfF4nOLv0+8XZ8R?=
+ =?us-ascii?Q?Cr7vDwRiHM8KI/qbOq2f+JXGnIfRtw2ky85/SNGblk3l9jUZuTtxWq67QV4k?=
+ =?us-ascii?Q?dAEAMlH/lfwRmbHsCzqh/JZVtAWxqsWLxDziURE2r8EVoKuKGiSeiFKXjFB8?=
+ =?us-ascii?Q?49nsQ1a0zxRw6qE4G82Zg5exABqC8nD5PENgnRleTF9mLW6+KdUr52Iez+rI?=
+ =?us-ascii?Q?h9Iy3FCc+FPZmPHSpsxad3gJyEDZHSWAh+nG1gNsFU48y1hj2rHalxJFwW6p?=
+ =?us-ascii?Q?IGBS9hMR8bkSvlUu6VM4x/FVDiCtFEPW+wwonKFdVa/N1PG+gGbRySV89n+y?=
+ =?us-ascii?Q?75IXUAtdUZkxmuOWF0AydjTI4sYT2UhqRNvIfnmaAFepUAzMF0bfQ5hoVTri?=
+ =?us-ascii?Q?dqQB0LF/oH7JsTr2iFbJuKXW+aekuJ6X5taDUVyJpE5fYL3CDla01RcSQ2Ns?=
+ =?us-ascii?Q?2xNqbYuwhqYPtklpwQUDyVC+7P9YqH1zWWVWN6BGEy8k3ziZwkMOljHBbGQS?=
+ =?us-ascii?Q?Ysk4O7UNy9SbxEg7bmfQVTDie90cmBcsHaqDrObqAlSp3nKlG3Ri4Ddn3Om/?=
+ =?us-ascii?Q?ISfYp/kntHsJ9KL4+T8zbq87GlF/nmNsaD3eSLP3rWyJ3jTzZf1r+aG1+12i?=
+ =?us-ascii?Q?tTwtisEcBBlEmoDSQutrSCgq/L+rDcH5LqcBaSYNRH0XobqX4/HqOxe2t4OQ?=
+ =?us-ascii?Q?kR9Uo+bF0cEztlf7WN6JVD3CkWaCdmkG5gOV+RAWrDSVoy4ZQ9NGz/v+5/fn?=
+ =?us-ascii?Q?S9tO/Df0WGz4sStx6Em+c7hZIxSrEpui178subkE50ysDPbLv+MnOQ052oYp?=
+ =?us-ascii?Q?xW0a/DoD7qWjc0+9/XSMOfKCF6trBXX3Sr5PQe6hoNPiYic/Yg+kv3m+rxtd?=
+ =?us-ascii?Q?U5+ZZb2saM4MegPmDYaGpv4XzI7VkCqvBzObW3inhDFFYXXOp5KkwzFyYD+G?=
+ =?us-ascii?Q?fmnbXjsVVNPzOpZSPorImna5I+k6KwF+KiU4HKUZ+kxunVnLxajpArQvyM7W?=
+ =?us-ascii?Q?5sVCso5O89NK7ijwwO5FG5h0nKENZKiHCj0O6U6FqQxQ867C8AwWWtDrujyo?=
+ =?us-ascii?Q?UH1jzn3YBegxv/mQVz0eGpmzs/Dkd/fvC/tA7JUD2JksV/iFT1hbXywAHIeZ?=
+ =?us-ascii?Q?C8VZQqygTdFfPdEkAD2njJlruNqgnnuRzXMEOy698UqArAw6SCWV4Y+UHV58?=
+ =?us-ascii?Q?8xaB1utS657wbsOgHfiuHet7NdP0jzgjN/9H7S+ic8HiujAVA3RnJHVZ6BJA?=
+ =?us-ascii?Q?VJeFxrN3jA50omtIVmfi8gKIFfyvUTd0HANPEyXCrXXxB1Tyljl1ieYHAdnG?=
+ =?us-ascii?Q?qKZk8++7pDtez4uqUQ+V5S4T6URdkqBhJf9/b38eyEYP0oIEhF10HCvtWIFP?=
+ =?us-ascii?Q?uym87QFYVb+7j8TR4uTzWHfcB3p4k1+/U5x2/iaKUM1RVMq1gSDDyFaTpA8P?=
+ =?us-ascii?Q?KzsYRqCqcA3tSJZP1j9p6aVkgVHC2igzdxrNzVSBwbkTuOUM2Pa0xboHjaZv?=
+ =?us-ascii?Q?k6QtPk12/3L7oD9EYr2QlI7pnlRKoIIkzMgm2aoFN7ex9kwPIfW132HijPss?=
+ =?us-ascii?Q?uVu+QLhJfbyWQLjpoc4XEFWPxHICgkS/agHhUiMc9tJYvD7W1k4YYXgpovkV?=
+ =?us-ascii?Q?zY6LGooD/237y+MurkXxuWV3tflvSw4=3D?=
+Content-Type: multipart/alternative;
+	boundary="_000_MA0PR01MB68436E2C82AA42C649F362B694492MA0PR01MB6843INDP_"
+MIME-Version: 1.0
+X-OriginatorOrg: schoolcontactslist.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MA0PR01MB6843.INDPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6778a4d2-70b8-4ffb-c410-08df5272cced
+X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Dec 2026 01:55:12.7249
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: fd546dcf-d383-4c65-8e73-67d53e559ef7
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: JyoiyrSTKGMNyQgqitgHETQST4nqZYaMqoHGm94p1WZAOXR8bB7csJYSbSmhp865XPeLtmS606z12dM6tOQGYqAqYUYoujDUlj2M48vYPS+xWb0LMZDDWG6yn90bFXmD
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA5PR01MB10985
+X-Spam-Status: No, score=1.8 required=5.0 tests=BAYES_50,GB_MSAUTHSOURCE_INDIA,HTML_MESSAGE,KAM_DMARC_STATUS,MISSING_HEADERS,SPF_HELO_PASS,SPF_PASS shortcircuit=no autolearn=no autolearn_force=no version=3.4.6
+X-Spam-Level: *
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-Hi Johannes,
+--_000_MA0PR01MB68436E2C82AA42C649F362B694492MA0PR01MB6843INDP_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-Thanks for the v2 patch!
+Hi,
 
-On Fri, 04 Dec 2026 15:48:46 +0000
-"Johannes Schindelin via GitGitGadget" <gitgitgadget@gmail.com> wrote:
+If you sell to schools, we can help you reach the right person, not a gener=
+al inbox.
 
-> From: Johannes Schindelin <johannes.schindelin@gmx.de>
-> 
-> The `nt_create()` function keeps calling `NtCreateNamedPipeFile()` with
-> a fresh pipe name as long as the read handle is NULL, so a name
-> collision does not make `pipe(2)` fail. Any other unexpected status is
-> supposed to end the attempt: the status is recorded and the read handle
-> is reset.
-> 
-> Before 82643bd18e (Cygwin: pipes: nt_create: set read handle to NULL in
-> error case, 2021-09-03), after that reset, the read handle was
-> `INVALID_HANDLE_VALUE`, which ended the loop. That commit changed it to
-> `NULL` so that callers would not get `INVALID_HANDLE_VALUE` back. But
-> `NULL` is exactly the loop's retry condition. As a result, `pipe(2)`
-> never fails with an `errno` on such errors. It spins forever trying new
-> pipe names instead.
-> 
-> Stop looping once an error has been recorded. That way, the error is
-> returned as intended and the read handle stays NULL.
-> 
-> Fixes: 82643bd18e20 ("Cygwin: pipes: nt_create: set read handle to NULL in error case")
-> Assisted-by: Claude Opus 5.5
-> Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
-> ---
->     Cygwin: pipes: nt_create: stop retrying after unexpected errors
->     
->     While working with Safet on supporting running inside MXC containers
->     [https://learn.microsoft.com/en-us/windows/apps/develop/mxc/] (yes, I
->     know, the "C" in MXC already stands for "containers", but... I want to
->     be clear which MXC [https://en.wikipedia.org/wiki/MXC] I am talking
->     about), I noticed this bug. It is a straight-up fix for a bug introduced
->     in 2021, unrelated to AppContainers and MXC, so here it is as a separate
->     contribution.
->     
->     Just to be clear, this patch is based off of cygwin-3_6-branch, but it
->     also applies cleanly to main.
->     
->     Changes since v1:
->     
->      * Made it more readable, as suggested by Takashi, by moving the
->        condition and early exit into the loop.
-> 
-> Published-As: https://github.com/cygwingitgadget/cygwin/releases/tag/pr-21%2Fdscho%2Flet-nt_create-not-hang-v2
-> Fetch-It-Via: git fetch https://github.com/cygwingitgadget/cygwin pr-21/dscho/let-nt_create-not-hang-v2
-> Pull-Request: https://github.com/cygwingitgadget/cygwin/pull/21
-> 
-> Range-diff vs v1:
-> 
->  1:  91ed4d9f4 ! 1:  b8e736c35 Cygwin: pipes: nt_create: stop retrying after unexpected errors
->      @@ Commit message
->       
->        ## winsup/cygwin/fhandler/pipe.cc ##
->       @@ winsup/cygwin/fhandler/pipe.cc: nt_create (LPSECURITY_ATTRIBUTES sa_ptr, HANDLE &r, HANDLE &w, DWORD psize,
->      -      Retrying will probably never be necessary, but we want
->      -      to be as robust as possible.  */
->          NTSTATUS err = STATUS_SUCCESS;
->      --  while (!r)
->      -+  while (!r && !err)
->      +   while (!r)
->            {
->      ++      if (!NT_SUCCESS (err)) {
->      ++        {
->      ++	  r = NULL;
->      ++	  return err;
->      ++	}
->      ++
->              static volatile ULONG pipe_unique_id;
->              LONG id = InterlockedIncrement ((LONG *) &pipe_unique_id);
->      +       __small_swprintf (pipename_buf + len, L"pipe-nt-%p", id);
-> 
-> 
->  winsup/cygwin/fhandler/pipe.cc | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/winsup/cygwin/fhandler/pipe.cc b/winsup/cygwin/fhandler/pipe.cc
-> index 2ff5dfa2f..96928c109 100644
-> --- a/winsup/cygwin/fhandler/pipe.cc
-> +++ b/winsup/cygwin/fhandler/pipe.cc
-> @@ -1075,6 +1075,12 @@ nt_create (LPSECURITY_ATTRIBUTES sa_ptr, HANDLE &r, HANDLE &w, DWORD psize,
->    NTSTATUS err = STATUS_SUCCESS;
->    while (!r)
->      {
-> +      if (!NT_SUCCESS (err)) {
-> +        {
-> +	  r = NULL;
-> +	  return err;
-> +	}
-> +
->        static volatile ULONG pipe_unique_id;
->        LONG id = InterlockedIncrement ((LONG *) &pipe_unique_id);
->        __small_swprintf (pipename_buf + len, L"pipe-nt-%p", id);
-> 
-> base-commit: c0a841d048bc8205b54c8a00358b17e6d7e61634
-> -- 
-> cygwingitgadget
+Available roles: Superintendents, Principals, IT Directors, Business Manage=
+rs, Special Ed and Curriculum Heads.
 
-Looks better to me.
-On second thought, though, I think the following code makes
-the intent clearer.
+Which roles do you need? I'll share counts and pricing.
 
-diff --git a/winsup/cygwin/fhandler/pipe.cc b/winsup/cygwin/fhandler/pipe.cc
-index 2312688e1..b47895d32 100644
---- a/winsup/cygwin/fhandler/pipe.cc
-+++ b/winsup/cygwin/fhandler/pipe.cc
-@@ -1066,7 +1066,6 @@ nt_create (LPSECURITY_ATTRIBUTES sa_ptr, HANDLE &r, HANDLE &w, DWORD psize,
-   /* Retry NtCreateNamedPipeFile as long as the pipe name is in use.
-      Retrying will probably never be necessary, but we want
-      to be as robust as possible.  */
--  NTSTATUS err = STATUS_SUCCESS;
-   while (!r)
-     {
-       static volatile ULONG pipe_unique_id;
-@@ -1098,7 +1097,6 @@ nt_create (LPSECURITY_ATTRIBUTES sa_ptr, HANDLE &r, HANDLE &w, DWORD psize,
-       if (NT_SUCCESS (status))
- 	{
- 	  debug_printf ("pipe read handle %p", r);
--	  err = STATUS_SUCCESS;
- 	  break;
- 	}
- 
-@@ -1120,19 +1118,13 @@ nt_create (LPSECURITY_ATTRIBUTES sa_ptr, HANDLE &r, HANDLE &w, DWORD psize,
- 	  break;
- 	default:
- 	  {
--	    err = status;
--	    debug_printf ("NtCreateNamedPipeFile failed: %y", err);
-+	    debug_printf ("NtCreateNamedPipeFile failed: %y", status);
- 	    r = NULL;
-+	    return status;
- 	  }
- 	}
-     }
- 
--  if (err)
--    {
--      r = NULL;
--      return err;
--    }
--
-   debug_printf ("NtOpenFile: name %S", &pipename);
- 
-   access = GENERIC_WRITE | FILE_READ_ATTRIBUTES | SYNCHRONIZE;
+Best regards
+Mia Rodriguez
 
-What do you think? Does this make sense?
+To remove from this mailing, reply with the subject line "LEAVE US"
 
--- 
-Takashi Yano <takashi.yano@nifty.ne.jp>
+--_000_MA0PR01MB68436E2C82AA42C649F362B694492MA0PR01MB6843INDP_--
