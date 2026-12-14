@@ -1,71 +1,214 @@
 Return-Path: <SRS0=Ir2u=KB=nifty.ne.jp=takashi.yano@sourceware.org>
-Received: from mta-snd-e07.mail.nifty.com (mta-snd-e07.mail.nifty.com [IPv6:2001:268:fa04:731:6a:99:e2:27])
-	by sourceware.org (Postfix) with ESMTPS id C23254BB99C5
-	for <cygwin-patches@cygwin.com>; Mon, 14 Dec 2026 00:20:50 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org C23254BB99C5
+Received: from mta-snd-w05.mail.nifty.com (mta-snd-w05.mail.nifty.com [106.153.227.37])
+	by sourceware.org (Postfix) with ESMTPS id B8D6A4A9BE7C
+	for <cygwin-patches@cygwin.com>; Mon, 14 Dec 2026 06:49:06 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org B8D6A4A9BE7C
 Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=nifty.ne.jp
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=nifty.ne.jp
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org C23254BB99C5
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=2001:268:fa04:731:6a:99:e2:27
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797207652; cv=none;
-	b=gGyefXLjzaA8zLlxsv+Go6WIZP2HbeuLHdMgk6HoMypf/FgpH2zBZXX5e2Din3ib7sWQCXO3i03NOz3P6AjZBrcavU3VdiA4qpV0KM4Aa3Qzhgzz8RfANYZlGQp50Y1FIE4FMjzPj+/7rkSjZ1/yTnEwMADGbP6Y2YDyXSRm4dM=
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org B8D6A4A9BE7C
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=106.153.227.37
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797230948; cv=none;
+	b=T2roVVG6oH70PLDbGRzHrGzvi4/qc64XhEb2XIvco9OQeWayMDxQ4Mm4hCsKesASm0IFiArqKfdKjMbyry8r+3yIb0jbiv3MorxtgZjRI3BITKbd5G4EDXZJ00U5/2b/Coht6HfK7pzayHxnGbOmOykEpAlkol29kqie8aGYIDQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1797207652; c=relaxed/simple;
-	bh=0PX+Zst3Dl+uF8QP/QcsLToo439iNisjLb9aHOIiA1s=;
-	h=Date:From:To:Subject:Message-Id:Mime-Version:DKIM-Signature; b=K39D7p4H0PFO1Jyi4mq4M52uk2oxRkQCvS3CkyuflattFss2rwFdSBt8YUrNWt0/8E4v3zLFPoKPKNWjhZUCJEIDgghpwzpnr3wpos/C261YP0Tdz9KPVT1Z7oSOCaIH+ics/JrMEc/ldJAsZvEF2uwcIr12/+1mIFQB9plI/8k=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=uC2NNsEc
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org C23254BB99C5
+	t=1797230948; c=relaxed/simple;
+	bh=tcC9XaLDUJaKEu9+HaL7Fa1iXeQEEJi0m/evDffCyGo=;
+	h=Date:From:To:Subject:Message-Id:Mime-Version:DKIM-Signature; b=FMXkBOjVLoQdtmnU/3e26nWfPfOgWElZrLB1uARdr6QgaFsMamFE7ztcn/hkLZFKww/nBC+Nnl5DaGSBkh5wskQcoC4oiT++rvpxXrH6ywok4MfZqqoGRsaREojK6mTrkqjEUlY8XthFKkPT6C/U9aUy2RbccJ/aPF5TYVGd2qA=
+ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=jBjh+nnk
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org B8D6A4A9BE7C
 Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=uC2NNsEc
-Received: from HP-Z230 by mta-snd-e07.mail.nifty.com with ESMTP
-          id <20261214002046491.EGAI.17441.HP-Z230@nifty.com>
-          for <cygwin-patches@cygwin.com>; Mon, 14 Dec 2026 09:20:46 +0900
-Date: Mon, 14 Dec 2026 09:20:45 +0900
+	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=jBjh+nnk
+Received: from HP-Z230 by mta-snd-w05.mail.nifty.com with ESMTP
+          id <20261214064903048.BBZU.117312.HP-Z230@nifty.com>
+          for <cygwin-patches@cygwin.com>; Mon, 14 Dec 2026 15:49:03 +0900
+Date: Mon, 14 Dec 2026 15:49:01 +0900
 From: Takashi Yano <takashi.yano@nifty.ne.jp>
 To: cygwin-patches@cygwin.com
-Subject: Re: [PATCH 0/2] Fix volatile deprecation warnings with -std=c++20
-Message-Id: <20261214092045.0c2f6419baacc5b35998d4e6@nifty.ne.jp>
-In-Reply-To: <20261202130243.25670-1-jon.turney@dronecode.org.uk>
-References: <20261202130243.25670-1-jon.turney@dronecode.org.uk>
+Subject: Re: [PATCH 1/2] Cygwin: fork: lock FIFO client handler lists until
+ the child copied them
+Message-Id: <20261214154901.d57096abe2d9c7a4e645b914@nifty.ne.jp>
+In-Reply-To: <d62679ee4e4a79c636e44d57f6ca22b8e5d651d2.1795849462.git.gitgitgadget@gmail.com>
+References: <pull.19.cygwin.1795849462.gitgitgadget@gmail.com>
+	<d62679ee4e4a79c636e44d57f6ca22b8e5d651d2.1795849462.git.gitgitgadget@gmail.com>
 X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.30; i686-pc-mingw32)
 Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1797207646;
- bh=i+GNhChnD9nXlsZYwmkYVFrWT+e4U7L4lbwN6B41xXs=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1797230943;
+ bh=r+ISihVrcxOw5aRBSoTPFnT9pJ3siM/T61+e24xgLkE=;
  h=Date:From:To:Subject:In-Reply-To;
- b=uC2NNsEcnVqAdLoVnSVjOl3qEh1wgst6pW2NaBNytPmT+6lWqKnigOHvGAW7zVqO3jhxWgXO
- mLuTPlGCbRnXwK0x/yisvuIuCL27FvyRVciQqPBOjRrjk6haF9mdTZUUEYYkJZf4hD6bwhwpjG
- Jj3Fe4yMM+cm7MFUi/uzixi3n+1YqVinyrleZSmDAcdUiOFQ+U49TGbUQuzxDQ32Dz6Q+frbUp
- ZrzcUyYHEM5YHxUg9NPXM5YYAt1J9WKdH8RstEB8lfsh7jL37Q/VnCpcw5qjYhrlNRY3J+VwIh
- PvmEXY6d3OxXeufvrYdIaC0/a/YGAbdDrh/9SG0qaRfA22pw==
-X-Spam-Status: No, score=-5.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+ b=jBjh+nnk94kpqs2EpBdkUVwcY2YtC+9j8Zg6Qt1fFLabiDBA2sBGWWwAnKwX54kqnkmiOrS4
+ 8jlQeM/kHEROpl4iZBpcGKW+XApTJaN54OmmxvqC6TlnIznWulJMVH3N3TWOv6uX7GHB6hwEgQ
+ Zt9dQ0hb/LTlcgefug0r1qi9MjCfqYsY1lp147D//+fm05rudPbTgTU5NomsWgi1XvP+vYM1N2
+ Kmub/EINFQ9kpJ4zdTx5MdR/qgrzmO9baC/hAR4mdI2AVriErCHeTrHviC+FzxqQgdfobrxVOa
+ 473JTNyZByl6JmmeV50kBlZduKax977sOwB8K+g/TYmW61OQ==
+X-Spam-Status: No, score=-11.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,NICE_REPLY_A,RCVD_IN_DNSWL_NONE,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-Hi Jon,
+Hi Johannes, David,
 
-Sorry for late reply.
+Thanks for the patch. I apporogize for late review.
 
-On Wed,  2 Dec 2026 13:02:40 +0000
-Jon Turney wrote:
-> Fix volatile deprecation warnings with -std=c++20 (the default in gcc>=16).
+I have two concerns.
+(1) O(n^2) complexity.
+(2) Handling of the an already locked FIFOs.
+
+On Sat, 28 Nov 2026 07:04:21 +0000
+"David Declerck wrote:
+> From: David Declerck <david.declerck@ocamlpro.com>
 > 
-> Jon Turney (2):
->   Cygwin: Remove uses of deprecated volatile qualifier in fork.cc
->   Cygwin: Avoid warnings about deprecated volatile incyg
->     increment/decrement
+> Forking while a FIFO reader creates new pipe instances can leave the
+> child with handle values it never inherited. Windows snapshots inherited
+> handles at CreateProcessW(), but the child copies the FIFO bookkeeping
+> later. Changes between those two operations can therefore make the
+> child's client list inconsistent with its inherited handles.
 > 
->  winsup/cygwin/dcrt0.cc      |  6 +++---
->  winsup/cygwin/exceptions.cc |  4 ++--
->  winsup/cygwin/fork.cc       | 10 +++++-----
->  winsup/cygwin/signal.cc     |  2 +-
->  4 files changed, 11 insertions(+), 11 deletions(-)
+> Those stale values can coincide with newly allocated child event
+> handles. Closing the inherited FIFO then closes unrelated events,
+> causing subsequent operations to fail with ERROR_INVALID_HANDLE.
 > 
+> Keep each FIFO reader's client list frozen from before process creation
+> until the first child synchronization confirms that copying is complete.
+> Protecting only CreateProcessW() would leave the later copy exposed.
+> Acquire the FIFO client locks before the allocator and cygheap locks:
+> the reader thread can reallocate its list while holding its client lock,
+> so the opposite order could deadlock.
+> 
+> The descriptor table must remain stable while identifying the readers,
+> and a shared handler must not be locked twice. The child already resets
+> its copied client-list lock during FIFO fixup after fork.
+> 
+> Matched private MSYS2 3.6.12 builds corroborate the failure and fix:
+> the unpatched build fails when exercising FIFO churn alongside forks
+> and child event allocation, while the patched build passes. The focused
+> 100-fork, 1000-event regression also passes with the patch under the
+> native test runner and fails without it.
+> 
+> Addresses: https://github.com/msys2/msys2-runtime/pull/402
+> Assisted-by: GPT-6.1 Sol
+> Signed-off-by: David Declerck <david.declerck@ocamlpro.com>
+> Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
+> ---
+>  winsup/cygwin/dtable.cc                 | 19 +++++++++++++++++++
+>  winsup/cygwin/fork.cc                   | 12 ++++++++++++
+>  winsup/cygwin/local_includes/dtable.h   |  1 +
+>  winsup/cygwin/local_includes/fhandler.h |  6 ++++++
+>  4 files changed, 38 insertions(+)
+> 
+> diff --git a/winsup/cygwin/dtable.cc b/winsup/cygwin/dtable.cc
+> index c1c153a1b..b52960ae1 100644
+> --- a/winsup/cygwin/dtable.cc
+> +++ b/winsup/cygwin/dtable.cc
+> @@ -1110,6 +1110,25 @@ dtable::fixup_before_fork (DWORD target_proc_id)
+>    unlock ();
+>  }
+>  
+> +/* Lock or unlock the client handler list of each FIFO reader, once per
+> +   fhandler, while a child is being forked. */
+> +void
+> +dtable::fifo_fork_lock (bool lock_it)
+> +{
+> +  lock ();
+> +  fhandler_base *fh;
+> +  for (size_t i = 0; i < size; i++)
+> +    if ((fh = fds[i]) != NULL && fh->isfifo ())
+> +      {
+> +	size_t j;
+> +	for (j = 0; j < i && fds[j] != fh; j++)
+> +	  continue;
+> +	if (j == i)
+> +	  ((fhandler_fifo *) fh)->fork_lock (lock_it);
+> +      }
+> +  unlock ();
+> +}
+> +
+
+This algorithm takes O(n^2) complexity. If many FIFOs are opned,
+there is a risk that this could make Cygwin's already slow fork()
+even slower.
+
+What about adding locked() method which returns current lock
+status? Perhaps, you may want locked() returns `locked` member
+of  af_unix_spinlock_t.
+
+>  void
+>  dtable::fixup_before_exec (DWORD target_proc_id)
+>  {
+> diff --git a/winsup/cygwin/fork.cc b/winsup/cygwin/fork.cc
+> index 2aa52737c..e3e6e365a 100644
+> --- a/winsup/cygwin/fork.cc
+> +++ b/winsup/cygwin/fork.cc
+> @@ -326,6 +326,12 @@ frok::parent (volatile char * volatile stack_here)
+>    si.lpReserved2 = (LPBYTE) &ch;
+>    si.cbReserved2 = sizeof (ch);
+>  
+> +  /* Keep FIFO readers from changing their client handler lists until
+> +     the child has copied them.  Before the malloc lock: the reader
+> +     thread may realloc while holding its lock. */
+> +  cygheap->fdtab.fifo_fork_lock (true);
+> +  bool fifos_locked = true;
+> +
+>    /* NEVER, EVER, call a function which in turn calls malloc&friends while this
+>       malloc lock is active! */
+>    __malloc_lock ();
+> @@ -418,6 +424,10 @@ frok::parent (volatile char * volatile stack_here)
+>        break;
+>      }
+>  
+> +  /* The child has copied cygheap and heap. */
+> +  cygheap->fdtab.fifo_fork_lock (false);
+> +  fifos_locked = false;
+> +
+
+What if the FIFO was already locked before calling
+fifo_fork_lock (true);
+? Is the FIFO unlocked unconditionally here?
+
+>    /* Restore impersonation */
+>    cygheap->user.reimpersonate ();
+>    fix_impersonation = false;
+> @@ -574,6 +584,8 @@ cleanup:
+>        cygheap->unlock ();
+>        __malloc_unlock ();
+>      }
+> +  if (fifos_locked)
+> +    cygheap->fdtab.fifo_fork_lock (false);
+>  
+>    /* Remember to de-allocate the fd table. */
+>    if (hchild)
+> diff --git a/winsup/cygwin/local_includes/dtable.h b/winsup/cygwin/local_includes/dtable.h
+> index 89c776c2d..93ae4fa40 100644
+> --- a/winsup/cygwin/local_includes/dtable.h
+> +++ b/winsup/cygwin/local_includes/dtable.h
+> @@ -99,6 +99,7 @@ public:
+>    void delete_archetype (fhandler_base *);
+>    void fixup_before_exec (DWORD win_proc_id);
+>    void fixup_before_fork (DWORD win_proc_id);
+> +  void fifo_fork_lock (bool);
+>    void lock () {lock_process::locker.acquire ();}
+>    void unlock () {lock_process::locker.release ();}
+>    inline void reserve (int fd) { fds.reserve (fd); }
+> diff --git a/winsup/cygwin/local_includes/fhandler.h b/winsup/cygwin/local_includes/fhandler.h
+> index b7341f277..24cbcad28 100644
+> --- a/winsup/cygwin/local_includes/fhandler.h
+> +++ b/winsup/cygwin/local_includes/fhandler.h
+> @@ -1490,6 +1490,12 @@ public:
+>    DWORD fifo_reader_thread_func ();
+>    void fifo_client_lock () { _fifo_client_lock.lock (); }
+>    void fifo_client_unlock () { _fifo_client_lock.unlock (); }
+> +  /* Held by fork until the child has copied fc_handler. */
+> +  void fork_lock (bool lock_it)
+> +  {
+> +    if (reader)
+> +      lock_it ? fifo_client_lock () : fifo_client_unlock ();
+> +  }
+>    void record_connection (fifo_client_handler&, bool = true,
+>  			  fifo_client_connect_state = fc_connected);
+>  
 > -- 
-> 2.56.0
+> cygwingitgadget
+> 
 
-This patch series LGTM. Please apply. Thanks!
 
 -- 
 Takashi Yano <takashi.yano@nifty.ne.jp>
