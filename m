@@ -1,214 +1,104 @@
-Return-Path: <SRS0=Ir2u=KB=nifty.ne.jp=takashi.yano@sourceware.org>
-Received: from mta-snd-w05.mail.nifty.com (mta-snd-w05.mail.nifty.com [106.153.227.37])
-	by sourceware.org (Postfix) with ESMTPS id B8D6A4A9BE7C
-	for <cygwin-patches@cygwin.com>; Mon, 14 Dec 2026 06:49:06 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org B8D6A4A9BE7C
-Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=nifty.ne.jp
-Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=nifty.ne.jp
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org B8D6A4A9BE7C
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=106.153.227.37
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797230948; cv=none;
-	b=T2roVVG6oH70PLDbGRzHrGzvi4/qc64XhEb2XIvco9OQeWayMDxQ4Mm4hCsKesASm0IFiArqKfdKjMbyry8r+3yIb0jbiv3MorxtgZjRI3BITKbd5G4EDXZJ00U5/2b/Coht6HfK7pzayHxnGbOmOykEpAlkol29kqie8aGYIDQ=
+Return-Path: <SRS0=5fNb=KC=maxrnd.com=mark@sourceware.org>
+Received: from m0.truegem.net (m0.truegem.net [69.55.228.47])
+	by sourceware.org (Postfix) with ESMTPS id 258034B9FA2B
+	for <cygwin-patches@cygwin.com>; Tue, 15 Dec 2026 07:24:13 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 258034B9FA2B
+Authentication-Results: sourceware.org; dmarc=none (p=none dis=none) header.from=maxrnd.com
+Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=maxrnd.com
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 258034B9FA2B
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=69.55.228.47
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797319453; cv=none;
+	b=Q6UdGO2Utrc89/MTBW0DgjogzrnxTpYwZwOYJmFXp5m15qLOYJ++KYjZnspcNJQv3iKZe0ffSu7m/ED9YuBrz4XZBhlDt/k0zvhrxPxsHtyRNvgHY/1xN1B44WdcwsXfH+VeMBv67tUo4KAWvQAwYEk+DkmRhhQvO3ZzCpvrAa4=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1797230948; c=relaxed/simple;
-	bh=tcC9XaLDUJaKEu9+HaL7Fa1iXeQEEJi0m/evDffCyGo=;
-	h=Date:From:To:Subject:Message-Id:Mime-Version:DKIM-Signature; b=FMXkBOjVLoQdtmnU/3e26nWfPfOgWElZrLB1uARdr6QgaFsMamFE7ztcn/hkLZFKww/nBC+Nnl5DaGSBkh5wskQcoC4oiT++rvpxXrH6ywok4MfZqqoGRsaREojK6mTrkqjEUlY8XthFKkPT6C/U9aUy2RbccJ/aPF5TYVGd2qA=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=jBjh+nnk
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org B8D6A4A9BE7C
-Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=jBjh+nnk
-Received: from HP-Z230 by mta-snd-w05.mail.nifty.com with ESMTP
-          id <20261214064903048.BBZU.117312.HP-Z230@nifty.com>
-          for <cygwin-patches@cygwin.com>; Mon, 14 Dec 2026 15:49:03 +0900
-Date: Mon, 14 Dec 2026 15:49:01 +0900
-From: Takashi Yano <takashi.yano@nifty.ne.jp>
+	t=1797319453; c=relaxed/simple;
+	bh=rsay715fmbd90z783NHH5kdHQc9TEfLNdsG1z0kfFHs=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version; b=YuZRCT5KJ1GiFmceZakbeghQJd8ByBDBw4f2wma7RoAPlQDGF6lIr/XjtHXidN1BhIGC4LCnhonNTAH4VlwBfVAM286EWuqYoagrpVN1N6bS3quO+M4IJwBKxJ1DAMoKxkaXKmeF2XhKwXJ2g0YlY5DSOgwbx+Oxv/aDgleKi/8=
+ARC-Authentication-Results: i=1; sourceware.org
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 258034B9FA2B
+Received: (from daemon@localhost)
+	by m0.truegem.net (8.12.11/8.12.11) id 6BF7apGL083769;
+	Mon, 14 Dec 2026 23:36:51 -0800 (PST)
+	(envelope-from mark@maxrnd.com)
+Received: from 50-1-253-193.fiber.dynamic.sonic.net(50.1.253.193), claiming to be "zotac"
+ via SMTP by m0.truegem.net, id smtpddYjp0c; Mon Dec 14 23:36:48 2026
+From: Mark Geisert <mark@maxrnd.com>
 To: cygwin-patches@cygwin.com
-Subject: Re: [PATCH 1/2] Cygwin: fork: lock FIFO client handler lists until
- the child copied them
-Message-Id: <20261214154901.d57096abe2d9c7a4e645b914@nifty.ne.jp>
-In-Reply-To: <d62679ee4e4a79c636e44d57f6ca22b8e5d651d2.1795849462.git.gitgitgadget@gmail.com>
-References: <pull.19.cygwin.1795849462.gitgitgadget@gmail.com>
-	<d62679ee4e4a79c636e44d57f6ca22b8e5d651d2.1795849462.git.gitgitgadget@gmail.com>
-X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.30; i686-pc-mingw32)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1797230943;
- bh=r+ISihVrcxOw5aRBSoTPFnT9pJ3siM/T61+e24xgLkE=;
- h=Date:From:To:Subject:In-Reply-To;
- b=jBjh+nnk94kpqs2EpBdkUVwcY2YtC+9j8Zg6Qt1fFLabiDBA2sBGWWwAnKwX54kqnkmiOrS4
- 8jlQeM/kHEROpl4iZBpcGKW+XApTJaN54OmmxvqC6TlnIznWulJMVH3N3TWOv6uX7GHB6hwEgQ
- Zt9dQ0hb/LTlcgefug0r1qi9MjCfqYsY1lp147D//+fm05rudPbTgTU5NomsWgi1XvP+vYM1N2
- Kmub/EINFQ9kpJ4zdTx5MdR/qgrzmO9baC/hAR4mdI2AVriErCHeTrHviC+FzxqQgdfobrxVOa
- 473JTNyZByl6JmmeV50kBlZduKax977sOwB8K+g/TYmW61OQ==
-X-Spam-Status: No, score=-11.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,NICE_REPLY_A,RCVD_IN_DNSWL_NONE,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+Cc: Mark Geisert <mark@maxrnd.com>, Daisuke Fujimura <booleanlabel@gmail.com>
+Subject: [PATCH] Cygwin: Fix waitpid(-1) hang after last child reaped
+Date: Mon, 14 Dec 2026 23:23:43 -0800
+Message-ID: <20261215072401.4324-1-mark@maxrnd.com>
+X-Mailer: git-send-email 2.51.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-9.5 required=5.0 tests=BAYES_00,GIT_PATCH_0,KAM_DMARC_STATUS,SPF_HELO_NONE,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-Hi Johannes, David,
+[In the words of Daisuke Fujimura <booleanlabel@gmail.com>...]
+When two or more threads block in waitpid(-1, ..., 0) and one of them reaps
+the last child, another waiter can stay blocked forever, although there are
+no children left.  I would expect it to fail with ECHILD.
 
-Thanks for the patch. I apporogize for late review.
+I found this because Ruby's test suite (bootstraptest/test_ractor_nt_switch.rb,
+concurrent Process.waitall) times out on Cygwin.
 
-I have two concerns.
-(1) O(n^2) complexity.
-(2) Handling of the an already locked FIFOs.
+Observations while a waiter is stuck:
+  - gdb shows it in cygwait(), called from wait4() (wait.cc), with
+    intpid=-1 and options=0.
+  - Calling waitpid(-1, NULL, WNOHANG) from another thread returns -1, but
+    does not wake the stuck thread.
+  - Forking a new child does wake it, and it reaps that child.
 
-On Sat, 28 Nov 2026 07:04:21 +0000
-"David Declerck wrote:
-> From: David Declerck <david.declerck@ocamlpro.com>
-> 
-> Forking while a FIFO reader creates new pipe instances can leave the
-> child with handle values it never inherited. Windows snapshots inherited
-> handles at CreateProcessW(), but the child copies the FIFO bookkeeping
-> later. Changes between those two operations can therefore make the
-> child's client list inconsistent with its inherited handles.
-> 
-> Those stale values can coincide with newly allocated child event
-> handles. Closing the inherited FIFO then closes unrelated events,
-> causing subsequent operations to fail with ERROR_INVALID_HANDLE.
-> 
-> Keep each FIFO reader's client list frozen from before process creation
-> until the first child synchronization confirms that copying is complete.
-> Protecting only CreateProcessW() would leave the later copy exposed.
-> Acquire the FIFO client locks before the allocator and cygheap locks:
-> the reader thread can reallocate its list while holding its client lock,
-> so the opposite order could deadlock.
-> 
-> The descriptor table must remain stable while identifying the readers,
-> and a shared handler must not be locked twice. The child already resets
-> its copied client-list lock during FIFO fixup after fork.
-> 
-> Matched private MSYS2 3.6.12 builds corroborate the failure and fix:
-> the unpatched build fails when exercising FIFO churn alongside forks
-> and child event allocation, while the patched build passes. The focused
-> 100-fork, 1000-event regression also passes with the patch under the
-> native test runner and fails without it.
-> 
-> Addresses: https://github.com/msys2/msys2-runtime/pull/402
-> Assisted-by: GPT-6.1 Sol
-> Signed-off-by: David Declerck <david.declerck@ocamlpro.com>
-> Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
-> ---
->  winsup/cygwin/dtable.cc                 | 19 +++++++++++++++++++
->  winsup/cygwin/fork.cc                   | 12 ++++++++++++
->  winsup/cygwin/local_includes/dtable.h   |  1 +
->  winsup/cygwin/local_includes/fhandler.h |  6 ++++++
->  4 files changed, 38 insertions(+)
-> 
-> diff --git a/winsup/cygwin/dtable.cc b/winsup/cygwin/dtable.cc
-> index c1c153a1b..b52960ae1 100644
-> --- a/winsup/cygwin/dtable.cc
-> +++ b/winsup/cygwin/dtable.cc
-> @@ -1110,6 +1110,25 @@ dtable::fixup_before_fork (DWORD target_proc_id)
->    unlock ();
->  }
->  
-> +/* Lock or unlock the client handler list of each FIFO reader, once per
-> +   fhandler, while a child is being forked. */
-> +void
-> +dtable::fifo_fork_lock (bool lock_it)
-> +{
-> +  lock ();
-> +  fhandler_base *fh;
-> +  for (size_t i = 0; i < size; i++)
-> +    if ((fh = fds[i]) != NULL && fh->isfifo ())
-> +      {
-> +	size_t j;
-> +	for (j = 0; j < i && fds[j] != fh; j++)
-> +	  continue;
-> +	if (j == i)
-> +	  ((fhandler_fifo *) fh)->fork_lock (lock_it);
-> +      }
-> +  unlock ();
-> +}
-> +
+In proc_subproc() (sigproc.cc), the loop at scan_wait unlinks an entry from
+the wait queue, either in stopped_or_terminated() or in the "found no
+children" branch.  After that, w->next already points to the following
+waiter, but the for loop still executes "w = w->next", so that waiter is
+never examined.  If no child is left, no further SIGCHLD arrives to trigger
+another scan.  The same code is in the current main branch (checked on the
+GitHub mirror, 2026-12-07).
 
-This algorithm takes O(n^2) complexity. If many FIFOs are opned,
-there is a risk that this could make Cygwin's already slow fork()
-even slower.
+I am aware of the comment above wait4() saying that using wait in multiple
+threads will not work correctly.  However, POSIX requires waitpid() to be
+thread-safe, and this case looks fixable.
 
-What about adding locked() method which returns current lock
-status? Perhaps, you may want locked() returns `locked` member
-of  af_unix_spinlock_t.
+Addresses: https://cygwin.com/pipermail/cygwin/2026-December/260296.html
+Fixes: 1fd5e000ace5 ("import winsup-2000-02-17 snapshot")
+Reported-by: Daisuke Fujimura <booleanlabel@gmail.com>
+Reviewed-by: Mark Geisert <mark@maxrnd.com>
+Signed-off-by: Daisuke Fujimura <booleanlabel@gmail.com>
 
->  void
->  dtable::fixup_before_exec (DWORD target_proc_id)
->  {
-> diff --git a/winsup/cygwin/fork.cc b/winsup/cygwin/fork.cc
-> index 2aa52737c..e3e6e365a 100644
-> --- a/winsup/cygwin/fork.cc
-> +++ b/winsup/cygwin/fork.cc
-> @@ -326,6 +326,12 @@ frok::parent (volatile char * volatile stack_here)
->    si.lpReserved2 = (LPBYTE) &ch;
->    si.cbReserved2 = sizeof (ch);
->  
-> +  /* Keep FIFO readers from changing their client handler lists until
-> +     the child has copied them.  Before the malloc lock: the reader
-> +     thread may realloc while holding its lock. */
-> +  cygheap->fdtab.fifo_fork_lock (true);
-> +  bool fifos_locked = true;
-> +
->    /* NEVER, EVER, call a function which in turn calls malloc&friends while this
->       malloc lock is active! */
->    __malloc_lock ();
-> @@ -418,6 +424,10 @@ frok::parent (volatile char * volatile stack_here)
->        break;
->      }
->  
-> +  /* The child has copied cygheap and heap. */
-> +  cygheap->fdtab.fifo_fork_lock (false);
-> +  fifos_locked = false;
-> +
+---
+ winsup/cygwin/sigproc.cc | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-What if the FIFO was already locked before calling
-fifo_fork_lock (true);
-? Is the FIFO unlocked unconditionally here?
-
->    /* Restore impersonation */
->    cygheap->user.reimpersonate ();
->    fix_impersonation = false;
-> @@ -574,6 +584,8 @@ cleanup:
->        cygheap->unlock ();
->        __malloc_unlock ();
->      }
-> +  if (fifos_locked)
-> +    cygheap->fdtab.fifo_fork_lock (false);
->  
->    /* Remember to de-allocate the fd table. */
->    if (hchild)
-> diff --git a/winsup/cygwin/local_includes/dtable.h b/winsup/cygwin/local_includes/dtable.h
-> index 89c776c2d..93ae4fa40 100644
-> --- a/winsup/cygwin/local_includes/dtable.h
-> +++ b/winsup/cygwin/local_includes/dtable.h
-> @@ -99,6 +99,7 @@ public:
->    void delete_archetype (fhandler_base *);
->    void fixup_before_exec (DWORD win_proc_id);
->    void fixup_before_fork (DWORD win_proc_id);
-> +  void fifo_fork_lock (bool);
->    void lock () {lock_process::locker.acquire ();}
->    void unlock () {lock_process::locker.release ();}
->    inline void reserve (int fd) { fds.reserve (fd); }
-> diff --git a/winsup/cygwin/local_includes/fhandler.h b/winsup/cygwin/local_includes/fhandler.h
-> index b7341f277..24cbcad28 100644
-> --- a/winsup/cygwin/local_includes/fhandler.h
-> +++ b/winsup/cygwin/local_includes/fhandler.h
-> @@ -1490,6 +1490,12 @@ public:
->    DWORD fifo_reader_thread_func ();
->    void fifo_client_lock () { _fifo_client_lock.lock (); }
->    void fifo_client_unlock () { _fifo_client_lock.unlock (); }
-> +  /* Held by fork until the child has copied fc_handler. */
-> +  void fork_lock (bool lock_it)
-> +  {
-> +    if (reader)
-> +      lock_it ? fifo_client_lock () : fifo_client_unlock ();
-> +  }
->    void record_connection (fifo_client_handler&, bool = true,
->  			  fifo_client_connect_state = fc_connected);
->  
-> -- 
-> cygwingitgadget
-> 
-
-
+diff --git a/winsup/cygwin/sigproc.cc b/winsup/cygwin/sigproc.cc
+index 4ff05967b..ee5d5c75a 100644
+--- a/winsup/cygwin/sigproc.cc
++++ b/winsup/cygwin/sigproc.cc
+@@ -332,8 +332,9 @@ proc_subproc (DWORD what, uintptr_t val)
+     scan_wait:
+       /* Scan the linked list of wait()ing threads.  If a wait's parameters
+ 	 match this pid, then activate it.  */
+-      for (w = &waitq_head; w->next != NULL; w = w->next)
++      for (w = &waitq_head; w->next != NULL; )
+ 	{
++	  waitq *cur = w->next;
+ 	  if ((potential_match = checkstate (w)) > 0)
+ 	    sigproc_printf ("released waiting thread");
+ 	  else if (!clearing && !(w->next->options & WNOHANG) && potential_match < 0)
+@@ -351,8 +352,10 @@ proc_subproc (DWORD what, uintptr_t val)
+ 		system_printf ("couldn't wake up wait event %p, %E", oldw);
+ 	      w->next = w->next->next;
+ 	    }
+-	  if (w->next == NULL)
+-	    break;
++	  /* Advance only if cur is still queued.  If it was unlinked,
++	     w->next already points to the next, unexamined waiter. */
++	  if (w->next == cur)
++	    w = cur;
+ 	}
+ 
+       if (!clearing)
 -- 
-Takashi Yano <takashi.yano@nifty.ne.jp>
+2.51.0
+
