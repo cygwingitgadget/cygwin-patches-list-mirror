@@ -1,104 +1,114 @@
-Return-Path: <SRS0=5fNb=KC=maxrnd.com=mark@sourceware.org>
-Received: from m0.truegem.net (m0.truegem.net [69.55.228.47])
-	by sourceware.org (Postfix) with ESMTPS id 258034B9FA2B
-	for <cygwin-patches@cygwin.com>; Tue, 15 Dec 2026 07:24:13 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 258034B9FA2B
-Authentication-Results: sourceware.org; dmarc=none (p=none dis=none) header.from=maxrnd.com
-Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=maxrnd.com
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 258034B9FA2B
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=69.55.228.47
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797319453; cv=none;
-	b=Q6UdGO2Utrc89/MTBW0DgjogzrnxTpYwZwOYJmFXp5m15qLOYJ++KYjZnspcNJQv3iKZe0ffSu7m/ED9YuBrz4XZBhlDt/k0zvhrxPxsHtyRNvgHY/1xN1B44WdcwsXfH+VeMBv67tUo4KAWvQAwYEk+DkmRhhQvO3ZzCpvrAa4=
+Return-Path: <SRS0=TXAR=KC=nifty.ne.jp=takashi.yano@sourceware.org>
+Received: from mta-snd-e05.mail.nifty.com (mta-snd-e05.mail.nifty.com [106.153.226.37])
+	by sourceware.org (Postfix) with ESMTPS id 4ED344BCA42A
+	for <cygwin-patches@cygwin.com>; Tue, 15 Dec 2026 11:06:35 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 4ED344BCA42A
+Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=nifty.ne.jp
+Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=nifty.ne.jp
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 4ED344BCA42A
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=106.153.226.37
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797332796; cv=none;
+	b=WEuLoYVpgFvhME16GkBOl0tfMUJKLLFKTd+16OcL02J1jX6J3MUqwOzsRT60VMCeT9ACim9l01GwPuShMvI4LDY0d884n+tH2GVx9kEFQmb9eDopLyFlbJIYEA80Puah5Aw3xu7OpwDf4WEUUEEs3GiAAhtGhyQ7NlAP+jxlVvg=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1797319453; c=relaxed/simple;
-	bh=rsay715fmbd90z783NHH5kdHQc9TEfLNdsG1z0kfFHs=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version; b=YuZRCT5KJ1GiFmceZakbeghQJd8ByBDBw4f2wma7RoAPlQDGF6lIr/XjtHXidN1BhIGC4LCnhonNTAH4VlwBfVAM286EWuqYoagrpVN1N6bS3quO+M4IJwBKxJ1DAMoKxkaXKmeF2XhKwXJ2g0YlY5DSOgwbx+Oxv/aDgleKi/8=
-ARC-Authentication-Results: i=1; sourceware.org
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 258034B9FA2B
-Received: (from daemon@localhost)
-	by m0.truegem.net (8.12.11/8.12.11) id 6BF7apGL083769;
-	Mon, 14 Dec 2026 23:36:51 -0800 (PST)
-	(envelope-from mark@maxrnd.com)
-Received: from 50-1-253-193.fiber.dynamic.sonic.net(50.1.253.193), claiming to be "zotac"
- via SMTP by m0.truegem.net, id smtpddYjp0c; Mon Dec 14 23:36:48 2026
-From: Mark Geisert <mark@maxrnd.com>
+	t=1797332796; c=relaxed/simple;
+	bh=WibKiGTz7p1r2pCLP+cWp32sKZR/t50OMH7yEWRCQv4=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:DKIM-Signature; b=fr6OMa8QJDWfzS+L6kzkYjocEQhQOQYY+5XS+aZhIap98RH0uUoaM0yNGi43uTNn0z2Amz28GySChW30qJK+T4VWLyIAyTL5O3/T5F5wMZptEd15W6g656DCp6QY3f4NNxnMVDWWz7dwR3dYk12GRy9CxkuGocdM69LvWqnLNa4=
+ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=RWRarIA3
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 4ED344BCA42A
+Authentication-Results: sourceware.org;
+	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=RWRarIA3
+Received: from HP-Z230 by mta-snd-e05.mail.nifty.com with ESMTP
+          id <20261215110632646.YPNJ.102121.HP-Z230@nifty.com>;
+          Tue, 15 Dec 2026 20:06:32 +0900
+From: Takashi Yano <takashi.yano@nifty.ne.jp>
 To: cygwin-patches@cygwin.com
-Cc: Mark Geisert <mark@maxrnd.com>, Daisuke Fujimura <booleanlabel@gmail.com>
-Subject: [PATCH] Cygwin: Fix waitpid(-1) hang after last child reaped
-Date: Mon, 14 Dec 2026 23:23:43 -0800
-Message-ID: <20261215072401.4324-1-mark@maxrnd.com>
+Cc: Takashi Yano <takashi.yano@nifty.ne.jp>
+Subject: [PATCH] Cygwin: pty: Make sure attach_mutex specific to the process
+Date: Tue, 15 Dec 2026 20:06:13 +0900
+Message-ID: <20261215110624.1753-1-takashi.yano@nifty.ne.jp>
 X-Mailer: git-send-email 2.51.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-9.5 required=5.0 tests=BAYES_00,GIT_PATCH_0,KAM_DMARC_STATUS,SPF_HELO_NONE,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1797332792;
+ bh=mZpib14vpCAN+2bHmXzZFNIaYa7y+kkQvTeW6mO6dBk=;
+ h=From:To:Cc:Subject:Date;
+ b=RWRarIA3Jlnpn8UmuYetLjkT/F/t1+4rSblNQlDNbdGigRIrv/8BRJ84OC2LOfRg3v6BZjlq
+ tQNxeiJUQ6+eib137kQhmAiATT8FnH4dd5BiO0IAQjWa7ewRUufgi3sHvuPB7v1ignhkGl2Hmx
+ 9e3iEHW3sVrVJmn6KVPnCHZrGg3ZOtvqpIlGvBAUD75UIPxNJFiDOco5QxMKfCTEHkeHpxGQiW
+ BoCw4rwMrm2bGSXTypm+EA6BoJcbkvrGJ5xRLsfJYog7P3OEaRbKauriFHXEDezT2yVAh/sXoA
+ c4osvGfFHlDw2aoVFOVC/SC7fHVoMoj/6yJx4pa+f5Uxrffw==
+X-Spam-Status: No, score=-10.6 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,RCVD_IN_DNSWL_NONE,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-[In the words of Daisuke Fujimura <booleanlabel@gmail.com>...]
-When two or more threads block in waitpid(-1, ..., 0) and one of them reaps
-the last child, another waiter can stay blocked forever, although there are
-no children left.  I would expect it to fail with ECHILD.
+The attach_mutex is used to prevent the process from changing the
+console which the process is attaching, because pty code sometimes
+calls attach_console_temporarily() which changes the console that
+the process is attaching to. For this purpose, the mutex should be
+process specific. However, currently, it is a named mutex whose
+name includes the pty minor number. With this patch the attach_mutex
+is created as a unnamed mutex to reflect the correct meaning.
 
-I found this because Ruby's test suite (bootstraptest/test_ractor_nt_switch.rb,
-concurrent Process.waitall) times out on Cygwin.
-
-Observations while a waiter is stuck:
-  - gdb shows it in cygwait(), called from wait4() (wait.cc), with
-    intpid=-1 and options=0.
-  - Calling waitpid(-1, NULL, WNOHANG) from another thread returns -1, but
-    does not wake the stuck thread.
-  - Forking a new child does wake it, and it reaps that child.
-
-In proc_subproc() (sigproc.cc), the loop at scan_wait unlinks an entry from
-the wait queue, either in stopped_or_terminated() or in the "found no
-children" branch.  After that, w->next already points to the following
-waiter, but the for loop still executes "w = w->next", so that waiter is
-never examined.  If no child is left, no further SIGCHLD arrives to trigger
-another scan.  The same code is in the current main branch (checked on the
-GitHub mirror, 2026-12-07).
-
-I am aware of the comment above wait4() saying that using wait in multiple
-threads will not work correctly.  However, POSIX requires waitpid() to be
-thread-safe, and this case looks fixable.
-
-Addresses: https://cygwin.com/pipermail/cygwin/2026-December/260296.html
-Fixes: 1fd5e000ace5 ("import winsup-2000-02-17 snapshot")
-Reported-by: Daisuke Fujimura <booleanlabel@gmail.com>
-Reviewed-by: Mark Geisert <mark@maxrnd.com>
-Signed-off-by: Daisuke Fujimura <booleanlabel@gmail.com>
-
+Signed-off-by: Takashi Yano <takashi.yano@nifty.ne.jp>
+Reviewed-by:
 ---
- winsup/cygwin/sigproc.cc | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ winsup/cygwin/fhandler/pty.cc      | 15 +++++++++------
+ winsup/cygwin/local_includes/tty.h |  1 -
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/winsup/cygwin/sigproc.cc b/winsup/cygwin/sigproc.cc
-index 4ff05967b..ee5d5c75a 100644
---- a/winsup/cygwin/sigproc.cc
-+++ b/winsup/cygwin/sigproc.cc
-@@ -332,8 +332,9 @@ proc_subproc (DWORD what, uintptr_t val)
-     scan_wait:
-       /* Scan the linked list of wait()ing threads.  If a wait's parameters
- 	 match this pid, then activate it.  */
--      for (w = &waitq_head; w->next != NULL; w = w->next)
-+      for (w = &waitq_head; w->next != NULL; )
- 	{
-+	  waitq *cur = w->next;
- 	  if ((potential_match = checkstate (w)) > 0)
- 	    sigproc_printf ("released waiting thread");
- 	  else if (!clearing && !(w->next->options & WNOHANG) && potential_match < 0)
-@@ -351,8 +352,10 @@ proc_subproc (DWORD what, uintptr_t val)
- 		system_printf ("couldn't wake up wait event %p, %E", oldw);
- 	      w->next = w->next->next;
- 	    }
--	  if (w->next == NULL)
--	    break;
-+	  /* Advance only if cur is still queued.  If it was unlinked,
-+	     w->next already points to the next, unexamined waiter. */
-+	  if (w->next == cur)
-+	    w = cur;
- 	}
+diff --git a/winsup/cygwin/fhandler/pty.cc b/winsup/cygwin/fhandler/pty.cc
+index ba23afef4..03cd445dc 100644
+--- a/winsup/cygwin/fhandler/pty.cc
++++ b/winsup/cygwin/fhandler/pty.cc
+@@ -1034,10 +1034,11 @@ fhandler_pty_slave::open (int flags, mode_t)
+       errmsg = "open pipe switch mutex failed, %E";
+       goto err;
+     }
+-  if (!(attach_mutex
+-	= get_ttyp ()->open_mutex (ATTACH_MUTEX, MAXIMUM_ALLOWED)))
++  if (!attach_mutex)
++    attach_mutex = CreateMutex (&sec_none_nih, FALSE, NULL);
++  if (!attach_mutex)
+     {
+-      errmsg = "open attach mutex failed, %E";
++      errmsg = "create attach mutex failed, %E";
+       goto err;
+     }
+   shared_name (buf, INPUT_AVAILABLE_EVENT, get_minor ());
+@@ -3141,7 +3142,8 @@ fhandler_pty_slave::fixup_after_fork (HANDLE parent)
+   create_invisible_console ();
+   /* attach_mutex is initialized not only in the fork() case, but also in
+      the exec() case, since fixup_after_exec() calls fixup_after_fork(). */
+-  attach_mutex = get_ttyp ()->open_mutex (ATTACH_MUTEX, MAXIMUM_ALLOWED);
++  if (!attach_mutex)
++    attach_mutex = CreateMutex (&sec_none_nih, FALSE, NULL);
  
-       if (!clearing)
+   // fork_fixup (parent, inuse, "inuse");
+   // fhandler_pty_common::fixup_after_fork (parent);
+@@ -3816,8 +3818,9 @@ fhandler_pty_master::setup ()
+   if (!(pipe_sw_mutex = CreateMutex (&sa, FALSE, buf)))
+     goto err;
+ 
+-  errstr = shared_name (buf, ATTACH_MUTEX, unit);
+-  if (!(attach_mutex = CreateMutex (&sa, FALSE, buf)))
++  if (!attach_mutex)
++    attach_mutex = CreateMutex (&sec_none_nih, FALSE, NULL);
++  if (!attach_mutex)
+     goto err;
+ 
+   /* Create master control pipe which allows the master to duplicate
+diff --git a/winsup/cygwin/local_includes/tty.h b/winsup/cygwin/local_includes/tty.h
+index a7cce3c77..507da493b 100644
+--- a/winsup/cygwin/local_includes/tty.h
++++ b/winsup/cygwin/local_includes/tty.h
+@@ -22,7 +22,6 @@ details. */
+ #define OUTPUT_MUTEX		"cygtty.output.mutex"
+ #define INPUT_MUTEX		"cygtty.input.mutex"
+ #define PIPE_SW_MUTEX		"cygtty.pipe_sw.mutex"
+-#define ATTACH_MUTEX		"cygtty.attach.mutex"
+ #define TTY_SLAVE_ALIVE		"cygtty.slave_alive"
+ #define TTY_SLAVE_READING	"cygtty.slave_reading"
+ 
 -- 
 2.51.0
 
