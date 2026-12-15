@@ -1,114 +1,113 @@
 Return-Path: <SRS0=TXAR=KC=nifty.ne.jp=takashi.yano@sourceware.org>
-Received: from mta-snd-e05.mail.nifty.com (mta-snd-e05.mail.nifty.com [106.153.226.37])
-	by sourceware.org (Postfix) with ESMTPS id 4ED344BCA42A
-	for <cygwin-patches@cygwin.com>; Tue, 15 Dec 2026 11:06:35 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 4ED344BCA42A
+Received: from mta-snd-e05.mail.nifty.com (mta-snd-e05.mail.nifty.com [106.153.227.181])
+	by sourceware.org (Postfix) with ESMTPS id 51C434C08F94
+	for <cygwin-patches@cygwin.com>; Tue, 15 Dec 2026 11:06:52 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 51C434C08F94
 Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=nifty.ne.jp
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=nifty.ne.jp
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 4ED344BCA42A
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=106.153.226.37
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797332796; cv=none;
-	b=WEuLoYVpgFvhME16GkBOl0tfMUJKLLFKTd+16OcL02J1jX6J3MUqwOzsRT60VMCeT9ACim9l01GwPuShMvI4LDY0d884n+tH2GVx9kEFQmb9eDopLyFlbJIYEA80Puah5Aw3xu7OpwDf4WEUUEEs3GiAAhtGhyQ7NlAP+jxlVvg=
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 51C434C08F94
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=106.153.227.181
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797332812; cv=none;
+	b=YihFz2Fc+vc8k3Spmvxr2sTwGn0KxC1CRvfmKElcURO64tcCBnB+1q93ymAgA+1O+06NbuL+UuJgNdYq5wtwff0ETCxYkbCw8TUsP1nhc7jUUC0p5Hu5IE8dojyDs8Kv2h4Onk7rpqCqx9pFbbMXjr8khKWYeLflDU0nbjkwnyg=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1797332796; c=relaxed/simple;
-	bh=WibKiGTz7p1r2pCLP+cWp32sKZR/t50OMH7yEWRCQv4=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version:DKIM-Signature; b=fr6OMa8QJDWfzS+L6kzkYjocEQhQOQYY+5XS+aZhIap98RH0uUoaM0yNGi43uTNn0z2Amz28GySChW30qJK+T4VWLyIAyTL5O3/T5F5wMZptEd15W6g656DCp6QY3f4NNxnMVDWWz7dwR3dYk12GRy9CxkuGocdM69LvWqnLNa4=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=RWRarIA3
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 4ED344BCA42A
+	t=1797332812; c=relaxed/simple;
+	bh=kf/UG3RFlYs2hPZUc2y8tgjPZNiO28loUHMCeFIw3WA=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:DKIM-Signature; b=IWVs9FOhDCzuKpDxQTlFoqAcnxcSrN8lyDe1GnxJ3pkPt2kdDXqKqVt2KYajpnweC+Hhca2+Z0sRyQt7xlEzwiqLqKLo9aeMSbTnDR9Vt25tbACs4ve2exsKSTI4uNJCu3tDk4GHPd8CIHhvZFkUoU7egB1bfMYSbbED5gsx+rc=
+ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=QNADP542
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 51C434C08F94
 Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=RWRarIA3
+	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=QNADP542
 Received: from HP-Z230 by mta-snd-e05.mail.nifty.com with ESMTP
-          id <20261215110632646.YPNJ.102121.HP-Z230@nifty.com>;
-          Tue, 15 Dec 2026 20:06:32 +0900
+          id <20261215110650373.YPQC.102121.HP-Z230@nifty.com>;
+          Tue, 15 Dec 2026 20:06:50 +0900
 From: Takashi Yano <takashi.yano@nifty.ne.jp>
 To: cygwin-patches@cygwin.com
 Cc: Takashi Yano <takashi.yano@nifty.ne.jp>
-Subject: [PATCH] Cygwin: pty: Make sure attach_mutex specific to the process
-Date: Tue, 15 Dec 2026 20:06:13 +0900
-Message-ID: <20261215110624.1753-1-takashi.yano@nifty.ne.jp>
+Subject: [PATCH] Cygwin: pty: Use mutex_timeout for pipe_sw_mutex to avoid gdb deadlock
+Date: Tue, 15 Dec 2026 20:06:14 +0900
+Message-ID: <20261215110624.1753-2-takashi.yano@nifty.ne.jp>
 X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261215110624.1753-1-takashi.yano@nifty.ne.jp>
+References: <20261215110624.1753-1-takashi.yano@nifty.ne.jp>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1797332792;
- bh=mZpib14vpCAN+2bHmXzZFNIaYa7y+kkQvTeW6mO6dBk=;
- h=From:To:Cc:Subject:Date;
- b=RWRarIA3Jlnpn8UmuYetLjkT/F/t1+4rSblNQlDNbdGigRIrv/8BRJ84OC2LOfRg3v6BZjlq
- tQNxeiJUQ6+eib137kQhmAiATT8FnH4dd5BiO0IAQjWa7ewRUufgi3sHvuPB7v1ignhkGl2Hmx
- 9e3iEHW3sVrVJmn6KVPnCHZrGg3ZOtvqpIlGvBAUD75UIPxNJFiDOco5QxMKfCTEHkeHpxGQiW
- BoCw4rwMrm2bGSXTypm+EA6BoJcbkvrGJ5xRLsfJYog7P3OEaRbKauriFHXEDezT2yVAh/sXoA
- c4osvGfFHlDw2aoVFOVC/SC7fHVoMoj/6yJx4pa+f5Uxrffw==
-X-Spam-Status: No, score=-10.6 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,RCVD_IN_DNSWL_NONE,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1797332810;
+ bh=vZTITOSuhUVFp9hAL9KWeKFAq+ETI47lOffe7Wqkfvw=;
+ h=From:To:Cc:Subject:Date:In-Reply-To;
+ b=QNADP542E8+tIjVfAZzo+iG0US9jw9iKXFNYpp3kDAz6ZYFg8gh9lWB7nudUYyOTrq4n+TIU
+ wdIWNUkP+d+UheZYXsw+bzKOaRiFPIqcAoRx/z/CRmH4qaUIg23FU+0YlQMiiaEtqj53j5wRh9
+ pJY5pWu+I8p33ZyAkoCGPkUN6DP6rJlRfIUpGGl5wH7s1XUfoME8bgoFaYtYyZuFGnLMRw2kv7
+ bX91Z4AgePq3KtmDvMIGjCvfsle+k7BYr+e5lUqbCtkJBXGbkbwviFy+se8QkBnw/4bJevx8Nv
+ iOy5DJN9ILXH36dFw5mKLDySwcx1BkzWx1GMPWnUMG24yvhg==
+X-Spam-Status: No, score=-10.5 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,RCVD_IN_DNSWL_NONE,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-The attach_mutex is used to prevent the process from changing the
-console which the process is attaching, because pty code sometimes
-calls attach_console_temporarily() which changes the console that
-the process is attaching to. For this purpose, the mutex should be
-process specific. However, currently, it is a named mutex whose
-name includes the pty minor number. With this patch the attach_mutex
-is created as a unnamed mutex to reflect the correct meaning.
+Currently, mutex_timeout is used for waiting timeout of input_mutex.
+This addresses gdb deadlock occured when gdb suspends its degubbee
+while the debuggee owns input_mutex. However, for pipe_sw_mutex,
+the cygwin code uses INFINITE though the same can potentially happen.
+Gdb usually calls setpgid() when it suspends/resumes debuggee which
+attempt to acquire pipe_sw_mutex as well as input_mutex, so there is
+a risk of deadlock. This patch adopts mutex_timeout for pipe_sw_mutex
+as well.
 
+Fixes: f20641789427 ("Cygwin: pty: Reduce unecessary input transfer.")
 Signed-off-by: Takashi Yano <takashi.yano@nifty.ne.jp>
 Reviewed-by:
 ---
- winsup/cygwin/fhandler/pty.cc      | 15 +++++++++------
- winsup/cygwin/local_includes/tty.h |  1 -
- 2 files changed, 9 insertions(+), 7 deletions(-)
+ winsup/cygwin/fhandler/pty.cc | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/winsup/cygwin/fhandler/pty.cc b/winsup/cygwin/fhandler/pty.cc
-index ba23afef4..03cd445dc 100644
+index 53790d8a2..ba23afef4 100644
 --- a/winsup/cygwin/fhandler/pty.cc
 +++ b/winsup/cygwin/fhandler/pty.cc
-@@ -1034,10 +1034,11 @@ fhandler_pty_slave::open (int flags, mode_t)
-       errmsg = "open pipe switch mutex failed, %E";
-       goto err;
-     }
--  if (!(attach_mutex
--	= get_ttyp ()->open_mutex (ATTACH_MUTEX, MAXIMUM_ALLOWED)))
-+  if (!attach_mutex)
-+    attach_mutex = CreateMutex (&sec_none_nih, FALSE, NULL);
-+  if (!attach_mutex)
+@@ -1422,7 +1422,7 @@ fhandler_pty_slave::reset_switch_to_nat_pipe (void)
+ 		   Therefore, never close pseudo console here. */
+ 		return;
+ 	      bool need_restore_handles = get_ttyp ()->pcon_activated;
+-	      WaitForSingleObject (pipe_sw_mutex, INFINITE);
++	      WaitForSingleObject (pipe_sw_mutex, mutex_timeout);
+ 	      if (get_ttyp ()->pcon_activated)
+ 		close_pseudoconsole (get_ttyp ());
+ 	      else
+@@ -4947,7 +4947,7 @@ fhandler_pty_slave::setup_for_non_cygwin_app (bool nopcon,
+ 					      const WCHAR *envblock,
+ 					      bool stdin_is_ptys)
+ {
+-  WaitForSingleObject (pipe_sw_mutex, INFINITE);
++  WaitForSingleObject (pipe_sw_mutex, mutex_timeout);
+   if (disable_pcon || !term_has_pcon_cap (envblock))
+     nopcon = true;
+   /* Setting switch_to_nat_pipe is necessary even if pseudo console
+@@ -4988,7 +4988,7 @@ fhandler_pty_slave::cleanup_for_non_cygwin_app (handle_set_t *p, tty *ttyp,
+ 						DWORD force_switch_to)
+ {
+   ttyp->wait_fwd ();
+-  WaitForSingleObject (p->pipe_sw_mutex, INFINITE);
++  WaitForSingleObject (p->pipe_sw_mutex, mutex_timeout);
+   WaitForSingleObject (p->input_mutex, mutex_timeout);
+   if (nat_pipe_owner_self (ttyp->nat_pipe_owner_pid))
      {
--      errmsg = "open attach mutex failed, %E";
-+      errmsg = "create attach mutex failed, %E";
-       goto err;
-     }
-   shared_name (buf, INPUT_AVAILABLE_EVENT, get_minor ());
-@@ -3141,7 +3142,8 @@ fhandler_pty_slave::fixup_after_fork (HANDLE parent)
-   create_invisible_console ();
-   /* attach_mutex is initialized not only in the fork() case, but also in
-      the exec() case, since fixup_after_exec() calls fixup_after_fork(). */
--  attach_mutex = get_ttyp ()->open_mutex (ATTACH_MUTEX, MAXIMUM_ALLOWED);
-+  if (!attach_mutex)
-+    attach_mutex = CreateMutex (&sec_none_nih, FALSE, NULL);
+@@ -5026,7 +5026,7 @@ fhandler_pty_slave::setpgid_aux (pid_t pid)
+ {
+   reset_switch_to_nat_pipe ();
  
-   // fork_fixup (parent, inuse, "inuse");
-   // fhandler_pty_common::fixup_after_fork (parent);
-@@ -3816,8 +3818,9 @@ fhandler_pty_master::setup ()
-   if (!(pipe_sw_mutex = CreateMutex (&sa, FALSE, buf)))
-     goto err;
- 
--  errstr = shared_name (buf, ATTACH_MUTEX, unit);
--  if (!(attach_mutex = CreateMutex (&sa, FALSE, buf)))
-+  if (!attach_mutex)
-+    attach_mutex = CreateMutex (&sec_none_nih, FALSE, NULL);
-+  if (!attach_mutex)
-     goto err;
- 
-   /* Create master control pipe which allows the master to duplicate
-diff --git a/winsup/cygwin/local_includes/tty.h b/winsup/cygwin/local_includes/tty.h
-index a7cce3c77..507da493b 100644
---- a/winsup/cygwin/local_includes/tty.h
-+++ b/winsup/cygwin/local_includes/tty.h
-@@ -22,7 +22,6 @@ details. */
- #define OUTPUT_MUTEX		"cygtty.output.mutex"
- #define INPUT_MUTEX		"cygtty.input.mutex"
- #define PIPE_SW_MUTEX		"cygtty.pipe_sw.mutex"
--#define ATTACH_MUTEX		"cygtty.attach.mutex"
- #define TTY_SLAVE_ALIVE		"cygtty.slave_alive"
- #define TTY_SLAVE_READING	"cygtty.slave_reading"
- 
+-  WaitForSingleObject (pipe_sw_mutex, INFINITE);
++  WaitForSingleObject (pipe_sw_mutex, mutex_timeout);
+   WaitForSingleObject (input_mutex, mutex_timeout);
+   bool was_nat_fg = get_ttyp ()->nat_fg (tc ()->pgid);
+   bool nat_fg = get_ttyp ()->nat_fg (pid);
+@@ -5085,7 +5085,7 @@ fhandler_pty_slave::release_ownership_of_nat_pipe (tty *ttyp,
+       && nat_pipe_owner_self (ttyp->nat_pipe_owner_pid))
+     {
+       fhandler_pty_master *ptym = (fhandler_pty_master *) fh;
+-      WaitForSingleObject (ptym->pipe_sw_mutex, INFINITE);
++      WaitForSingleObject (ptym->pipe_sw_mutex, mutex_timeout);
+       if (ttyp->pcon_activated)
+ 	/* Do not acquire/release_attach_mutex() here because
+ 	   it has done in fhandler_termios::process_sigs(). */
 -- 
 2.51.0
 
