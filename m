@@ -1,128 +1,149 @@
 Return-Path: <SRS0=aVDB=KE=nifty.ne.jp=takashi.yano@sourceware.org>
-Received: from mta-snd-w05.mail.nifty.com (mta-snd-w05.mail.nifty.com [IPv6:2001:268:fa30:831:6a:99:e3:25])
-	by sourceware.org (Postfix) with ESMTPS id 2A6FA4BA2E04
-	for <cygwin-patches@cygwin.com>; Thu, 17 Dec 2026 13:43:18 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 2A6FA4BA2E04
+Received: from mta-snd-e07.mail.nifty.com (mta-snd-e07.mail.nifty.com [106.153.226.39])
+	by sourceware.org (Postfix) with ESMTPS id B32D84BA2E15
+	for <cygwin-patches@cygwin.com>; Thu, 17 Dec 2026 13:48:27 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org B32D84BA2E15
 Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=nifty.ne.jp
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=nifty.ne.jp
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 2A6FA4BA2E04
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=2001:268:fa30:831:6a:99:e3:25
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797515000; cv=none;
-	b=tH6jZNQURu0pByZcVi+dgpIYr8WO0xLb4dDlCIvz8wrAY97KoEKmcP3IFeIToT5S3BaDu5NTxzwfp3Y8Io8SYxwsJJhDvbsfplq8Ue58DgEpiyYUYX9qVa0fymWrjGAnWZOYZBWPsHK+RV7lHjuMS4uZrwUvwg4nV73HX81Q15w=
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org B32D84BA2E15
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=106.153.226.39
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797515308; cv=none;
+	b=AjcHSktwytyZ5volErH5+B0dElT16jaZuZPL42/UFMXahWXp8xon1v4kHMtaf0bEd3lTzMyt9cDHKda2RYuKsu8iKSQaMyi3K8XVTEFQ5br/jiPExRxix1PpTSaYqGNav1JpG/pjSGPqdZhdgzeltGlqYQWosMPWIUHm/D0qOwQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1797515000; c=relaxed/simple;
-	bh=qZ+sZJOSGaiuIopkxDzXDspEP6KTepo6L5aUPiD6RlU=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version:DKIM-Signature; b=NXmvOWhVHc1OHcu2JFK9CqWhDJLAK0yI36bBmX7KfSnpOIBGiPU5gwejNuUU+trYrlxSUOCNlaUvjPRVZOoBUpb4e9yAGfpCy+UHbQdAn+PlVWPzU0cxjVJ44VMfOQB/KMqDH4o2NAKRvo/w7PdMJatCZuOtEQthj35Rd1VdbGA=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=M/x7Vode
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 2A6FA4BA2E04
+	t=1797515308; c=relaxed/simple;
+	bh=8eQBMfW15l0xVyiPVYXtBYnT1q1JcAHnrcRjmXdzUfU=;
+	h=Date:From:To:Subject:Message-Id:Mime-Version:DKIM-Signature; b=Ko2RFql2/cQZme+Ofy9sNaNnlUDel8ExUC/iXpEc9T7xOKVgh2YwaKdi2bGn1tvp3OLkQ5Nj2RqQAsuXtoQaCrjR/l5hsmlBlmAzgZFFQTwFF+7vijxFPnp1jYj2Q7Fybfx/2urEMmWGnly3MdMyKL2IQbEYq8gAudFYsk1O71c=
+ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=d7kKgFcX
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org B32D84BA2E15
 Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=M/x7Vode
-Received: from HP-Z230 by mta-snd-w05.mail.nifty.com with ESMTP
-          id <20261217134315691.KWPK.117312.HP-Z230@nifty.com>;
-          Thu, 17 Dec 2026 22:43:15 +0900
+	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=d7kKgFcX
+Received: from HP-Z230 by mta-snd-e07.mail.nifty.com with ESMTP
+          id <20261217134823915.SMDM.17441.HP-Z230@nifty.com>
+          for <cygwin-patches@cygwin.com>; Thu, 17 Dec 2026 22:48:23 +0900
+Date: Thu, 17 Dec 2026 22:48:22 +0900
 From: Takashi Yano <takashi.yano@nifty.ne.jp>
 To: cygwin-patches@cygwin.com
-Cc: Takashi Yano <takashi.yano@nifty.ne.jp>
-Subject: [PATCH] Cygwin: signal: Keep incyg set while restoring the signal mask
-Date: Thu, 17 Dec 2026 22:42:55 +0900
-Message-ID: <20261217134305.135-1-takashi.yano@nifty.ne.jp>
-X-Mailer: git-send-email 2.51.0
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1797514995;
- bh=zDdRLYPjSGE3XC4HVhIMZEXv0L6l5760iQJe7TuMIR0=;
- h=From:To:Cc:Subject:Date;
- b=M/x7VodeKysYIh1JxieORKE0BB87Etdm+W7IUgzXKaH8i3gm52sunBppHcPSj/4hrYMo2Fg0
- 7yostAz+TKcGggrW6+E7HwVG9Yr1cLxryuPGIuBhCKM70rRjqJDdqYFp9hr783lByQLQmPSQIY
- as3KIuzznA/0PEivIFghOh3ojnc3bSnssAMK6sjg+oRmv1f5kVjytrKaL/1oobuJbpomFO5d04
- oXibdjz2fPStqa6JczoiH+98vD+IsG0uJ9Z5Wn+kVMLdQUBdvQzZyBXDKKcZWmWVKAX4cFE5Zf
- R6h3WJa7eZSvz0xmOa5yxzZFBF9gdYBl5Sh7G1zrnnDKTauA==
-X-Spam-Status: No, score=-10.6 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+Subject: Re: [PATCH 0/2] Cygwin: signal: Consume a single step that is in
+ flight at timeout
+Message-Id: <20261217224822.ded5735808bd00a80c2413b1@nifty.ne.jp>
+In-Reply-To: <pull.22.cygwin.1797044277.gitgitgadget@gmail.com>
+References: <pull.22.cygwin.1797044277.gitgitgadget@gmail.com>
+X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.30; i686-pc-mingw32)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1797515303;
+ bh=h4BlgoWzYW55awAqHtJHls3X43kubYlr6PDogpAkAFQ=;
+ h=Date:From:To:Subject:In-Reply-To;
+ b=d7kKgFcXPZI3Ax6cqd9Nxa7AfGfF62OsnFD4jXZkM8G3aheNaEwahHEmaXP2/ZOLpOqz9kNN
+ u3X9V3ObDsruz6subdhOyZssb5ITQ95j3BUI1iiH0x3tBAdzW7dAIcmZzk4YHawT4USa4XFOp0
+ CRstKIr5K/Vd7OgzrivGHcl0WYI4wayxYDVCwjVnW73+YLOrjxYemfuvrYYRyelthcvcHxYIxY
+ FdJ3rnyHsYXRsm+Es6OdtOtbUXNk361ykjHqgfaxhfkqTiSJp0BxvkPVs6amrUZR0T+ZrK4yHA
+ UaRgnmFiRJsWT42f8A6dxa05k5eTjMbzAeb5QU4blSI59HQg==
+X-Spam-Status: No, score=-5.1 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,NICE_REPLY_A,RCVD_IN_DNSWL_NONE,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-Since commit 7fd5f9c932c0 ("Cygwin: signal: preserve runtime nesting
-across user handlers"), _cygtls::call_signal_handler() saves the
-incoming incyg count in incyg_orig and restores that count, instead
-of 1, before calling set_signal_mask().  That keeps the concrete
-nesting level across nested signal handlers, but for a thread which
-entered call_signal_handler() with incyg_orig == 0 -- a signal
-delivered while the thread was running user code -- it leaves incyg == 0
-during set_signal_mask().
+Hi Federico, Johannes,
 
-If the restored mask unblocks a signal and a signal is queued,
-set_signal_mask() calls sig_dispatch_pending(), which sends a self
-__SIGFLUSH via sig_send() and waits for the signal thread to handle
-it.  While the thread sits in the Windows wait inside sig_send(), its
-PC is in ntdll.  If the signal thread processes a queued signal for
-this thread at that time, setup_handler() suspends the thread,
-GetThreadContext() returns a PC in ntdll, interrupt_now() fails
-because inside_kernel() is true, and setup_handler() retries in its
-10x10 loop with yield() and Sleep(1).  It cannot succeed until the
-thread leaves the wait, but the thread is waiting for the signal
-thread to finish this very queue scan before sig_send() returns.
-With many queued signals, for example 5000 SIGUSR1s sent by
-pthread_kill() to a thread spinning in user code, the full retry cost
-is paid per queued entry, so every pthread_kill() blocks for up to a
-second and the process may take a very long time to finish.  Before
-7fd5f9c932c0, incyg was 1 across this window, so this stall did not
-occur.
+Thank you for investigating this and for providing the patches. I agree
+that the patch addresses the problem well and is on the right track.
 
-Keep incyg set across set_signal_mask() by setting it to 1 there,
-and restore incyg_orig again afterwards.  Only whether incyg is zero
-or nonzero is tested during set_signal_mask().  The signal thread
-then takes the controlled interrupt path: setup_handler() calls
-interrupt_setup() and returns immediately without suspending the
-thread.  The armed signal is consumed by the call_signal_handler()
-loop at its next iteration, where the pushed sigdelayed entry is
-popped as usual.  Callers which entered with a nonzero incyg count
-still get their exact count back, so the runtime nesting preservation
-of 7fd5f9c932c0 is kept.
+On Sat, 12 Dec 2026 02:57:55 +0000
+"Johannes Schindelin wrote:
+> Federico Elia reported that Git Bash sometimes exits without a message with
+> 0x80000004 while the tr child in mapfile -t A < <(tr -d '\r' < file) exits
+> on a busy Windows Server 2025 runner:
+> https://github.com/git-for-windows/git/issues/6595 He developed the fix in
+> https://github.com/git-for-windows/msys2-runtime/pull/151 The same signal
+> code is in Cygwin. I replayed his two commits onto cygwin-3_6-branch.
+> 
+> Cygwin sets the trap flag to advance an interrupted thread by one
+> instruction, then waits up to 10 ms for Windows to report the step. At
+> timeout, the step may not have happened yet, or Windows may already be
+> delivering its exception. Clearing the flag covers only the first case. The
+> first commit keeps Windows handlers registered so the step can still be
+> handled, including when an earlier handler resumes the thread. The second
+> adds tests for both timeout cases, an earlier handler, and unloading the
+> DLL. This replay uses the upstream Fixes: reference and adapts the test
+> paths and DLL names to Cygwin.
+> 
+> A debugger or another handler can still consume the exception without either
+> Cygwin handler seeing it, leaving a signal pending. The first commit
+> documents that limit.
+> 
+> Federico offered these changes "under the 2-clause BSD license":
+> https://github.com/git-for-windows/msys2-runtime/pull/151#issuecomment-7633716991
+> 
+> Federico Elia (2):
+>   Cygwin: signal: Consume a single step that is in flight at timeout
+>   Cygwin: testsuite: Test the single-step handling in interrupt_now
+> 
+>  winsup/cygwin/cygtls.cc                       |   2 +
+>  winsup/cygwin/dcrt0.cc                        |  15 +-
+>  winsup/cygwin/exceptions.cc                   | 226 +++++++++++++++-
+>  winsup/cygwin/globals.cc                      |   2 +
+>  winsup/cygwin/init.cc                         |  11 +-
+>  winsup/cygwin/local_includes/cygtls.h         |   6 +
+>  winsup/cygwin/local_includes/exception.h      |   4 +
+>  winsup/testsuite/Makefile.am                  |   6 +-
+>  winsup/testsuite/cygrun.sh                    |   4 +
+>  winsup/testsuite/mingw/Makefile.am            |   6 +-
+>  .../testsuite/winsup.api/singlestep-common.h  | 246 ++++++++++++++++++
+>  .../winsup.api/singlestep-inflight.c          |  84 ++++++
+>  .../winsup.api/singlestep-other-handler.c     |  91 +++++++
+>  .../testsuite/winsup.api/singlestep-timeout.c | 103 ++++++++
+>  .../testsuite/winsup.api/singlestep-unload.cc | 188 +++++++++++++
+>  15 files changed, 979 insertions(+), 15 deletions(-)
+>  create mode 100644 winsup/testsuite/winsup.api/singlestep-common.h
+>  create mode 100644 winsup/testsuite/winsup.api/singlestep-inflight.c
+>  create mode 100644 winsup/testsuite/winsup.api/singlestep-other-handler.c
+>  create mode 100644 winsup/testsuite/winsup.api/singlestep-timeout.c
+>  create mode 100644 winsup/testsuite/winsup.api/singlestep-unload.cc
+> 
+> 
+> base-commit: fd727c66d05a39664ca38ed6bde7e66e76f65c6a
+> Published-As: https://github.com/cygwingitgadget/cygwin/releases/tag/pr-22%2Fdscho%2Ffix-single-step-timeout-v1
+> Fetch-It-Via: git fetch https://github.com/cygwingitgadget/cygwin pr-22/dscho/fix-single-step-timeout-v1
+> Pull-Request: https://github.com/cygwingitgadget/cygwin/pull/22
+> -- 
+> cygwingitgadget
 
-Tested with a stress test: the main thread takes 20000 SIGSEGV faults
-handled by siglongjmp while receiving a 5 kHz SIGALRM flood, and a
-second thread spinning in user code receives 5000 SIGUSR1s via
-pthread_kill().  Before the change 4 of 10 runs hit a 120 s timeout;
-after it 10 of 10 runs pass.  Christian Franke's SIGSEGV+SIGALRM
-nesting test case passes in 30 of 30 runs, and the
-winsup.api/pthread/once2 regression test added by 7fd5f9c932c0 still
-passes (10 of 10 runs).
+However, I feel that the underlying commit b0a9b628aad8 ("Cygwin:
+signal: Do not suspend myself and use VEH") itself is not very refined,
+and your patch makes the code even more complicated. Based on your
+investigation, I would therefore like to propose a different
+implementation as an alternative.
 
-Fixes: 7fd5f9c932c0 ("Cygwin: signal: preserve runtime nesting across user handlers")
-Signed-off-by: Takashi Yano <takashi.yano@nifty.ne.jp>
-Reviewed-by:
+Please find the patch set I'll submit shortly.
 
----
- winsup/cygwin/exceptions.cc | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Instead of waiting for the single step in interrupt_now() and handing it
+over on timeout, the x86_64 path can avoid modifying the target's Rip at
+all. For a thread that is not incyg and not inside a Windows DLL,
+interrupt_now() arms the signal with interrupt_setup(), sets TF and
+returns. A permanent vectored exception handler, registered on first use
+and removed when a dynamically loaded DLL is unloaded, runs on the target
+thread, clears TF, calls call_signal_handler() and cleans up the TLS
+signal stack like aarch64's sigdelayed_impl. If another vectored
+exception handler registered ahead of ours consumes the single step with
+EXCEPTION_CONTINUE_EXECUTION, a permanent vectored continue handler
+completes the delivery. This removes the timeout path and the in-flight
+single step entirely. If a debugger owns TF, interrupt_now() declines
+the interrupt and lets setup_handler() retry.
 
-diff --git a/winsup/cygwin/exceptions.cc b/winsup/cygwin/exceptions.cc
-index 1284ab17c..53a4d5360 100644
---- a/winsup/cygwin/exceptions.cc
-+++ b/winsup/cygwin/exceptions.cc
-@@ -2083,10 +2083,21 @@ _cygtls::call_signal_handler ()
- 	}
-       unlock ();
- 
--      incyg = incyg_orig;
-+      /* Keep incyg set while set_signal_mask() may call sig_dispatch_pending()
-+	 which sends a self __SIGFLUSH and waits for the signal thread to
-+	 handle it.  If a signal for this thread is queued at that time,
-+	 the signal thread must not try to suspend us: we are blocked in
-+	 a Windows wait inside sig_send(), so it would see the PC in ntdll,
-+	 fail, and retry for a long time while we wait for it to finish
-+	 the very queue scan that tries to deliver to us.  With incyg set,
-+	 the signal is armed via interrupt_setup() and handled by the loop
-+	 above. */
-+      incyg = 1;
- 
-       set_signal_mask (_my_tls.sigmask, (this_sa_flags & SA_SIGINFO)
- 					? context1.uc_sigmask : this_oldmask);
-+
-+      incyg = incyg_orig;
-       if (this_errno >= 0)
- 	set_errno (this_errno);
-     }
+The second patch adds tests for this without any DLL test hooks. All
+of them are based on your idea. It covers the in-flight single-step
+timeout case, another VEH consuming the single step, a delayed single
+step past the timeout, and unloading a dynamically loaded DLL after
+signal delivery.
+
+I confirmed that the tests fail as expected on the current code and pass
+with this implementation. This is only one possible approach; I would
+appreciate your comments.
+
+There is also a separate issue I found while stress-testing this (the
+incyg handling around set_signal_mask()). I have sent that patch
+separately, since it is independent of this series.
+
 -- 
-2.51.0
-
+Takashi Yano <takashi.yano@nifty.ne.jp>
