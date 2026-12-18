@@ -1,936 +1,387 @@
-Return-Path: <SRS0=aVDB=KE=nifty.ne.jp=takashi.yano@sourceware.org>
-Received: from mta-snd-e05.mail.nifty.com (mta-snd-e05.mail.nifty.com [106.153.227.117])
-	by sourceware.org (Postfix) with ESMTPS id E6AAA4BA2E20
-	for <cygwin-patches@cygwin.com>; Thu, 17 Dec 2026 13:49:32 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org E6AAA4BA2E20
+Return-Path: <SRS0=k3Hz=KF=nifty.ne.jp=takashi.yano@sourceware.org>
+Received: from mta-snd-e07.mail.nifty.com (mta-snd-e07.mail.nifty.com [IPv6:2001:268:fa04:731:6a:99:e2:27])
+	by sourceware.org (Postfix) with ESMTPS id A554C4BA5433
+	for <cygwin-patches@cygwin.com>; Fri, 18 Dec 2026 09:31:47 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org A554C4BA5433
 Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=nifty.ne.jp
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=nifty.ne.jp
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org E6AAA4BA2E20
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=106.153.227.117
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797515373; cv=none;
-	b=Rnz7NzSRzYa+m1kG+5p4xrIQLXJ4glWI7h/7i5ItuzrhKZqktLWcYsoHLoeK40LliuRMFmHehZVrICrXzK6w72juRHxYQoW+WK98ePvb2hN8crt6sE6dyH5kmhNkBPS9zjXPzdn2U/8KXkUa1tDwTSyWrlcIYzTeEwgzPCIUxvU=
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org A554C4BA5433
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=2001:268:fa04:731:6a:99:e2:27
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797586309; cv=none;
+	b=dMhOrR/yZ2Pa2jna9vaNvuhpd/jvN2DiY8ev5ndTF8ji8Xml9SaxQO3kLbW031kWYyq1wWCkHo+sKvGwg72JEr62RDCndx0Q2e3byidmDIy/ZqFggAnJ0YCWx8/tBohNXRxNB3+Y64hbXd36NM+7Od4Iq/oiwrT7a0TTTFp+fDU=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1797515373; c=relaxed/simple;
-	bh=08xSW4iGOEWO9YPwPfl9SXiCjo+Tl/9jhL+ZV75Qmb0=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version:DKIM-Signature; b=l5rrCcXaFKCn7X25IcfF3F+BioF7mCpuoP2WzUsWW+xm04FRMSStZXbPkyPlcKlkxFKH5bU97W5QtmPSpk2w4U/gDV2pZWg7D/gu0vB6KdiqQoV5ukUetc0SbCw9NtGFzttHvWTkHllPGCUG+sqA4eN8E6lVlIU9RUtnOl0s0Mk=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=p4u/PhkY
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org E6AAA4BA2E20
+	t=1797586309; c=relaxed/simple;
+	bh=LOyCU6q2E0m888SEG++AeH9ys5otpnyN0g4rUKBHO3k=;
+	h=Date:From:To:Subject:Message-Id:Mime-Version:DKIM-Signature; b=KtWLje+uFdWTkZbYF+uGtMbiYYq1G+6twMT3t/8rCiHx4QNnmQGMptr/w7NfjjH4YXSHDY3XZJnBOJmo+5YRPA2BeLdtP3A0VCuQ1MyE/dmFtaQAg2nCleOhSOUBzfmxAOJCiElvHabdySe5niiQDJlXpcUk3S0JhBwWHbrzD6c=
+ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=INaXWsdT
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org A554C4BA5433
 Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=p4u/PhkY
-Received: from HP-Z230 by mta-snd-e05.mail.nifty.com with ESMTP
-          id <20261217134931094.KHDJ.102121.HP-Z230@nifty.com>;
-          Thu, 17 Dec 2026 22:49:31 +0900
+	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=INaXWsdT
+Received: from HP-Z230 by mta-snd-e07.mail.nifty.com with ESMTP
+          id <20261218093143613.HTMA.17441.HP-Z230@nifty.com>
+          for <cygwin-patches@cygwin.com>; Fri, 18 Dec 2026 18:31:43 +0900
+Date: Fri, 18 Dec 2026 18:31:42 +0900
 From: Takashi Yano <takashi.yano@nifty.ne.jp>
 To: cygwin-patches@cygwin.com
-Cc: Takashi Yano <takashi.yano@nifty.ne.jp>,
-	Federico Elia <federico.elia.majo@gmail.com>,
-	Johannes Schindelin <johannes.schindelin@gmx.de>
-Subject: [PATCH 2/2] Cygwin: testsuite: Test the single-step handling in interrupt_now
-Date: Thu, 17 Dec 2026 22:48:46 +0900
-Message-ID: <20261217134902.147-3-takashi.yano@nifty.ne.jp>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261217134902.147-1-takashi.yano@nifty.ne.jp>
-References: <20261217134902.147-1-takashi.yano@nifty.ne.jp>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1797515371;
- bh=NRE8Y3d6A8MVKkVVMB+mGq50EqrCaxaXTuROutiRpEY=;
- h=From:To:Cc:Subject:Date:In-Reply-To;
- b=p4u/PhkYntR0CZMNLIXdlyYZ8TzXsN0RlaHTmtKl4gx/FP3JFc+yO4Kt0/MjUf/oYe6fJzNg
- rABHw+HsepNpjgqYak/WnGXTXnTlEiu67c9fq8vpERH+lnmrUGdTLm6hp/BVK0Z79AxvFiYrMW
- m3n7HbteNPNvSS51rB3DdX+/i2ZkjhjjagdBBXggBpqR081kNE7eCNq50+7t/01oz4W1+/4YeB
- lOYc54iukuriqjvfZR5+WjfSkNS0QGh52LwSqMs9wkB6yi2aX71A7X6F4M54BWQHvaDDg0TN8s
- Sa9/dorJT8Lv15U+biUAZsmJSmUHDcX8aAnx92ylHlJ4mMtw==
-X-Spam-Status: No, score=-10.8 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,SPF_HELO_PASS,SPF_PASS,TXREP shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+Subject: Re: [PATCH/RFC] Cygwin: sockets: return ENOTCONN for fresh INET
+ streams
+Message-Id: <20261218183142.072e341a562b087a45e84d8e@nifty.ne.jp>
+In-Reply-To: <pull.18.cygwin.1795881852239.gitgitgadget@gmail.com>
+References: <pull.18.cygwin.1795881852239.gitgitgadget@gmail.com>
+X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.30; i686-pc-mingw32)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1797586303;
+ bh=WmXfSiRwfahPm9voMtsbdtFg99NnAfyORDhvCydGQNI=;
+ h=Date:From:To:Subject:In-Reply-To;
+ b=INaXWsdT8Z1HQy+bKP8Q5gtj57hLp+5pOCudmB4ijUstWRDUOz9dl0tlW303gF4Cde34JWzu
+ rV+ib0eJcJPrcEtPeWJma3cgF79kMGNWlvMB+3OHVXUlZMKs/PlqdUd0grf9N67+nGJB1xMBCa
+ 8LBa/OrKp1H7tDBKEPteFHofeyZ8i2tdOme1mfdjOCPrX3H4mJI8Fia2mheCdiaG5qCTICjX+4
+ tphqqkFQZkw+7yTN0YVtbjeisbIO9VlnZaVebEk0g7VqAgGBV2adFFeX0bma6noFyV0vP1VUxA
+ bQEpxaOYtqEvmKhFhSIvxURRT4VmCwzwSbvhTo9RFzzq1kxg==
+X-Spam-Status: No, score=-11.1 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS,TXREP,T_FILL_THIS_FORM_SHORT shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-Add four tests which exercise the x86_64 single-step handling in
-interrupt_now() without any DLL test hooks.  They use only Win32 thread
-and exception APIs.
+Hi Johannes,
 
-New test winsup.api/singlestep-inflight installs a VEH ahead of Cygwin's
-that sleeps 100 ms on STATUS_SINGLE_STEP and then returns
-EXCEPTION_CONTINUE_SEARCH.  Without a permanent VEH, interrupt_now()
-times out, removes its temporary VEH, and the child dies with
-STATUS_SINGLE_STEP once the sleeping handler returns.
+Thanks for the PATCH/RFC. I've reviewed the PATCH/RFC with the help of AI.
 
-New test winsup.api/singlestep-other-handler installs a VEH ahead of
-Cygwin's that consumes the single step by clearing TF and returning
-EXCEPTION_CONTINUE_EXECUTION.  The signal must still be delivered to a
-target thread that stays in user code; Cygwin's vectored continue
-handler completes the delivery armed by interrupt_now().
+I reproduced the problem on a current cygwin git head and compared against
+Linux; overall the patch looks good to me.
 
-New test winsup.api/singlestep-timeout suspends a target thread while
-TF set by interrupt_now() is in its context, keeps it suspended past
-the 10 ms timeout, and then resumes it at TIME_CRITICAL.  Without the
-fix, the pending single step runs after the temporary VEH was removed
-and the child dies with STATUS_SINGLE_STEP; with the fix, the permanent
-VEH consumes the step and the signal is delivered.
+On the unpatched DLL, recv()/read()/recvfrom() on a fresh TCP socket block in
+blocking mode and return EAGAIN with MSG_DONTWAIT/O_NONBLOCK. The same
+happens on a listening socket and after a refused connect(). On Linux
+(Debian, WSL2, kernel 6.18.58) all of these return ENOTCONN. Unconnected UDP
+(blocks / EAGAIN) and a non-blocking connect() in progress (EAGAIN) behave
+the same on both.
 
-New test mingw/singlestep-unload dynamically loads and initializes
-cygwin1.dll from a MinGW child, triggers a real signal delivery, unloads
-the DLL with FreeLibrary() and then raises a C++ exception.  Raising the
-exception goes through the process-wide vectored exception handler list;
-if Cygwin's permanently registered handler was not removed on DLL
-detach, the child crashes with an access violation.
+Code review notes:
+- wsa_events really is shared (.cygwin_dll_common has IMAGE_SCN_MEM_SHARED),
+  and search_wsa_event_slot() zeroes the slot on reuse, so connect_attempted
+  cannot leak from a previous socket.
+- Setting the flag before ::connect() and in accept4() covers the stream
+  socket lifetime; the receive paths (read/readv, recvfrom, recvmsg) all go
+  through recv_internal().
+- A one-way "attempted" flag avoids the false ENOTCONN of the old
+  connect_state check. Also, on the wsock path connect_state is a per-process
+  bitfield (the shared one is AF_UNIX-only), so relying on it would indeed be
+  wrong.
+- recv-unconnected.c fails on the unpatched runtime (SIGALRM at the first
+  check) and passes on Linux.
+- The patch applies cleanly to both cygwin-3_6-branch and master (only a
+  1-line offset in Makefile.am on master).
 
-The tests run the scenario in a child process so the parent can report
-a crash through the real wait status.  Each prints PASS, FAIL or SKIP
-and exits 0, 1 or 77; a SKIP is returned only when the test's own VEH
-did not observe the single step or the target could not be caught with
-TF set, so the scenario was not exercised on that DLL.
+A few non-blocking comments are inline below. I did not build a patched
+cygwin1.dll, so this is code review plus runtime comparison against the
+unpatched DLL and Linux.
 
-Signed-off-by: Takashi Yano <takashi.yano@nifty.ne.jp>
-Co-authored-by: Federico Elia <federico.elia.majo@gmail.com>
-Co-authored-by: Johannes Schindelin <johannes.schindelin@gmx.de>
-Reviewed-by:
 
----
- winsup/testsuite/Makefile.am                  |   6 +-
- winsup/testsuite/cygrun.sh                    |   4 +
- winsup/testsuite/mingw/Makefile.am            |   6 +-
- winsup/testsuite/mingw/singlestep-unload.cc   | 243 ++++++++++++++++++
- .../winsup.api/singlestep-inflight.c          | 148 +++++++++++
- .../winsup.api/singlestep-other-handler.c     | 148 +++++++++++
- .../testsuite/winsup.api/singlestep-timeout.c | 208 +++++++++++++++
- 7 files changed, 761 insertions(+), 2 deletions(-)
- create mode 100644 winsup/testsuite/mingw/singlestep-unload.cc
- create mode 100644 winsup/testsuite/winsup.api/singlestep-inflight.c
- create mode 100644 winsup/testsuite/winsup.api/singlestep-other-handler.c
- create mode 100644 winsup/testsuite/winsup.api/singlestep-timeout.c
+On Sat, 28 Nov 2026 16:04:12 +0000
+"Johannes Schindelin wrote:
+> From: Johannes Schindelin <johannes.schindelin@gmx.de>
+> 
+> Calling recv() on a fresh TCP socket blocks indefinitely, or returns
+> EAGAIN in nonblocking mode, instead of ENOTCONN. The receive path waits
+> for socket events before calling WSARecv(), but a fresh socket produces
+> neither FD_READ nor FD_CLOSE.
+> 
+> Record whether a connection has been attempted in shared socket state,
+> and return ENOTCONN only while that flag is clear. Accepted sockets are
+> marked as well. A child can connect an inherited socket without updating
+> the parent's local connect_state, so checking that state would bring
+> back the HexChat problem fixed by:
+> https://github.com/Cygwin/cygwin/commit/b701da7f14e2
+> 
+> Addresses: https://github.com/msys2/msys2-runtime/issues/400
+> Assisted-by: GPT-6 Luna
+> Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
+> ---
+>     Cygwin: return ENOTCONN for fresh TCP sockets
+>     
+>     Calling recv() on a fresh TCP socket blocks indefinitely, or returns
+>     EAGAIN in nonblocking mode, instead of ENOTCONN, as reported in
+>     https://github.com/msys2/msys2-runtime/issues/400. This patch tracks
+>     connection attempts in shared socket state so it can reject a receive
+>     before any connection attempt without rejecting a socket that a forked
+>     child has started connecting. It is based on cygwin-3_6-branch.
 
-diff --git a/winsup/testsuite/Makefile.am b/winsup/testsuite/Makefile.am
-index e22213fdc..ccb84be1a 100644
---- a/winsup/testsuite/Makefile.am
-+++ b/winsup/testsuite/Makefile.am
-@@ -49,6 +49,9 @@ check_PROGRAMS = \
- 	winsup.api/shmtest \
- 	winsup.api/sigchld \
- 	winsup.api/signal-into-win32-api \
-+	winsup.api/singlestep-inflight \
-+	winsup.api/singlestep-other-handler \
-+	winsup.api/singlestep-timeout \
- 	winsup.api/systemcall \
- 	winsup.api/user_malloc \
- 	winsup.api/waitpid \
-@@ -339,7 +342,8 @@ winsup_api_devdsp_LDADD = -lwinmm $(LDADD)
- 
- # all tests
- TESTS = $(check_PROGRAMS) \
--	mingw/cygload
-+	mingw/cygload \
-+	mingw/singlestep-unload
- 
- # expected fail tests
- XFAIL_TESTS = \
-diff --git a/winsup/testsuite/cygrun.sh b/winsup/testsuite/cygrun.sh
-index 331a5aecb..2ce933c03 100755
---- a/winsup/testsuite/cygrun.sh
-+++ b/winsup/testsuite/cygrun.sh
-@@ -12,6 +12,10 @@ if [ "$1" = "./mingw/cygload" ]
- then
-     windows_runtime_root=$(cygpath -m $runtime_root)
-     $mingwtestdir/cygrun "$exe -v -cygwin $windows_runtime_root/cygwin1.dll"
-+elif [ "$1" = "./mingw/singlestep-unload" ]
-+then
-+    windows_runtime_root=$(cygpath -m $runtime_root)
-+    $mingwtestdir/cygrun "$exe -cygwin $windows_runtime_root/cygwin1.dll"
- else
-     # Executables beside their private DLL need no extra testing namespace.
-     case "$exe" in
-diff --git a/winsup/testsuite/mingw/Makefile.am b/winsup/testsuite/mingw/Makefile.am
-index 1f14a0240..6fc19feab 100644
---- a/winsup/testsuite/mingw/Makefile.am
-+++ b/winsup/testsuite/mingw/Makefile.am
-@@ -16,7 +16,7 @@ override CC = @MINGW_CC@
- override CXX = @MINGW_CXX@
- AM_CPPFLAGS =
- 
--noinst_PROGRAMS = cygrun cygload winchild pty-native-input
-+noinst_PROGRAMS = cygrun cygload winchild pty-native-input singlestep-unload
- 
- cygrun_SOURCES = \
- 	../cygrun.c
-@@ -32,3 +32,7 @@ winchild_LDADD=-lntdll
- 
- pty_native_input_SOURCES = \
- 	pty-native-input.c
-+
-+singlestep_unload_SOURCES = \
-+	singlestep-unload.cc
-+singlestep_unload_LDFLAGS = -static -Wl,-e,singlestep_unload_CRTStartup -Wl,--disable-high-entropy-va
-diff --git a/winsup/testsuite/mingw/singlestep-unload.cc b/winsup/testsuite/mingw/singlestep-unload.cc
-new file mode 100644
-index 000000000..5f90f9206
---- /dev/null
-+++ b/winsup/testsuite/mingw/singlestep-unload.cc
-@@ -0,0 +1,243 @@
-+/* singlestep-unload.cc
-+
-+   This file is part of Cygwin.
-+
-+   This software is a copyrighted work licensed under the terms of the
-+   Cygwin license.  Please consult the file "CYGWIN_LICENSE" for
-+   details.
-+
-+   Test that the vectored exception handler installed on first signal
-+   delivery is removed when a dynamically loaded cygwin1.dll is unloaded
-+   with FreeLibrary().  No Cygwin test hooks are needed.
-+
-+   This is a MinGW program like cygload.cc.  The child loads cygwin1.dll
-+   with LoadLibrary(), initializes it with cygwin_dll_init() and triggers a
-+   real signal delivery, which registers Cygwin's permanent VEH.  After
-+   FreeLibrary() it throws a C++ exception.  On x86_64 that enters the
-+   Windows exception dispatcher through RaiseException(), which calls every
-+   registered vectored exception handler.  If the handler was not removed,
-+   it points into the unloaded DLL and the child crashes with an access
-+   violation.  Otherwise the exception is caught and the child exits with
-+   status 0.
-+
-+   Usage: singlestep-unload [-cygwin cygwin1.dll]
-+   The parent forks a child process (by CreateProcess) so the parent can
-+   report a crash of the child as a test failure.  Exit status 0 is a pass,
-+   1 a failure, 2 a setup error.  */
-+
-+#include <windows.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+
-+typedef void (*init_fn) (void);
-+typedef void (*sighandler_t) (int);
-+typedef int (*signal_fn) (int, sighandler_t);
-+typedef int (*pthread_create_fn) (void **, const void *, void * (*) (void *),
-+				  void *);
-+typedef int (*pthread_join_fn) (void *, void **);
-+typedef int (*pthread_kill_fn) (void *, int);
-+
-+static volatile int delivered;
-+static volatile int target_ready;
-+
-+static void
-+usr1_handler (int sig)
-+{
-+  (void) sig;
-+  delivered = 1;
-+}
-+
-+static void *
-+target (void *arg)
-+{
-+  (void) arg;
-+  target_ready = 1;
-+  while (!delivered)
-+    ;				/* pure user code, no Cygwin calls */
-+  return NULL;
-+}
-+
-+extern "C" int mainCRTStartup ();
-+
-+/* cygwin_dll_init() sets up _cygtls at the top of the stack.  Reserve 32K
-+   in the entry point's frame so that cygtls lands in this padding and not
-+   in the frames of main() and its callees.  mainCRTStartup() exits the
-+   process, so we do not return through this frame.  */
-+extern "C" int __stdcall
-+singlestep_unload_CRTStartup ()
-+{
-+  volatile char padding[32768];
-+  padding[0] = 0;
-+  int ret = mainCRTStartup ();
-+  padding[sizeof padding - 1] = 0;
-+  return ret;
-+}
-+
-+static void __attribute__ ((noinline))
-+do_throw ()
-+{
-+  throw 1;
-+}
-+
-+static int
-+child (const char *dll)
-+{
-+  HMODULE h = LoadLibraryA (dll);
-+  if (!h)
-+    {
-+      fprintf (stderr, "LoadLibrary (%s) failed: %lu\n", dll,
-+	       (unsigned long) GetLastError ());
-+      return 2;
-+    }
-+
-+  init_fn dll_init = (init_fn) (void *) GetProcAddress (h, "cygwin_dll_init");
-+  if (!dll_init)
-+    {
-+      fprintf (stderr, "cannot find cygwin_dll_init\n");
-+      return 2;
-+    }
-+  dll_init ();
-+
-+  /* The signal thread is created by an APC queued on this thread during
-+     sigproc_init() and only starts when this thread does an alertable
-+     wait.  Give the queued APC a chance to run and the thread to start. */
-+  for (int i = 0; i < 100; i++)
-+    SleepEx (1, TRUE);
-+
-+  signal_fn sig_func = (signal_fn) (void *) GetProcAddress (h, "signal");
-+  pthread_create_fn pc =
-+    (pthread_create_fn) (void *) GetProcAddress (h, "pthread_create");
-+  pthread_join_fn pj =
-+    (pthread_join_fn) (void *) GetProcAddress (h, "pthread_join");
-+  pthread_kill_fn pk =
-+    (pthread_kill_fn) (void *) GetProcAddress (h, "pthread_kill");
-+  if (!sig_func || !pc || !pj || !pk)
-+    {
-+      fprintf (stderr, "missing cygwin exports\n");
-+      return 2;
-+    }
-+
-+  sig_func (30 /* Cygwin SIGUSR1 */, usr1_handler);
-+
-+  void *t = NULL;
-+  if (pc (&t, NULL, target, NULL) != 0)
-+    {
-+      fprintf (stderr, "pthread_create failed\n");
-+      return 2;
-+    }
-+  while (!target_ready)
-+    Sleep (1);
-+  Sleep (50);
-+
-+  if (pk (t, 30) != 0)
-+    {
-+      fprintf (stderr, "pthread_kill failed\n");
-+      return 2;
-+    }
-+
-+  ULONGLONG start = GetTickCount64 ();
-+  while (!delivered)
-+    {
-+      if (GetTickCount64 () - start > 5000)
-+	{
-+	  fprintf (stderr, "signal not delivered\n");
-+	  return 3;
-+	}
-+      Sleep (1);
-+    }
-+  pj (t, NULL);
-+
-+  Sleep (200); /* let cygwin threads park in kernel waits */
-+  if (!FreeLibrary (h))
-+    {
-+      fprintf (stderr, "FreeLibrary failed: %lu\n",
-+	       (unsigned long) GetLastError ());
-+      return 3;
-+    }
-+
-+  const char *base = strrchr (dll, '\\');
-+  if (!base)
-+    base = strrchr (dll, '/');
-+  base = base ? base + 1 : dll;
-+  if (GetModuleHandleA (base))
-+    {
-+      fprintf (stderr, "DLL still loaded after FreeLibrary\n");
-+      return 3;
-+    }
-+
-+  /* On x86_64 a C++ throw goes through RaiseException() and hence calls
-+     every registered vectored exception handler.  A handler left in the
-+     unmapped DLL crashes here. */
-+  try
-+    {
-+      do_throw ();
-+    }
-+  catch (int)
-+    {
-+    }
-+
-+  return 0;
-+}
-+
-+static int
-+parent (const char *self, const char *dll)
-+{
-+  char cmd[2 * MAX_PATH + 32];
-+  snprintf (cmd, sizeof cmd, "\"%s\" child \"%s\"", self, dll);
-+
-+  STARTUPINFOA si;
-+  PROCESS_INFORMATION pi;
-+  memset (&si, 0, sizeof si);
-+  si.cb = sizeof si;
-+  memset (&pi, 0, sizeof pi);
-+  if (!CreateProcessA (NULL, cmd, NULL, NULL, TRUE, 0, NULL, NULL, &si, &pi))
-+    {
-+      fprintf (stderr, "CreateProcess failed: %lu\n",
-+	       (unsigned long) GetLastError ());
-+      return 2;
-+    }
-+  CloseHandle (pi.hThread);
-+
-+  if (WaitForSingleObject (pi.hProcess, 30000) != WAIT_OBJECT_0)
-+    {
-+      TerminateProcess (pi.hProcess, 1);
-+      CloseHandle (pi.hProcess);
-+      fprintf (stderr, "child did not finish\n");
-+      return 1;
-+    }
-+  DWORD code = 1;
-+  GetExitCodeProcess (pi.hProcess, &code);
-+  CloseHandle (pi.hProcess);
-+
-+  if (code == 0)
-+    {
-+      printf ("PASS: dynamically loaded DLL unloaded cleanly after"
-+	      " signal delivery\n");
-+      return 0;
-+    }
-+  printf ("FAIL: child exit code 0x%lx\n", (unsigned long) code);
-+  return 1;
-+}
-+
-+int
-+main (int argc, char **argv)
-+{
-+  if (argc >= 3 && strcmp (argv[1], "child") == 0)
-+    return child (argv[2]);
-+
-+  char self[MAX_PATH];
-+  if (!GetModuleFileNameA (NULL, self, sizeof self))
-+    return 2;
-+
-+  if (argc == 3 && strcmp (argv[1], "-cygwin") == 0)
-+    return parent (self, argv[2]);
-+  if (argc != 1)
-+    {
-+      fprintf (stderr, "Usage: %s [-cygwin cygwin1.dll]\n", argv[0]);
-+      return 2;
-+    }
-+
-+  /* Default: cygwin1.dll found in the PATH first. */
-+  return parent (self, "cygwin1.dll");
-+}
-diff --git a/winsup/testsuite/winsup.api/singlestep-inflight.c b/winsup/testsuite/winsup.api/singlestep-inflight.c
-new file mode 100644
-index 000000000..c8ab8ca7f
---- /dev/null
-+++ b/winsup/testsuite/winsup.api/singlestep-inflight.c
-@@ -0,0 +1,148 @@
-+/* singlestep-inflight.c
-+
-+   This file is part of Cygwin.
-+
-+   This software is a copyrighted work licensed under the terms of the
-+   Cygwin license.  Please consult the file "CYGWIN_LICENSE" for
-+   details.
-+
-+   Test that a single step which is still in flight when interrupt_now()
-+   gives up waiting is handled by Cygwin's permanent vectored exception
-+   handler.  No Cygwin test hooks are needed; the test uses only Win32
-+   thread and exception APIs.
-+
-+   The child registers its own vectored exception handler ahead of Cygwin's
-+   (AddVectoredExceptionHandler (1, ...)).  On the first STATUS_SINGLE_STEP
-+   of the target thread that handler calls Sleep (100), well beyond the
-+   10 ms wait of _cygtls::interrupt_now(), and then returns
-+   EXCEPTION_CONTINUE_SEARCH.
-+
-+   Without a permanent handler, interrupt_now() times out, removes the
-+   temporary VEH it registered for the step, and returns.  When the sleeping
-+   handler returns, no handler is left for the single step, so the process
-+   dies with STATUS_SINGLE_STEP (0x80000004).  With the fix, Cygwin's
-+   handler stays registered and consumes the step after the sleeping handler
-+   returns; the process survives and the signal is delivered.
-+
-+   The scenario runs in a child process forked from the parent, so the
-+   parent reads the real wait status of the child.  Exit status 0 is a pass,
-+   1 a failure, 77 a skip when our VEH did not get to see the single step
-+   before Cygwin's handler ran (for a DLL whose handler is registered ahead
-+   of ours, the in-flight delay was not exercised).  */
-+
-+#define _WIN32_WINNT 0x0600
-+#include <windows.h>
-+#include <pthread.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/wait.h>
-+#include <time.h>
-+
-+static volatile LONG slept;
-+static volatile int target_ready;
-+static volatile int delivered;
-+
-+static void
-+usr1_handler (int sig)
-+{
-+  (void) sig;
-+  delivered = 1;
-+}
-+
-+static LONG CALLBACK
-+early_veh (EXCEPTION_POINTERS *ep)
-+{
-+  if (ep->ExceptionRecord->ExceptionCode == (DWORD) STATUS_SINGLE_STEP
-+      && InterlockedCompareExchange (&slept, 1, 0) == 0)
-+    Sleep (100);		/* delay Cygwin's VEH past the 10 ms wait */
-+  return EXCEPTION_CONTINUE_SEARCH;
-+}
-+
-+static void *
-+target (void *arg)
-+{
-+  (void) arg;
-+  while (!delivered)
-+    target_ready = 1;		/* pure user code, no Cygwin calls */
-+  return NULL;
-+}
-+
-+static int
-+child (void)
-+{
-+  struct sigaction sa;
-+
-+  memset (&sa, 0, sizeof sa);
-+  sa.sa_handler = usr1_handler;
-+  if (sigaction (SIGUSR1, &sa, NULL) < 0)
-+    return 2;
-+
-+  if (!AddVectoredExceptionHandler (1, early_veh))
-+    return 2;
-+
-+  pthread_t t;
-+  if (pthread_create (&t, NULL, target, NULL) != 0)
-+    return 2;
-+  while (!target_ready)
-+    usleep (1);
-+
-+  pthread_kill (t, SIGUSR1);
-+
-+  struct timespec tv0, tv1;
-+  clock_gettime (CLOCK_MONOTONIC, &tv0);
-+  while (!delivered)
-+    {
-+      clock_gettime (CLOCK_MONOTONIC, &tv1);
-+      double elapsed =
-+	(tv1.tv_sec - tv0.tv_sec) + (tv1.tv_nsec - tv0.tv_nsec) * 1e-9;
-+      if (elapsed > 3.0)
-+	return 3;
-+      usleep (1);
-+    }
-+  pthread_join (t, NULL);
-+  if (slept != 1)
-+    /* Our VEH did not get the single step before Cygwin's handler ran: the
-+       in-flight delay was not exercised on this DLL. */
-+    return 77;
-+  return 0;
-+}
-+
-+static int
-+parent (pid_t pid)
-+{
-+  int st;
-+  waitpid (pid, &st, 0);
-+  if (!WIFEXITED (st))
-+    {
-+      printf ("FAIL: child did not exit normally (status 0x%x)\n",
-+	      (unsigned) st);
-+      return 1;
-+    }
-+  int code = WEXITSTATUS (st);
-+  if (code == 0)
-+    {
-+      printf ("PASS: child survived the in-flight single step\n");
-+      return 0;
-+    }
-+  if (code == 77)
-+    {
-+      printf ("SKIP: our VEH was not ahead of Cygwin's single-step handling\n");
-+      return 77;
-+    }
-+  printf ("FAIL: child exit code %d\n", code);
-+  return 1;
-+}
-+
-+int
-+main (int argc, char **argv)
-+{
-+  (void) argc;
-+  (void) argv;
-+  pid_t pid = fork ();
-+  if (pid)
-+    return parent (pid);
-+  return child ();
-+}
-diff --git a/winsup/testsuite/winsup.api/singlestep-other-handler.c b/winsup/testsuite/winsup.api/singlestep-other-handler.c
-new file mode 100644
-index 000000000..8a3dfa3ae
---- /dev/null
-+++ b/winsup/testsuite/winsup.api/singlestep-other-handler.c
-@@ -0,0 +1,148 @@
-+/* singlestep-other-handler.c
-+
-+   This file is part of Cygwin.
-+
-+   This software is a copyrighted work licensed under the terms of the
-+   Cygwin license.  Please consult the file "CYGWIN_LICENSE" for
-+   details.
-+
-+   Test that a signal is still delivered to a thread that runs only its own
-+   code when another vectored exception handler registered ahead of Cygwin's
-+   consumes the single step of interrupt_now() and resumes the thread.
-+   No Cygwin test hooks are needed; the test uses only Win32 thread and
-+   exception APIs.
-+
-+   The child registers its own vectored exception handler ahead of Cygwin's
-+   (AddVectoredExceptionHandler (1, ...)).  On the first STATUS_SINGLE_STEP
-+   of the target thread that handler clears TF in the context and returns
-+   EXCEPTION_CONTINUE_EXECUTION, so Cygwin's exception handler never sees
-+   the step.  Windows calls the vectored continue handlers with the context
-+   about to be resumed; Cygwin's continue handler completes the delivery
-+   armed by interrupt_now().  The target keeps running in user code and
-+   must still receive the signal.
-+
-+   The scenario runs in a child process forked from the parent, so the
-+   parent reads the real wait status of the child.  Exit status 0 is a pass,
-+   1 a failure, 77 a skip when our handler did not consume a single step
-+   (the scenario was not exercised on this DLL).  */
-+
-+#define _WIN32_WINNT 0x0600
-+#include <windows.h>
-+#include <pthread.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/wait.h>
-+#include <time.h>
-+
-+static volatile LONG eaten;
-+static volatile int target_ready;
-+static volatile int delivered;
-+
-+static void
-+usr1_handler (int sig)
-+{
-+  (void) sig;
-+  delivered = 1;
-+}
-+
-+static LONG CALLBACK
-+early_veh (EXCEPTION_POINTERS *ep)
-+{
-+  if (ep->ExceptionRecord->ExceptionCode == (DWORD) STATUS_SINGLE_STEP
-+      && InterlockedCompareExchange (&eaten, 1, 0) == 0)
-+    {
-+      ep->ContextRecord->EFlags &= ~0x100;
-+      return EXCEPTION_CONTINUE_EXECUTION;
-+    }
-+  return EXCEPTION_CONTINUE_SEARCH;
-+}
-+
-+static void *
-+target (void *arg)
-+{
-+  (void) arg;
-+  while (!delivered)
-+    target_ready = 1;		/* pure user code, no Cygwin calls */
-+  return NULL;
-+}
-+
-+static int
-+child (void)
-+{
-+  struct sigaction sa;
-+
-+  memset (&sa, 0, sizeof sa);
-+  sa.sa_handler = usr1_handler;
-+  if (sigaction (SIGUSR1, &sa, NULL) < 0)
-+    return 2;
-+
-+  if (!AddVectoredExceptionHandler (1, early_veh))
-+    return 2;
-+
-+  pthread_t t;
-+  if (pthread_create (&t, NULL, target, NULL) != 0)
-+    return 2;
-+  while (!target_ready)
-+    usleep (1);
-+
-+  pthread_kill (t, SIGUSR1);
-+
-+  struct timespec tv0, tv1;
-+  clock_gettime (CLOCK_MONOTONIC, &tv0);
-+  while (!delivered)
-+    {
-+      clock_gettime (CLOCK_MONOTONIC, &tv1);
-+      double elapsed =
-+	(tv1.tv_sec - tv0.tv_sec) + (tv1.tv_nsec - tv0.tv_nsec) * 1e-9;
-+      if (elapsed > 3.0)
-+	return 3;
-+      usleep (1);
-+    }
-+  pthread_join (t, NULL);
-+  if (eaten != 1)
-+    /* Our VEH did not consume a single step: the scenario was not
-+       exercised on this DLL. */
-+    return 77;
-+  return 0;
-+}
-+
-+static int
-+parent (pid_t pid)
-+{
-+  int st;
-+  waitpid (pid, &st, 0);
-+  if (!WIFEXITED (st))
-+    {
-+      printf ("FAIL: child did not exit normally (status 0x%x)\n",
-+	      (unsigned) st);
-+      return 1;
-+    }
-+  int code = WEXITSTATUS (st);
-+  if (code == 0)
-+    {
-+      printf ("PASS: signal delivered after another handler consumed the"
-+	      " single step\n");
-+      return 0;
-+    }
-+  if (code == 77)
-+    {
-+      printf ("SKIP: our VEH did not consume the single step\n");
-+      return 77;
-+    }
-+  printf ("FAIL: child exit code %d\n", code);
-+  return 1;
-+}
-+
-+int
-+main (int argc, char **argv)
-+{
-+  (void) argc;
-+  (void) argv;
-+  pid_t pid = fork ();
-+  if (pid)
-+    return parent (pid);
-+  return child ();
-+}
-diff --git a/winsup/testsuite/winsup.api/singlestep-timeout.c b/winsup/testsuite/winsup.api/singlestep-timeout.c
-new file mode 100644
-index 000000000..fdd5f432b
---- /dev/null
-+++ b/winsup/testsuite/winsup.api/singlestep-timeout.c
-@@ -0,0 +1,208 @@
-+/* singlestep-timeout.c
-+
-+   This file is part of Cygwin.
-+
-+   This software is a copyrighted work licensed under the terms of the
-+   Cygwin license.  Please consult the file "CYGWIN_LICENSE" for
-+   details.
-+
-+   Test that a single step which is still in flight when interrupt_now()
-+   times out is still consumed with the fix.  No Cygwin test hooks are
-+   needed; the test uses only Win32 thread and exception APIs.
-+
-+   The child runs a target thread that spins in its own code and a sender
-+   thread which repeatedly sends it SIGUSR1, one signal at a time.  The
-+   main thread suspends the target in a loop until GetThreadContext()
-+   shows TF set, keeps the target suspended for 100 ms, well beyond the
-+   10 ms wait of _cygtls::interrupt_now(), and raises it to TIME_CRITICAL
-+   before resuming it.  The old code removes the temporary VEH it
-+   registered for the step when the wait times out; the target then
-+   executes the pending single step with TF still set and no handler, and
-+   dies with STATUS_SINGLE_STEP (0x80000004).  With the fix, the permanent
-+   VEH is still registered and consumes the step, and the signal is
-+   delivered.
-+
-+   The scenario runs in a child process forked from the parent, so the
-+   parent reads the real wait status of the child.  Exit status 0 is a
-+   pass, 1 a failure, 77 a skip when the target could not be caught
-+   suspended with TF set (the scenario was not exercised on this DLL).  */
-+
-+#define _WIN32_WINNT 0x0600
-+#include <windows.h>
-+#include <pthread.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/wait.h>
-+#include <time.h>
-+
-+static volatile DWORD target_tid;
-+static volatile int target_ready;
-+static volatile int target_stop;
-+static volatile int send_stop;
-+static volatile int sent;
-+static volatile int delivered;
-+static pthread_t target_thread;
-+static HANDLE target_handle;
-+
-+static void
-+usr1_handler (int sig)
-+{
-+  (void) sig;
-+  /* The target was raised to TIME_CRITICAL before it was resumed, so give
-+     the CPU back to the other threads once the handler ran. */
-+  SetThreadPriority (GetCurrentThread (), THREAD_PRIORITY_NORMAL);
-+  delivered++;
-+}
-+
-+static void *
-+target (void *arg)
-+{
-+  (void) arg;
-+  target_tid = GetCurrentThreadId ();
-+  target_ready = 1;
-+  while (!target_stop)
-+    ;				/* pure user code, no Cygwin calls */
-+  return NULL;
-+}
-+
-+static void *
-+sender (void *arg)
-+{
-+  (void) arg;
-+  while (!send_stop)
-+    {
-+      int s = sent + 1;
-+      sent = s;
-+      pthread_kill (target_thread, SIGUSR1);
-+      while (!send_stop && delivered < s)
-+	;			/* wait until this signal was handled */
-+    }
-+  return NULL;
-+}
-+
-+static int
-+child (void)
-+{
-+  struct sigaction sa;
-+
-+  /* Pin the child to one CPU so that, once the target is resumed at
-+     TIME_CRITICAL, it executes the pending single step before the signal
-+     thread gets a chance to suspend it again and register a fresh VEH. */
-+  DWORD_PTR process_mask, system_mask;
-+  if (GetProcessAffinityMask (GetCurrentProcess (), &process_mask,
-+			      &system_mask)
-+      && process_mask)
-+    SetProcessAffinityMask (GetCurrentProcess (),
-+			    process_mask & (0 - process_mask));
-+
-+  memset (&sa, 0, sizeof sa);
-+  sa.sa_handler = usr1_handler;
-+  if (sigaction (SIGUSR1, &sa, NULL) < 0)
-+    return 2;
-+
-+  if (pthread_create (&target_thread, NULL, target, NULL) != 0)
-+    return 2;
-+  while (!target_ready)
-+    usleep (1);
-+
-+  target_handle = OpenThread (THREAD_SUSPEND_RESUME | THREAD_GET_CONTEXT
-+			      | THREAD_SET_CONTEXT | THREAD_SET_INFORMATION
-+			      | THREAD_QUERY_INFORMATION,
-+			      FALSE, target_tid);
-+  if (!target_handle)
-+    return 2;
-+
-+  pthread_t sender_thread;
-+  if (pthread_create (&sender_thread, NULL, sender, NULL) != 0)
-+    return 2;
-+
-+  /* Catch the target suspended with TF set by interrupt_now() and keep it
-+     suspended for well over the 10 ms wait.  Loop until caught (or give up). */
-+  int caught = 0;
-+  ULONGLONG t0 = GetTickCount64 ();
-+  while (GetTickCount64 () - t0 < 5000)
-+    {
-+      if (SuspendThread (target_handle) == (DWORD) -1)
-+	continue;
-+      CONTEXT c;
-+      memset (&c, 0, sizeof c);
-+      c.ContextFlags = CONTEXT_CONTROL | CONTEXT_INTEGER;
-+      if (GetThreadContext (target_handle, &c) && (c.EFlags & 0x100))
-+	{
-+	  caught = 1;
-+	  break;		/* keep our suspension */
-+	}
-+      ResumeThread (target_handle);
-+    }
-+
-+  send_stop = 1;
-+  pthread_join (sender_thread, NULL);
-+
-+  if (!caught)
-+    {
-+      target_stop = 1;
-+      ResumeThread (target_handle);
-+      pthread_join (target_thread, NULL);
-+      return 77;
-+    }
-+
-+  /* Let the signal thread's timeout path (if any) run to completion. */
-+  Sleep (100);
-+
-+  /* Make sure the target runs immediately on release, without giving the
-+     signal thread a chance to suspend it and set up a fresh VEH first. */
-+  SetThreadPriority (target_handle, THREAD_PRIORITY_TIME_CRITICAL);
-+
-+  int before = delivered;
-+  /* Release the target: it resumes with TF set and no VEH on a buggy DLL. */
-+  ResumeThread (target_handle);
-+
-+  ULONGLONG t1 = GetTickCount64 ();
-+  while (delivered == before && GetTickCount64 () - t1 < 3000)
-+    Sleep (1);
-+
-+  int ok = delivered > before;
-+  target_stop = 1;
-+  pthread_join (target_thread, NULL);
-+  return ok ? 0 : 3;
-+}
-+
-+static int
-+parent (pid_t pid)
-+{
-+  int st;
-+  waitpid (pid, &st, 0);
-+  if (!WIFEXITED (st))
-+    {
-+      printf ("FAIL: child did not exit normally (status 0x%x)\n",
-+	      (unsigned) st);
-+      return 1;
-+    }
-+  int code = WEXITSTATUS (st);
-+  if (code == 0)
-+    {
-+      printf ("PASS: signal delivered after delayed single step\n");
-+      return 0;
-+    }
-+  if (code == 77)
-+    {
-+      printf ("SKIP: could not catch target suspended with TF set\n");
-+      return 77;
-+    }
-+  printf ("FAIL: child exit code %d\n", code);
-+  return 1;
-+}
-+
-+int
-+main (int argc, char **argv)
-+{
-+  (void) argc;
-+  (void) argv;
-+  pid_t pid = fork ();
-+  if (pid)
-+    return parent (pid);
-+  return child ();
-+}
+Just a note: patches normally go to master first. This one applies to
+current master too (only a 1-line offset in Makefile.am), so retargeting
+should be trivial.
+
+>     The regression test covers fresh blocking and nonblocking receives,
+>     accepted sockets, and a child completing connect() before the parent
+>     receives. Windows and Fedora CI passed for the existing commit:
+>     https://github.com/dscho/cygwin/actions/runs/43392088435
+>     
+>     I also compared an exact Cygwin 3.6.12 build with a patched prototype.
+>     After the child's connect() on an inherited socket returned EINPROGRESS,
+>     the parent's recv(MSG_DONTWAIT) returned EAGAIN on both builds. Windows'
+>     TCP table showed the same connection in SYN_SENT immediately before and
+>     after the receive; accepting it and transferring a byte then succeeded.
+>     These local runs used the prototype DLL, not the exact candidate binary.
+>     
+>     There is a compatibility change when the parent calls blocking recv()
+>     before the child starts connecting: the old runtime waits for the later
+>     connection, while the patched runtime returns ENOTCONN immediately.
+>     Retrying after the child connects succeeds.
+
+FWIW I measured that ordering on Linux as well: the parent's blocking
+recv() returns ENOTCONN immediately there too. So the new behaviour matches
+Linux and is probably better described as an improvement rather than a
+compatibility regression; might be worth saying so explicitly.
+
+> Published-As: https://github.com/cygwingitgadget/cygwin/releases/tag/pr-18%2Fdscho%2Frecv-blocking-vs-non-blocking-v1
+> Fetch-It-Via: git fetch https://github.com/cygwingitgadget/cygwin pr-18/dscho/recv-blocking-vs-non-blocking-v1
+> Pull-Request: https://github.com/cygwingitgadget/cygwin/pull/18
+> 
+>  winsup/cygwin/fhandler/socket_inet.cc         |  15 +-
+>  winsup/cygwin/local_includes/fhandler.h       |   1 +
+>  winsup/testsuite/Makefile.am                  |   1 +
+>  .../testsuite/winsup.api/recv-unconnected.c   | 140 ++++++++++++++++++
+>  4 files changed, 156 insertions(+), 1 deletion(-)
+>  create mode 100644 winsup/testsuite/winsup.api/recv-unconnected.c
+> 
+> diff --git a/winsup/cygwin/fhandler/socket_inet.cc b/winsup/cygwin/fhandler/socket_inet.cc
+> index 5ed0cb0ec..1ca847bf6 100644
+> --- a/winsup/cygwin/fhandler/socket_inet.cc
+> +++ b/winsup/cygwin/fhandler/socket_inet.cc
+> @@ -791,7 +791,11 @@ fhandler_socket_inet::connect (const struct sockaddr *name, int namelen)
+>       Set connect_state before calling connect, otherwise a race condition with
+>       an already running select or poll might occur. */
+>    if (connect_state () == unconnected || connect_state () == connect_failed)
+> -    connect_state (connect_pending);
+> +    {
+> +      if (get_socket_type () == SOCK_STREAM)
+> +	InterlockedExchange (&wsock_events->connect_attempted, 1);
+> +      connect_state (connect_pending);
+> +    }
+
+Because the flag is set before ::connect() runs, a socket whose connect()
+failed (e.g. ECONNREFUSED) still has connect_attempted == 1. A blocking
+recv() on it then keeps hanging (EAGAIN with MSG_DONTWAIT) as before, while
+Linux returns ENOTCONN. Would it make sense to also record the failure
+(e.g. a value 2), or to reject when connect_state() == connect_failed? The
+shared flag should keep that safe for the parent/child ordering.
+
+>    int res = ::connect (get_socket (), (struct sockaddr *) &sst, namelen);
+>    if (!res)
+> @@ -910,6 +914,7 @@ fhandler_socket_inet::accept4 (struct sockaddr *peer, int *len, int flags)
+>  	      /* No locking necessary at this point. */
+>  	      sock->wsock_events->events = wsock_events->events | FD_WRITE;
+>  	      sock->wsock_events->owner = wsock_events->owner;
+> +	      InterlockedExchange (&sock->wsock_events->connect_attempted, 1);
+>  	      sock->connect_state (connected);
+>  	      fd = sock;
+>  	      if (fd <= 2)
+> @@ -1090,6 +1095,14 @@ fhandler_socket_inet::recv_internal (LPWSAMSG wsamsg, bool use_recvmsg)
+>    static NO_COPY LPFN_WSARECVMSG WSARecvMsg;
+>    bool read_oob = false;
+>  
+> +  if (get_socket_type () == SOCK_STREAM
+> +      && !InterlockedCompareExchange (&wsock_events->connect_attempted, 0, 0))
+> +    {
+> +      WSASetLastError (WSAENOTCONN);
+> +      set_winsock_errno ();
+> +      return SOCKET_ERROR;
+> +    }
+> +
+
+This catches callers that actually call recv(). One related case is
+select()/poll(): on Linux poll(POLLIN) on a fresh TCP socket returns POLLHUP
+immediately (select reports it readable and writable), whereas on Cygwin/
+this patch it never becomes readable, so an event-driven app that waits for
+readability before calling recv() will still wait forever. Probably a
+separate follow-up, but worth keeping on the radar for the "hangs forever"
+report.
+
+>    /* CV 2014-10-26: Do not check for the connect_state at this point.  In
+>       certain scenarios there's no way to check the connect state reliably.
+>       Example (hexchat): Parent process creates socket, forks, child process
+> diff --git a/winsup/cygwin/local_includes/fhandler.h b/winsup/cygwin/local_includes/fhandler.h
+> index b7341f277..57fb1f9a8 100644
+> --- a/winsup/cygwin/local_includes/fhandler.h
+> +++ b/winsup/cygwin/local_includes/fhandler.h
+> @@ -546,6 +546,7 @@ struct wsa_event
+>    long events;
+>    int  connect_errorcode;
+>    pid_t owner;
+> +  LONG connect_attempted;
+>  };
+>  
+>  class fhandler_socket: public fhandler_base
+> diff --git a/winsup/testsuite/Makefile.am b/winsup/testsuite/Makefile.am
+> index 65320a8aa..39736f2ce 100644
+> --- a/winsup/testsuite/Makefile.am
+> +++ b/winsup/testsuite/Makefile.am
+> @@ -43,6 +43,7 @@ check_PROGRAMS = \
+>  	winsup.api/mmaptest04 \
+>  	winsup.api/msgtest \
+>  	winsup.api/nullgetcwd \
+> +	winsup.api/recv-unconnected \
+>  	winsup.api/resethand \
+>  	winsup.api/semtest \
+>  	winsup.api/shmtest \
+> diff --git a/winsup/testsuite/winsup.api/recv-unconnected.c b/winsup/testsuite/winsup.api/recv-unconnected.c
+> new file mode 100644
+> index 000000000..fa82362c2
+> --- /dev/null
+> +++ b/winsup/testsuite/winsup.api/recv-unconnected.c
+> @@ -0,0 +1,140 @@
+> +#include <errno.h>
+> +#include <fcntl.h>
+> +#include <netinet/in.h>
+> +#include <stdio.h>
+> +#include <stdlib.h>
+> +#include <string.h>
+> +#include <sys/socket.h>
+> +#include <sys/wait.h>
+> +#include <unistd.h>
+> +
+> +static void
+> +fail (const char *what)
+> +{
+> +  perror (what);
+> +  exit (EXIT_FAILURE);
+> +}
+> +
+> +static void
+> +check_unconnected_recv (int nonblocking)
+> +{
+> +  int fd = socket (AF_INET, SOCK_STREAM, 0);
+> +  if (fd < 0)
+> +    fail ("socket");
+> +
+> +  if (nonblocking)
+> +    {
+> +      int flags = fcntl (fd, F_GETFL);
+> +      if (flags < 0 || fcntl (fd, F_SETFL, flags | O_NONBLOCK) < 0)
+> +	fail ("fcntl(O_NONBLOCK)");
+> +    }
+> +
+> +  char byte;
+> +  /* Keep a broken blocking receive from hanging the test. */
+> +  alarm (3);
+> +  errno = 0;
+> +  ssize_t result = recv (fd, &byte, sizeof byte, 0);
+> +  int error = errno;
+> +  alarm (0);
+> +  if (result != -1 || error != ENOTCONN)
+> +    {
+> +      fprintf (stderr, "recv(%s): result=%ld errno=%d, expected ENOTCONN\n",
+> +	       nonblocking ? "nonblocking" : "blocking", (long) result, error);
+> +      exit (EXIT_FAILURE);
+> +    }
+> +
+> +  if (close (fd) < 0)
+> +    fail ("close");
+> +}
+> +
+> +static int
+> +create_listener (struct sockaddr_in *address)
+> +{
+> +  int fd = socket (AF_INET, SOCK_STREAM, 0);
+> +  if (fd < 0)
+> +    fail ("socket(listener)");
+> +
+> +  memset (address, 0, sizeof *address);
+> +  address->sin_family = AF_INET;
+> +  address->sin_addr.s_addr = htonl (INADDR_LOOPBACK);
+> +  if (bind (fd, (struct sockaddr *) address, sizeof *address) < 0)
+> +    fail ("bind");
+> +  if (listen (fd, 1) < 0)
+> +    fail ("listen");
+> +
+> +  socklen_t address_len = sizeof *address;
+> +  if (getsockname (fd, (struct sockaddr *) address, &address_len) < 0)
+> +    fail ("getsockname");
+> +  return fd;
+> +}
+> +
+> +static void
+> +check_forked_connection (void)
+> +{
+> +  struct sockaddr_in address;
+> +  int listener = create_listener (&address);
+> +  /* Create before fork so the child's connect is visible to the parent. */
+> +  int client = socket (AF_INET, SOCK_STREAM, 0);
+> +  if (client < 0)
+> +    fail ("socket(client)");
+> +
+> +  alarm (10);
+> +  pid_t child = fork ();
+> +  if (child < 0)
+> +    fail ("fork");
+> +  if (!child)
+> +    {
+> +      close (listener);
+> +      if (connect (client, (struct sockaddr *) &address, sizeof address) < 0)
+> +	_exit (EXIT_FAILURE);
+> +      _exit (EXIT_SUCCESS);
+> +    }
+> +
+> +  int peer = accept (listener, NULL, NULL);
+> +  if (peer < 0)
+> +    fail ("accept");
+> +
+> +  int status;
+> +  if (waitpid (child, &status, 0) < 0)
+> +    fail ("waitpid");
+> +  if (!WIFEXITED (status) || WEXITSTATUS (status) != EXIT_SUCCESS)
+> +    {
+> +      fprintf (stderr, "child connect failed\n");
+> +      exit (EXIT_FAILURE);
+> +    }
+> +
+> +  if (send (peer, "x", 1, 0) != 1)
+> +    fail ("send(to inherited socket)");
+> +  char byte;
+> +  ssize_t result = recv (client, &byte, sizeof byte, 0);
+> +  if (result != 1 || byte != 'x')
+> +    {
+> +      fprintf (stderr, "recv(after child connect): result=%ld errno=%d\n",
+> +	       (long) result, errno);
+> +      exit (EXIT_FAILURE);
+> +    }
+> +
+> +  /* Exercise recv() on the socket returned by accept(), too. */
+> +  if (send (client, "y", 1, 0) != 1)
+> +    fail ("send(to accepted socket)");
+> +  result = recv (peer, &byte, sizeof byte, 0);
+> +  if (result != 1 || byte != 'y')
+> +    {
+> +      fprintf (stderr, "recv(accepted socket): result=%ld errno=%d\n",
+> +	       (long) result, errno);
+> +      exit (EXIT_FAILURE);
+> +    }
+> +  alarm (0);
+> +
+> +  if (close (peer) < 0 || close (client) < 0 || close (listener) < 0)
+> +    fail ("close");
+> +}
+> +
+> +int
+> +main (void)
+> +{
+> +  check_unconnected_recv (0);
+> +  check_unconnected_recv (1);
+> +  check_forked_connection ();
+> +  return 0;
+> +}
+
+The test does its job: it fails on the unpatched DLL (SIGALRM at the first
+check) and passes on Linux. Would it make sense to also cover a listening
+socket and check that unconnected UDP is still unaffected (blocks / EAGAIN)?
+An explicit test for the parent blocking recv() before the child connects
+would also document the compatibility note.
+
+> base-commit: ed54dcfd953ac0798802d3ef9deec5ff11edb47b
+> -- 
+> cygwingitgadget
+
+
 -- 
-2.51.0
-
+Takashi Yano <takashi.yano@nifty.ne.jp>
