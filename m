@@ -1,387 +1,278 @@
-Return-Path: <SRS0=k3Hz=KF=nifty.ne.jp=takashi.yano@sourceware.org>
-Received: from mta-snd-e07.mail.nifty.com (mta-snd-e07.mail.nifty.com [IPv6:2001:268:fa04:731:6a:99:e2:27])
-	by sourceware.org (Postfix) with ESMTPS id A554C4BA5433
-	for <cygwin-patches@cygwin.com>; Fri, 18 Dec 2026 09:31:47 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org A554C4BA5433
-Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=nifty.ne.jp
-Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=nifty.ne.jp
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org A554C4BA5433
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=2001:268:fa04:731:6a:99:e2:27
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797586309; cv=none;
-	b=dMhOrR/yZ2Pa2jna9vaNvuhpd/jvN2DiY8ev5ndTF8ji8Xml9SaxQO3kLbW031kWYyq1wWCkHo+sKvGwg72JEr62RDCndx0Q2e3byidmDIy/ZqFggAnJ0YCWx8/tBohNXRxNB3+Y64hbXd36NM+7Od4Iq/oiwrT7a0TTTFp+fDU=
+Return-Path: <SRS0=daNV=KJ=gmx.de=Johannes.Schindelin@sourceware.org>
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
+	by sourceware.org (Postfix) with ESMTPS id D2EDA4BA2E04
+	for <cygwin-patches@cygwin.com>; Tue, 22 Dec 2026 19:27:24 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org D2EDA4BA2E04
+Authentication-Results: sourceware.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=gmx.de
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org D2EDA4BA2E04
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=212.227.15.18
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797967645; cv=none;
+	b=kCS7hgOjGegen8Q+dhsMFoHyF0yldGolLQxEpHeeafPRscfw24aq/W2PE1YoocI2nhDKwrNZQxToiNSQuQH61/tHDDNaX4dBmi1ozg9W16utBMBKNTBxylBfpoPUZtqyHz2fx/j6AkkODi/FOlIhi6fjDXHoibXoIGBspef7TAw=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1797586309; c=relaxed/simple;
-	bh=LOyCU6q2E0m888SEG++AeH9ys5otpnyN0g4rUKBHO3k=;
-	h=Date:From:To:Subject:Message-Id:Mime-Version:DKIM-Signature; b=KtWLje+uFdWTkZbYF+uGtMbiYYq1G+6twMT3t/8rCiHx4QNnmQGMptr/w7NfjjH4YXSHDY3XZJnBOJmo+5YRPA2BeLdtP3A0VCuQ1MyE/dmFtaQAg2nCleOhSOUBzfmxAOJCiElvHabdySe5niiQDJlXpcUk3S0JhBwWHbrzD6c=
-ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=INaXWsdT
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org A554C4BA5433
+	t=1797967645; c=relaxed/simple;
+	bh=boE9CVY2Fv8WpfilvaiT16aa9k5I+QjzXzSVqCxCmD0=;
+	h=DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version; b=Xit8mxuSsHWXqToJhaMUg1Dt+OelcYbnvtDzanV3wwFuSdc3FZVKdyE1I1LjItWBgp5T78prf0pYauTaSbeETGoIvRg5C7SgoLJgLxRVY8vLE4fz3etrpDmynCtVBKwexj1Cl7NxMUc77YhEOUAicYj4Wsyc2BwUzmdYatLf7Y8=
+ARC-Authentication-Results: i=1; sourceware.org; dkim=pass (2048-bit key, secure) header.d=gmx.de header.i=johannes.schindelin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=FAKDL3Sh
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org D2EDA4BA2E04
 Authentication-Results: sourceware.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nifty.ne.jp header.i=@nifty.ne.jp header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=INaXWsdT
-Received: from HP-Z230 by mta-snd-e07.mail.nifty.com with ESMTP
-          id <20261218093143613.HTMA.17441.HP-Z230@nifty.com>
-          for <cygwin-patches@cygwin.com>; Fri, 18 Dec 2026 18:31:43 +0900
-Date: Fri, 18 Dec 2026 18:31:42 +0900
-From: Takashi Yano <takashi.yano@nifty.ne.jp>
-To: cygwin-patches@cygwin.com
-Subject: Re: [PATCH/RFC] Cygwin: sockets: return ENOTCONN for fresh INET
- streams
-Message-Id: <20261218183142.072e341a562b087a45e84d8e@nifty.ne.jp>
-In-Reply-To: <pull.18.cygwin.1795881852239.gitgitgadget@gmail.com>
-References: <pull.18.cygwin.1795881852239.gitgitgadget@gmail.com>
-X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.30; i686-pc-mingw32)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.ne.jp; s=default-1th84yt82rvi; t=1797586303;
- bh=WmXfSiRwfahPm9voMtsbdtFg99NnAfyORDhvCydGQNI=;
- h=Date:From:To:Subject:In-Reply-To;
- b=INaXWsdT8Z1HQy+bKP8Q5gtj57hLp+5pOCudmB4ijUstWRDUOz9dl0tlW303gF4Cde34JWzu
- rV+ib0eJcJPrcEtPeWJma3cgF79kMGNWlvMB+3OHVXUlZMKs/PlqdUd0grf9N67+nGJB1xMBCa
- 8LBa/OrKp1H7tDBKEPteFHofeyZ8i2tdOme1mfdjOCPrX3H4mJI8Fia2mheCdiaG5qCTICjX+4
- tphqqkFQZkw+7yTN0YVtbjeisbIO9VlnZaVebEk0g7VqAgGBV2adFFeX0bma6noFyV0vP1VUxA
- bQEpxaOYtqEvmKhFhSIvxURRT4VmCwzwSbvhTo9RFzzq1kxg==
-X-Spam-Status: No, score=-11.1 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS,TXREP,T_FILL_THIS_FORM_SHORT shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+	dkim=pass (2048-bit key, secure) header.d=gmx.de header.i=johannes.schindelin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=FAKDL3Sh
+DKIM2-Signature:  i=1; m=1; t=1797967643;
+ mf=PEpvaGFubmVzLlNjaGluZGVsaW5AZ214LmRlPg==;
+ rt=PGN5Z3dpbi1wYXRjaGVzQGN5Z3dpbi5jb20+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:WD2kBEIoORS8pUBL9Djbxq/BYOZe
+   AQn0NuKFmJno6CvZR/SbDnHqikrpk5pFLhrBfcmOzrrLWAEzaJvFDlMhM2xjP8aldTb4cnaO+4u
+   QwzXBzjKWu4gyfn6k0EUkCCpqBiIf8zwZ6Lq1TEu1MUTE+gkRB6e13GqiJ2WM9mMjAx8LJTtTmX
+   Q1fNkyUltPGWyFp0wdt/aVb/XbAqdq6Jyj9V+y0l40cdVDYV1YAk8MjmfqIiyjDp2gDrVLYhirQ
+   ysML5JzQUzxnv07jnRSdMzTRlfeeHr8BAdwK3iYixG7GWR0f5S6tHOwu6k3hn8fPWwlqLRi33Th
+   JdWuKyODF9iKKw==;
+Message-Instance:  m=1;
+ h=sha256:
+   jAP7C7xCNNVAXcGDbpF4Tz/1FUSt0EZl3NPKIZMvPZ0=:
+   boE9CVY2Fv8WpfilvaiT16aa9k5I+QjzXzSVqCxCmD0=,
+  sha512:
+   Tz0ePmONXkGQhlMR4Ab3VvxwyUPu7OoJWhgKe1NMctaXS1ntZJLqHL11fU3i+N/ed+AXCpr1gte0Jyr8wFlMBQ==:
+   KL4QMKrBSiiDzvVcQcj4+5NPFI2pwCeaubqLDlG8a1ga7Qx9t89JAnRXEUU8XaGeG2CeKnI7xdez7Ccm1aBEjA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1797967643; x=1798572443;
+	i=johannes.schindelin@gmx.de;
+	bh=boE9CVY2Fv8WpfilvaiT16aa9k5I+QjzXzSVqCxCmD0=;
+	h=X-UI-Sender-Class:Date:From:To:cc:Subject:In-Reply-To:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=FAKDL3Shg66d/PcpUy/FVg+7JKwpeS37ahV52Y7ci39f8o8+lHP9uQzITP9JTxKN
+	 lH+9b09bEboLWgkaJ61DWn5AGG0/5wkJKFs3OB1zdUI64F6WQ342D1MES9XnIjkJL
+	 Tn0wyZGpxyu6r6b7psuVDgG+BBJ5Bf6AiVNqHg+iMA3sRiVVJHmIB4QJj+d1fk/4E
+	 VVb1+9/T7W7IgBTVtIrJQ8go0Alnwxi3OmU1eNapDIUwt3hOP+PmjeZchBGYll2hU
+	 SO8Pn2S8KxFFv6U/mA8RZkxegURWgnJ1VhZWR7XqATccYpXN/uzNzz08QRNf+nwCs
+	 WdeLL5hOqKqw4fimIA==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MXp5a-1xs9p91tuO-00QBxt; Tue, 22
+ Dec 2026 20:27:23 +0100
+Date: Tue, 22 Dec 2026 20:27:21 +0100 (CET)
+From: Johannes Schindelin <Johannes.Schindelin@gmx.de>
+To: Federico Elia <federico.elia.majo@gmail.com>
+cc: takashi.yano@nifty.ne.jp, cygwin-patches@cygwin.com
+Subject: Re: [PATCH 1/2] Cygwin: signal: Deliver non-incyg signals from a
+ permanent VEH on x86_64
+In-Reply-To: <nh-112f4c51-013c-43df-9587-395a3bf87703@google.com>
+Message-ID: <9e7a0bc0-b62c-eaea-965a-d6d83e330775@gmx.de>
+References: <nh-112f4c51-013c-43df-9587-395a3bf87703@google.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Provags-ID: V03:K1:J3h/2YpBBrOoqmj/p1DsUqWIHAGVg3tO4nQTkpkJtl+SLrT+qa1
+ VK4bcFL3n4Vc+R5Iprujh/Y4IpGsJvPSstIAaJWv86nBxdMTBYQUOnKSBnwv+GMNpQyq257
+ MaIv04BYs4MkH6YqZwHsIV0cY+iptIUM9I6QUFi5gKf61bbHJE1mhh/3lAtCcsiJWKoe0HX
+ /2Sv18GoLgbQvUgg665hg==
+UI-OutboundReport: notjunk:1;M01:P0:nD+KOWk0ycc=;DCAfattpS5LouKd9P4cRP5j5x7t
+ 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
+ UUARqnUvUkKHZav
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-3.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FROM,KAM_GOOGLE_REDIR,MALFORMED_FREEMAIL,RCVD_IN_MSPIKE_H5,RCVD_IN_MSPIKE_WL,SPF_HELO_NONE,SPF_PASS,TXREP shortcircuit=no autolearn=no autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <cygwin-patches.cygwin.com>
 
-Hi Johannes,
+Hi,
 
-Thanks for the PATCH/RFC. I've reviewed the PATCH/RFC with the help of AI.
+I do not see this email at
+https://inbox.sourceware.org/cygwin-patches/20261217134902.147-2-takashi.y=
+ano@nifty.ne.jp/#r,
+therefore I reply with the fully-quoted response by Federico.
 
-I reproduced the problem on a current cygwin git head and compared against
-Linux; overall the patch looks good to me.
+Ciao,
+Johannes
 
-On the unpatched DLL, recv()/read()/recvfrom() on a fresh TCP socket block in
-blocking mode and return EAGAIN with MSG_DONTWAIT/O_NONBLOCK. The same
-happens on a listening socket and after a refused connect(). On Linux
-(Debian, WSL2, kernel 6.18.58) all of these return ENOTCONN. Unconnected UDP
-(blocks / EAGAIN) and a non-blocking connect() in progress (EAGAIN) behave
-the same on both.
+On Mon, 21 Dec 2026, Federico Elia wrote:
 
-Code review notes:
-- wsa_events really is shared (.cygwin_dll_common has IMAGE_SCN_MEM_SHARED),
-  and search_wsa_event_slot() zeroes the slot on reuse, so connect_attempted
-  cannot leak from a previous socket.
-- Setting the flag before ::connect() and in accept4() covers the stream
-  socket lifetime; the receive paths (read/readv, recvfrom, recvmsg) all go
-  through recv_internal().
-- A one-way "attempted" flag avoids the false ENOTCONN of the old
-  connect_state check. Also, on the wsock path connect_state is a per-process
-  bitfield (the shared one is AF_UNIX-only), so relying on it would indeed be
-  wrong.
-- recv-unconnected.c fails on the unpatched runtime (SIGALRM at the first
-  check) and passes on Linux.
-- The patch applies cleanly to both cygwin-3_6-branch and master (only a
-  1-line offset in Makefile.am on master).
-
-A few non-blocking comments are inline below. I did not build a patched
-cygwin1.dll, so this is code review plus runtime comparison against the
-unpatched DLL and Linux.
-
-
-On Sat, 28 Nov 2026 16:04:12 +0000
-"Johannes Schindelin wrote:
-> From: Johannes Schindelin <johannes.schindelin@gmx.de>
-> 
-> Calling recv() on a fresh TCP socket blocks indefinitely, or returns
-> EAGAIN in nonblocking mode, instead of ENOTCONN. The receive path waits
-> for socket events before calling WSARecv(), but a fresh socket produces
-> neither FD_READ nor FD_CLOSE.
-> 
-> Record whether a connection has been attempted in shared socket state,
-> and return ENOTCONN only while that flag is clear. Accepted sockets are
-> marked as well. A child can connect an inherited socket without updating
-> the parent's local connect_state, so checking that state would bring
-> back the HexChat problem fixed by:
-> https://github.com/Cygwin/cygwin/commit/b701da7f14e2
-> 
-> Addresses: https://github.com/msys2/msys2-runtime/issues/400
-> Assisted-by: GPT-6 Luna
-> Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
-> ---
->     Cygwin: return ENOTCONN for fresh TCP sockets
->     
->     Calling recv() on a fresh TCP socket blocks indefinitely, or returns
->     EAGAIN in nonblocking mode, instead of ENOTCONN, as reported in
->     https://github.com/msys2/msys2-runtime/issues/400. This patch tracks
->     connection attempts in shared socket state so it can reject a receive
->     before any connection attempt without rejecting a socket that a forked
->     child has started connecting. It is based on cygwin-3_6-branch.
-
-Just a note: patches normally go to master first. This one applies to
-current master too (only a 1-line offset in Makefile.am), so retargeting
-should be trivial.
-
->     The regression test covers fresh blocking and nonblocking receives,
->     accepted sockets, and a child completing connect() before the parent
->     receives. Windows and Fedora CI passed for the existing commit:
->     https://github.com/dscho/cygwin/actions/runs/43392088435
->     
->     I also compared an exact Cygwin 3.6.12 build with a patched prototype.
->     After the child's connect() on an inherited socket returned EINPROGRESS,
->     the parent's recv(MSG_DONTWAIT) returned EAGAIN on both builds. Windows'
->     TCP table showed the same connection in SYN_SENT immediately before and
->     after the receive; accepting it and transferring a byte then succeeded.
->     These local runs used the prototype DLL, not the exact candidate binary.
->     
->     There is a compatibility change when the parent calls blocking recv()
->     before the child starts connecting: the old runtime waits for the later
->     connection, while the patched runtime returns ENOTCONN immediately.
->     Retrying after the child connects succeeds.
-
-FWIW I measured that ordering on Linux as well: the parent's blocking
-recv() returns ENOTCONN immediately there too. So the new behaviour matches
-Linux and is probably better described as an improvement rather than a
-compatibility regression; might be worth saying so explicitly.
-
-> Published-As: https://github.com/cygwingitgadget/cygwin/releases/tag/pr-18%2Fdscho%2Frecv-blocking-vs-non-blocking-v1
-> Fetch-It-Via: git fetch https://github.com/cygwingitgadget/cygwin pr-18/dscho/recv-blocking-vs-non-blocking-v1
-> Pull-Request: https://github.com/cygwingitgadget/cygwin/pull/18
-> 
->  winsup/cygwin/fhandler/socket_inet.cc         |  15 +-
->  winsup/cygwin/local_includes/fhandler.h       |   1 +
->  winsup/testsuite/Makefile.am                  |   1 +
->  .../testsuite/winsup.api/recv-unconnected.c   | 140 ++++++++++++++++++
->  4 files changed, 156 insertions(+), 1 deletion(-)
->  create mode 100644 winsup/testsuite/winsup.api/recv-unconnected.c
-> 
-> diff --git a/winsup/cygwin/fhandler/socket_inet.cc b/winsup/cygwin/fhandler/socket_inet.cc
-> index 5ed0cb0ec..1ca847bf6 100644
-> --- a/winsup/cygwin/fhandler/socket_inet.cc
-> +++ b/winsup/cygwin/fhandler/socket_inet.cc
-> @@ -791,7 +791,11 @@ fhandler_socket_inet::connect (const struct sockaddr *name, int namelen)
->       Set connect_state before calling connect, otherwise a race condition with
->       an already running select or poll might occur. */
->    if (connect_state () == unconnected || connect_state () == connect_failed)
-> -    connect_state (connect_pending);
-> +    {
-> +      if (get_socket_type () == SOCK_STREAM)
-> +	InterlockedExchange (&wsock_events->connect_attempted, 1);
-> +      connect_state (connect_pending);
-> +    }
-
-Because the flag is set before ::connect() runs, a socket whose connect()
-failed (e.g. ECONNREFUSED) still has connect_attempted == 1. A blocking
-recv() on it then keeps hanging (EAGAIN with MSG_DONTWAIT) as before, while
-Linux returns ENOTCONN. Would it make sense to also record the failure
-(e.g. a value 2), or to reject when connect_state() == connect_failed? The
-shared flag should keep that safe for the parent/child ordering.
-
->    int res = ::connect (get_socket (), (struct sockaddr *) &sst, namelen);
->    if (!res)
-> @@ -910,6 +914,7 @@ fhandler_socket_inet::accept4 (struct sockaddr *peer, int *len, int flags)
->  	      /* No locking necessary at this point. */
->  	      sock->wsock_events->events = wsock_events->events | FD_WRITE;
->  	      sock->wsock_events->owner = wsock_events->owner;
-> +	      InterlockedExchange (&sock->wsock_events->connect_attempted, 1);
->  	      sock->connect_state (connected);
->  	      fd = sock;
->  	      if (fd <= 2)
-> @@ -1090,6 +1095,14 @@ fhandler_socket_inet::recv_internal (LPWSAMSG wsamsg, bool use_recvmsg)
->    static NO_COPY LPFN_WSARECVMSG WSARecvMsg;
->    bool read_oob = false;
->  
-> +  if (get_socket_type () == SOCK_STREAM
-> +      && !InterlockedCompareExchange (&wsock_events->connect_attempted, 0, 0))
-> +    {
-> +      WSASetLastError (WSAENOTCONN);
-> +      set_winsock_errno ();
-> +      return SOCKET_ERROR;
-> +    }
-> +
-
-This catches callers that actually call recv(). One related case is
-select()/poll(): on Linux poll(POLLIN) on a fresh TCP socket returns POLLHUP
-immediately (select reports it readable and writable), whereas on Cygwin/
-this patch it never becomes readable, so an event-driven app that waits for
-readability before calling recv() will still wait forever. Probably a
-separate follow-up, but worth keeping on the radar for the "hangs forever"
-report.
-
->    /* CV 2014-10-26: Do not check for the connect_state at this point.  In
->       certain scenarios there's no way to check the connect state reliably.
->       Example (hexchat): Parent process creates socket, forks, child process
-> diff --git a/winsup/cygwin/local_includes/fhandler.h b/winsup/cygwin/local_includes/fhandler.h
-> index b7341f277..57fb1f9a8 100644
-> --- a/winsup/cygwin/local_includes/fhandler.h
-> +++ b/winsup/cygwin/local_includes/fhandler.h
-> @@ -546,6 +546,7 @@ struct wsa_event
->    long events;
->    int  connect_errorcode;
->    pid_t owner;
-> +  LONG connect_attempted;
->  };
->  
->  class fhandler_socket: public fhandler_base
-> diff --git a/winsup/testsuite/Makefile.am b/winsup/testsuite/Makefile.am
-> index 65320a8aa..39736f2ce 100644
-> --- a/winsup/testsuite/Makefile.am
-> +++ b/winsup/testsuite/Makefile.am
-> @@ -43,6 +43,7 @@ check_PROGRAMS = \
->  	winsup.api/mmaptest04 \
->  	winsup.api/msgtest \
->  	winsup.api/nullgetcwd \
-> +	winsup.api/recv-unconnected \
->  	winsup.api/resethand \
->  	winsup.api/semtest \
->  	winsup.api/shmtest \
-> diff --git a/winsup/testsuite/winsup.api/recv-unconnected.c b/winsup/testsuite/winsup.api/recv-unconnected.c
-> new file mode 100644
-> index 000000000..fa82362c2
-> --- /dev/null
-> +++ b/winsup/testsuite/winsup.api/recv-unconnected.c
-> @@ -0,0 +1,140 @@
-> +#include <errno.h>
-> +#include <fcntl.h>
-> +#include <netinet/in.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <sys/socket.h>
-> +#include <sys/wait.h>
-> +#include <unistd.h>
-> +
-> +static void
-> +fail (const char *what)
-> +{
-> +  perror (what);
-> +  exit (EXIT_FAILURE);
-> +}
-> +
-> +static void
-> +check_unconnected_recv (int nonblocking)
-> +{
-> +  int fd = socket (AF_INET, SOCK_STREAM, 0);
-> +  if (fd < 0)
-> +    fail ("socket");
-> +
-> +  if (nonblocking)
-> +    {
-> +      int flags = fcntl (fd, F_GETFL);
-> +      if (flags < 0 || fcntl (fd, F_SETFL, flags | O_NONBLOCK) < 0)
-> +	fail ("fcntl(O_NONBLOCK)");
-> +    }
-> +
-> +  char byte;
-> +  /* Keep a broken blocking receive from hanging the test. */
-> +  alarm (3);
-> +  errno = 0;
-> +  ssize_t result = recv (fd, &byte, sizeof byte, 0);
-> +  int error = errno;
-> +  alarm (0);
-> +  if (result != -1 || error != ENOTCONN)
-> +    {
-> +      fprintf (stderr, "recv(%s): result=%ld errno=%d, expected ENOTCONN\n",
-> +	       nonblocking ? "nonblocking" : "blocking", (long) result, error);
-> +      exit (EXIT_FAILURE);
-> +    }
-> +
-> +  if (close (fd) < 0)
-> +    fail ("close");
-> +}
-> +
-> +static int
-> +create_listener (struct sockaddr_in *address)
-> +{
-> +  int fd = socket (AF_INET, SOCK_STREAM, 0);
-> +  if (fd < 0)
-> +    fail ("socket(listener)");
-> +
-> +  memset (address, 0, sizeof *address);
-> +  address->sin_family = AF_INET;
-> +  address->sin_addr.s_addr = htonl (INADDR_LOOPBACK);
-> +  if (bind (fd, (struct sockaddr *) address, sizeof *address) < 0)
-> +    fail ("bind");
-> +  if (listen (fd, 1) < 0)
-> +    fail ("listen");
-> +
-> +  socklen_t address_len = sizeof *address;
-> +  if (getsockname (fd, (struct sockaddr *) address, &address_len) < 0)
-> +    fail ("getsockname");
-> +  return fd;
-> +}
-> +
-> +static void
-> +check_forked_connection (void)
-> +{
-> +  struct sockaddr_in address;
-> +  int listener = create_listener (&address);
-> +  /* Create before fork so the child's connect is visible to the parent. */
-> +  int client = socket (AF_INET, SOCK_STREAM, 0);
-> +  if (client < 0)
-> +    fail ("socket(client)");
-> +
-> +  alarm (10);
-> +  pid_t child = fork ();
-> +  if (child < 0)
-> +    fail ("fork");
-> +  if (!child)
-> +    {
-> +      close (listener);
-> +      if (connect (client, (struct sockaddr *) &address, sizeof address) < 0)
-> +	_exit (EXIT_FAILURE);
-> +      _exit (EXIT_SUCCESS);
-> +    }
-> +
-> +  int peer = accept (listener, NULL, NULL);
-> +  if (peer < 0)
-> +    fail ("accept");
-> +
-> +  int status;
-> +  if (waitpid (child, &status, 0) < 0)
-> +    fail ("waitpid");
-> +  if (!WIFEXITED (status) || WEXITSTATUS (status) != EXIT_SUCCESS)
-> +    {
-> +      fprintf (stderr, "child connect failed\n");
-> +      exit (EXIT_FAILURE);
-> +    }
-> +
-> +  if (send (peer, "x", 1, 0) != 1)
-> +    fail ("send(to inherited socket)");
-> +  char byte;
-> +  ssize_t result = recv (client, &byte, sizeof byte, 0);
-> +  if (result != 1 || byte != 'x')
-> +    {
-> +      fprintf (stderr, "recv(after child connect): result=%ld errno=%d\n",
-> +	       (long) result, errno);
-> +      exit (EXIT_FAILURE);
-> +    }
-> +
-> +  /* Exercise recv() on the socket returned by accept(), too. */
-> +  if (send (client, "y", 1, 0) != 1)
-> +    fail ("send(to accepted socket)");
-> +  result = recv (peer, &byte, sizeof byte, 0);
-> +  if (result != 1 || byte != 'y')
-> +    {
-> +      fprintf (stderr, "recv(accepted socket): result=%ld errno=%d\n",
-> +	       (long) result, errno);
-> +      exit (EXIT_FAILURE);
-> +    }
-> +  alarm (0);
-> +
-> +  if (close (peer) < 0 || close (client) < 0 || close (listener) < 0)
-> +    fail ("close");
-> +}
-> +
-> +int
-> +main (void)
-> +{
-> +  check_unconnected_recv (0);
-> +  check_unconnected_recv (1);
-> +  check_forked_connection ();
-> +  return 0;
-> +}
-
-The test does its job: it fails on the unpatched DLL (SIGALRM at the first
-check) and passes on Linux. Would it make sense to also cover a listening
-socket and check that unconnected UDP is still unaffected (blocks / EAGAIN)?
-An explicit test for the parent blocking recv() before the child connects
-would also document the compatibility note.
-
-> base-commit: ed54dcfd953ac0798802d3ef9deec5ff11edb47b
-> -- 
-> cygwingitgadget
-
-
--- 
-Takashi Yano <takashi.yano@nifty.ne.jp>
+> Hi Takashi,
+>=20
+> Thank you for the review and for the new series. I like your design
+> better than mine: without the wait in interrupt_now() there is no
+> timeout left to handle.
+>=20
+> I tested the two patches of the series together with your separate patch
+> for incyg ("Keep incyg set while restoring the signal mask"). 3.6.x
+> below is the MSYS2 runtime, which has the same signal code.
+>=20
+> - Reproducer from git-for-windows/git#6595 on Windows Server 2025, 200
+> runs of bash each: 3.6.12 crashed 11 times and hung once, with your
+> patches there was no failure.
+> - Cygwin main (81b36b7f0) with the GitHub workflow of the repository:
+> 293 tests pass, 4 are expected failures, none fails. The stress tests
+> kill and sigsuspend now pass, on ARM64 also sigq. Without your
+> patches they hang or leave processes behind on the same commit.
+> https://www.google.com/url?q=3Dhttps://github.com/feder-cr/msys2-runtime=
+/actions/runs/50939064586&source=3Dgmail&ust=3D1797991236882000&sa=3DE
+> - Windows 11 on ARM64 (x64 emulation), 6000 signals to a thread that
+> runs a loop: 3.6.12 dies after 10 to 2876 signals with exit code
+> 0xc000026f, 5 times out of 5. With your patches all signals arrive.
+> - One failure that I could not reproduce: in the workflow run above, the
+> stress test sigrt stopped on ARM64 with "Signal stack corrupted
+> (-135108001267708886)?". It did not come back in 202 more runs of
+> sigrt with your patches, 122 of them on ARM64. Without them, sigrt
+> hung in 3 of 202 runs.
+>=20
+> Testing also showed a problem in my own patch which yours does not have.
+> If Windows is already dispatching a fault of the thread when
+> interrupt_now() sets TF, the step never comes. Yours completes the
+> delivery with that fault. Mine can wait for the step forever, and the
+> thread gets no more signals. So please go on with your series.
+>=20
+> I found two cases that still fail. I have a patch and a test for each
+> of them, on top of your series on main:
+> https://www.google.com/url?q=3Dhttps://github.com/feder-cr/msys2-runtime=
+/commits/ty-cyg-final&source=3Dgmail&ust=3D1797991236882000&sa=3DE
+>=20
+> 1) A handler ahead of ours raises an exception of its own.
+>=20
+> While our step is being dispatched, a vectored handler registered ahead
+> of ours can raise another exception, for example by calling
+> OutputDebugString(). sigdelegate_deliver() takes it for the step. Then
+> the real step arrives, nobody consumes it, and the process exits with
+> 0x80000004. If SEH handles the nested exception, 3.6.12 fails in the
+> same way. If the other handler continues it itself, 3.6.12 survives and
+> your series does not.
+>=20
+> The patch saves the stack pointer when it arms the delivery and ignores
+> an exception that was raised below the CONTEXT of the step. Checking TF
+> in the context does not work, because of the fault case above. I tried
+> that first.
+>=20
+> 2) The signal handler calls fork().
+>=20
+> If the signal interrupted user code, the child crashes when it returns
+> from the handler (exit code 0xc0000409). It returns into the exception
+> dispatch of its parent. This is not new. 3.6.2 works, 3.6.4 and
+> 3.6.12 fail, because since f305ca916ad2 the handler runs inside an
+> exception dispatch.
+>=20
+> The patch sets ContextRecord->Rip to sigdelayed after the step, so the
+> dispatch is over before the signal handler starts. If the stepped
+> instruction faults and the exception has to go on to SEH, it calls the
+> handler as you do, so fork() still fails in that case.
+>=20
+> With both patches the whole workflow is green on main: 296 tests pass, 4
+> are expected failures, and all 63 stress tests pass on x86_64 and on
+> ARM64. The reproducer has no failure in 200 runs. The two new tests
+> for these cases fail with your series alone.
+> https://www.google.com/url?q=3Dhttps://github.com/feder-cr/msys2-runtime=
+/actions/runs/50941382343&source=3Dgmail&ust=3D1797991236882000&sa=3DE
+>=20
+> Feel free to take them into your series. I can also send them to the
+> list on top of it, whatever you prefer. Like my earlier patches, I
+> offer them under the 2-clause BSD license.
+>=20
+> For the series and the incyg patch:
+> Tested-by: Federico Elia <federico.elia.majo@gmail.com>
+>=20
+> One more thing: singlestep-unload.cc has to wait alertably because the
+> signal thread is created by an APC. I have a fix for that and will send
+> it separately.
+>=20
+> Regards,
+> Federico
+>=20
